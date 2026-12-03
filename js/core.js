@@ -3,11 +3,10 @@
 const FH = window.FH;
 FH.v = {};
 
-/* ---------- storage (falls back to memory if blocked) ---------- */
-const KEY = 'fhe_state_v1';
+/* ---------- state (kept in memory for the session; a production build would save to the member's account) ---------- */
 let mem = null;
-function load(){ try{ const s = localStorage.getItem(KEY); return s ? JSON.parse(s) : null; }catch(e){ return mem; } }
-function persist(){ try{ localStorage.setItem(KEY, JSON.stringify(FH.s)); }catch(e){ mem = FH.s; } }
+function load(){ return mem; }
+function persist(){ mem = FH.s; }
 FH.save = persist;
 
 /* ---------- curriculum index ---------- */
