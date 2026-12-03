@@ -6,16 +6,11 @@ v.home = ()=>{
   const flag = FH.course('flowformer');
   const progs = FH.courses.filter(c=>FH.isVisible(c) && c.id!=='continuing');
   return `
-  <section class="hero"><div class="hero__grid">
-    <div class="hero__copy">
-      <p class="eyebrow">Flowhouse · Rehoboth Beach · Est. 2025</p>
-      <h1>flowhouse<br>education.</h1>
-      <p class="hero__tag">The art of movement.<br>The practice of teaching.</p>
-      <p style="max-width:46ch;color:#d9cfc8">The professional education and teacher training home of the Flowhouse Method — for our own instructors, for teachers in training and for the studios that teach with us.</p>
-      <div class="row"><a href="#/apply" class="btn btn--light">Apply for training</a><a href="#/academy" class="btn btn--ghost-light">Explore the Academy</a></div>
-    </div>
-    <div class="hero__img"><img src="img/site/workout-hero.jpg" alt="An instructor working on the FlowFormer in the Flowhouse studio"></div>
-  </div></section>
+  <section class="ta-hero">
+    <img src="img/site/ed-hero.jpg" alt="A woman in a folded stretch, reaching for her sneakers" class="ta-hero__img">
+    <div class="ta-hero__in"><h1>flowhouse education.</h1><p>The art of movement. The practice of teaching.</p></div>
+    <div class="ta-hero__cta row"><a href="#/apply" class="btn btn--pill">Apply for training</a><a href="#/academy" class="btn btn--pill-o">Explore the Academy</a></div>
+  </section>
 
   <section class="sec"><div class="wrap split">
     <p class="eyebrow">Introducing</p>
@@ -35,16 +30,16 @@ v.home = ()=>{
     </div>
   </div></section>
 
-  <section class="sec" id="method"><div class="wrap g2" style="align-items:center">
-    <div class="ph-img" style="aspect-ratio:4/5"><img src="img/site/flowformer-real-portrait.jpg" alt="The FlowFormer reformer in the Flowhouse studio" loading="lazy"></div>
-    <div class="stack-l">
+  <section class="ta-split" id="method">
+    <div class="ta-split__img"><img src="img/site/ed-flowformer-real-portrait.jpg" alt="A woman in white holding dumbbells against a pale backdrop" loading="lazy"></div>
+    <div class="ta-split__t"><div>
       <p class="eyebrow">The Flowhouse Method</p>
-      <h2>Contemporary Pilates, <span class="serif ox">built for strength.</span></h2>
-      <p class="lead">The Flowhouse Method blends the precision of Pilates with slow, controlled, strength-focused movement on the FlowFormer — our custom reformer. Classes are intentional, challenging and quietly transformative.</p>
-      <div class="list">${['Intentional movement','Breath and control','Alignment under load','Time under tension','Mind–body connection','Genuine hospitality'].map((t,i)=>`<div class="li" style="grid-template-columns:auto 1fr"><span class="li__n">0${i+1}</span><span class="li__t">${t}</span></div>`).join('')}</div>
-      <a href="#/academy/flowformer" class="link arrow">Study the method in FlowFormer Teacher Training</a>
-    </div>
-  </div></section>
+      <h2>Contemporary Pilates, built for strength.</h2>
+      <p>The Flowhouse Method blends the precision of Pilates with slow, controlled, strength-focused movement on the FlowFormer, our custom reformer. Classes are intentional, challenging and quietly transformative.</p>
+      <div class="list" style="width:100%;text-align:left">${['Intentional movement','Breath and control','Alignment under load','Time under tension','Mind–body connection','Genuine hospitality'].map((t,i)=>`<div class="li" style="grid-template-columns:auto 1fr"><span class="li__n">0${i+1}</span><span class="li__t">${t}</span></div>`).join('')}</div>
+      <a href="#/academy/flowformer" class="btn btn--pill-d">Study the method</a>
+    </div></div>
+  </section>
 
   <section class="sec sec--dark"><div class="wrap">
     <div class="sec-head"><div><p class="eyebrow">Teacher training programs</p><h2 style="margin-top:.8rem;color:#f4ebe5">Seven programs.<br><span class="serif" style="color:#e7d3c7">One method.</span></h2></div><a href="#/academy" class="btn btn--ghost-light">View the Academy</a></div>
@@ -105,7 +100,7 @@ v.home = ()=>{
 
 v.apply = ()=>{ FH._title='Apply';
   const opts = FH.courses.filter(c=>FH.isVisible(c)&&c.id!=='continuing');
-  return `<section class="page-hero"><div class="wrap page-hero--split"><div><p class="eyebrow">Apply for training</p><h1>Begin here.</h1><p class="lead">A short application helps us understand your practice and match you with the right program and cohort.</p></div><div class="ph-img"><img src="img/site/tezza-4228.jpg" alt=""></div></div></section>
+  return `<section class="page-hero"><div class="wrap page-hero--split"><div><p class="eyebrow">Apply for training</p><h1>Begin here.</h1><p class="lead">A short application helps us understand your practice and match you with the right program and cohort.</p></div><div class="ph-img"><img src="img/site/ed-tezza-4228.jpg" alt=""></div></div></section>
   <section class="sec"><div class="narrow"><form class="stack-l" id="applyForm">
     <div class="g2" style="gap:1rem"><div class="field"><label for="a1">First name</label><input class="in" id="a1" name="first" required></div><div class="field"><label for="a2">Last name</label><input class="in" id="a2" name="last" required></div></div>
     <div class="g2" style="gap:1rem"><div class="field"><label for="a3">Email</label><input class="in" id="a3" type="email" name="email" required></div><div class="field"><label for="a4">Location</label><input class="in" id="a4" name="loc" placeholder="City, state or country"></div></div>
@@ -127,7 +122,7 @@ document.addEventListener('submit', e=>{
 
 v.login = ()=>{ FH._title='Instructor login';
   return `<section class="sec"><div class="wrap g2" style="align-items:center">
-    <div class="ph-img" style="aspect-ratio:4/5"><img src="img/site/tezza-0754.jpg" alt=""></div>
+    <div class="ph-img" style="aspect-ratio:4/5"><img src="img/site/ed-tezza-0754.jpg" alt=""></div>
     <div class="stack-l" style="max-width:440px">
       <p class="eyebrow">Instructor login</p><h1 style="font-size:clamp(2.6rem,2rem + 3vw,4.4rem)">Welcome back.</h1>
       <p class="muted">Sign in to the academy, your dashboard and the Programming Room.</p>
@@ -152,7 +147,7 @@ v.partnerships = ()=>{ FH._title='Studio Partnerships';
     <div><p class="eyebrow">How it works</p><h2 style="margin-top:.8rem">From first call to first class.</h2></div>
     <div class="list">${[['Conversation','We learn about your studio, your team and your community.'],['Equipment and readiness','We review equipment, space and scheduling for training.'],['Academy access','Your trainees begin the online academy six to eight weeks before the in-person training.'],['In-studio training','Flowhouse educators deliver the practicum, practice teaching and assessments at your studio.'],['Certification','Trainees who complete every requirement receive the Flowhouse certificate.'],['Ongoing support','Continuing education, programming inspiration and a direct line to our team.']].map(([t,d],i)=>`<div class="li"><span class="li__n">0${i+1}</span><span><span class="li__t">${t}</span><span class="li__d" style="display:block">${d}</span></span><span></span></div>`).join('')}</div>
   </div></section>
-  <section class="sec"><div class="wrap g2" style="align-items:center"><div class="ph-img"><img src="img/site/tezza-1149.jpg" alt="" loading="lazy"></div><div class="stack-l"><p class="eyebrow">Summer 2027</p><h2>Our first partner studio cohort.</h2><p class="lead">In July 2027 we deliver FlowFormer Teacher Training to our first partner studio. Their instructors begin the online academy in May, followed by an in-studio practicum and assessment.</p>${FH.s.auth?'<a href="#/admin" class="link arrow">Manage partner cohorts in the Administrator dashboard</a>':''}</div></div></section>
+  <section class="sec"><div class="wrap g2" style="align-items:center"><div class="ph-img"><img src="img/site/ed-tezza-1149.jpg" alt="" loading="lazy"></div><div class="stack-l"><p class="eyebrow">Summer 2027</p><h2>Our first partner studio cohort.</h2><p class="lead">In July 2027 we deliver FlowFormer Teacher Training to our first partner studio. Their instructors begin the online academy in May, followed by an in-studio practicum and assessment.</p>${FH.s.auth?'<a href="#/admin" class="link arrow">Manage partner cohorts in the Administrator dashboard</a>':''}</div></div></section>
   <section class="sec sec--soft" id="inquire"><div class="narrow"><p class="eyebrow">Partnership inquiry</p><h2 style="margin:.8rem 0 2rem">Tell us about your studio.</h2>
     <form id="partnerForm" class="stack-l"><div class="g2" style="gap:1rem"><div class="field"><label for="p1">Studio name</label><input class="in" id="p1" name="studio" required></div><div class="field"><label for="p2">City</label><input class="in" id="p2" name="city"></div></div>
     <div class="g2" style="gap:1rem"><div class="field"><label for="p3">Your name</label><input class="in" id="p3"></div><div class="field"><label for="p4">Email</label><input class="in" id="p4" type="email"></div></div>

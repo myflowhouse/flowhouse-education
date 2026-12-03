@@ -54,7 +54,7 @@ function seed(){
   FH.lessonOrder.anatomy.slice(0,10).forEach(id=>done[id]=1);
   return {
     v:1, auth:false,
-    user:{name:'Hannah', last:'', email:'hannah@flowhouserb.com', role:'Instructor', since:'2025', bio:'Reformer Yin lead. Teaching Monday nights at Flowhouse, Rehoboth Beach.', avatar:'img/site/tezza-4735.jpg', admin:true},
+    user:{name:'Hannah', last:'', email:'hannah@flowhouserb.com', role:'Instructor', since:'2025', bio:'Reformer Yin lead. Teaching Monday nights at Flowhouse, Rehoboth Beach.', avatar:'img/site/ed-avatar.jpg', admin:true},
     enrolled:['flowformer','anatomy','yin','continuing'],
     done, bookmarks:['flowformer-3-3','flowformer-2-5'],
     notes:{'flowformer-2-5':'Try a 4-count lower on lunges in Monday class. Watch the room for gripping in the shoulders.','flowformer-3-3':'Heavier spring = more support on lunges. Lighter = more core on planks.'},
@@ -128,12 +128,12 @@ function header(sec){
   const s=FH.s, auth=s.auth;
   const pub = [['academy','The Academy'],['home#method','The Method'],['partnerships','Studio Partnerships'],['journal','Journal']];
   const cur = k => k===sec ? ' aria-current="page"':'';
-  return `<header class="hdr"><div class="wrap hdr__row">
-    <a href="#/${auth?'dashboard':''}" class="lockup" aria-label="flowhouse education home">flowhouse <span>education.</span></a>
-    ${auth ? `<nav class="pub" aria-label="Primary">${[['dashboard','Dashboard'],['academy','Academy'],['library','Library'],['programming','Programming'],['ce','Education']].map(([k,l])=>`<a href="#/${k}"${cur(k)}>${l}</a>`).join('')}</nav>
+  const lock = `<a href="#/${auth?'dashboard':''}" class="lockup" aria-label="flowhouse education home">flowhouse <span>education.</span></a>`;
+  return `<header class="hdr hdr--dark"><div class="hdr__row">
+    ${auth ? `<nav class="pub pub--l" aria-label="Primary">${[['dashboard','Dashboard'],['academy','Academy'],['library','Library'],['programming','Programming'],['ce','Education']].map(([k,l])=>`<a href="#/${k}"${cur(k)}>${l}</a>`).join('')}</nav>${lock}
       <div class="hdr__act"><a href="#/account" class="row" style="gap:.6rem" aria-label="My account"><span class="avatar"><img src="${s.user.avatar}" alt=""></span></a><button class="burger" data-act="drawer" aria-label="Open menu"><svg viewBox="0 0 30 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1 2h28M1 10h28M1 18h28"/></svg></button></div>`
-    : `<nav class="pub" aria-label="Primary">${pub.map(([k,l])=>`<a href="#/${k.replace('home','')}"${cur(k)}>${l}</a>`).join('')}</nav>
-      <div class="hdr__act"><a href="#/login" class="btn btn--ghost btn--sm">Instructor login</a><a href="#/apply" class="btn btn--ink btn--sm">Apply</a><button class="burger" data-act="drawer" aria-label="Open menu"><svg viewBox="0 0 30 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1 2h28M1 10h28M1 18h28"/></svg></button></div>`}
+    : `<nav class="pub pub--l" aria-label="Primary">${pub.map(([k,l])=>`<a href="#/${k.replace('home','')}"${cur(k)}>${l}</a>`).join('')}</nav>${lock}
+      <div class="hdr__act"><a href="#/login" class="hdr__login">Instructor login</a><a href="#/apply" class="btn btn--pill btn--sm">Apply</a><button class="burger" data-act="drawer" aria-label="Open menu"><svg viewBox="0 0 30 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1 2h28M1 10h28M1 18h28"/></svg></button></div>`}
   </div>
   ${auth && sec!=='learn' ? `<div class="subnav"><div class="wrap">${MEMBER_NAV.filter(n=>n[0]!=='admin'||s.user.admin).map(([k,l])=>`<a href="#/${k}"${cur(k)}>${l}</a>`).join('')}</div></div>`:''}
   </header>

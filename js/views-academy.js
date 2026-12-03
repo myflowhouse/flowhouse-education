@@ -105,7 +105,7 @@ v.academy = (r)=>{
   FH._title='The Academy';
   const cs = FH.courses.filter(FH.isVisible);
   const auth=FH.s.auth;
-  return `<section class="page-hero"><div class="wrap page-hero--split"><div><p class="eyebrow">The Academy</p><h1>Seven programs.<br><span class="serif ox">One method.</span></h1><p class="lead">Every Flowhouse program shares one philosophy and one standard, and each has a character of its own. Begin with FlowFormer Teacher Training, then specialize.</p></div><div class="ph-img"><img src="img/site/tezza-0024.jpg" alt=""></div></div></section>
+  return `<section class="page-hero"><div class="wrap page-hero--split"><div><p class="eyebrow">The Academy</p><h1>Seven programs.<br><span class="serif ox">One method.</span></h1><p class="lead">Every Flowhouse program shares one philosophy and one standard, and each has a character of its own. Begin with FlowFormer Teacher Training, then specialize.</p></div><div class="ph-img"><img src="img/site/ed-tezza-0024.jpg" alt=""></div></div></section>
   <section class="sec"><div class="wrap">
     <div style="display:grid;gap:clamp(3rem,6vw,5rem)">${cs.map((c,i)=>{ const p=FH.progress(c.id), en=auth&&FH.s.enrolled.includes(c.id);
       return `<a href="#/academy/${c.id}" class="g2 tone tone--${c.tone}" style="align-items:center">

@@ -8,7 +8,7 @@ FH.courses = [
   id: 'flowformer', code: 'FF', title: 'FlowFormer Teacher Training', short: 'FlowFormer',
   tone: 'walnut', status: 'Enrolling', level: 'Foundational certification', hours: 120,
   format: 'Online academy + in-studio practicum', next: 'July 2027 cohort',
-  image: 'img/site/workout-hero.jpg',
+  image: 'img/site/ed-workout-hero.jpg',
   serif: 'The flagship.',
   tagline: 'The complete education in the Flowhouse Method on the FlowFormer — from equipment and anatomy to the art of holding a room.',
   intro: 'FlowFormer Teacher Training is the foundation of every Flowhouse instructor. Over twelve chapters you will learn the machine as well as you know your own body, understand the anatomy behind each movement, build a 50-minute signature class from first principles and develop a teaching voice that is unmistakably yours. The online academy is paired with in-studio observation, practice teaching and mentorship, so knowledge becomes instinct before you ever take the front of the room.',
@@ -186,7 +186,7 @@ FH.courses = [
 {
   id: 'flowbarre', code: 'FB', title: 'FlowBarre Teacher Training', short: 'FlowBarre',
   tone: 'blush', status: 'Enrolling', level: 'Foundational certification', hours: 60,
-  format: 'Online academy + two-day intensive', next: 'Spring 2027 intensive', image: 'img/site/tezza-3712.jpg',
+  format: 'Online academy + two-day intensive', next: 'Spring 2027 intensive', image: 'img/site/ed-tezza-3712.jpg',
   serif: 'Grace, under tension.',
   tagline: 'Precise, musical, small-range barre work rooted in the Lotte Berk tradition and taught the Flowhouse way.',
   intro: 'FlowBarre Teacher Training brings the discipline of classical barre into the Flowhouse Method. You will study its history, build a precise vocabulary of positions and movements, and learn to lead a musical, sculpting class that leaves clients shaking and smiling in equal measure.',
@@ -220,7 +220,7 @@ FH.courses = [
 {
   id: 'yin', code: 'RY', title: 'Reformer Yin Training', short: 'Reformer Yin',
   tone: 'stone', status: 'Enrolling', level: 'Specialist certification', hours: 30,
-  format: 'Online academy + one-day workshop', next: 'Autumn 2027 workshop', image: 'img/site/tezza-4735.jpg',
+  format: 'Online academy + one-day workshop', next: 'Autumn 2027 workshop', image: 'img/site/ed-tezza-4735.jpg',
   serif: 'The practice of stillness.',
   tagline: 'Slow, supported and deeply restorative reformer work that teaches the body, and the instructor, to be still.',
   intro: 'Reformer Yin uses the FlowFormer as a support rather than a challenge. Long-held, supported positions, slow breath and quiet guidance invite the nervous system to downshift. This training teaches you to set up, sequence and hold a restorative space with confidence and care.',
@@ -250,7 +250,7 @@ FH.courses = [
 {
   id: 'flowbarre-x', code: 'BX', title: 'FlowBarre X Training', short: 'FlowBarre X',
   tone: 'oxblood', status: 'In development', level: 'Specialist certification', hours: 40,
-  format: 'Online academy + in-studio practicum', next: 'Launching late 2027', image: 'img/site/tezza-7995.jpg',
+  format: 'Online academy + in-studio practicum', next: 'Launching late 2027', image: 'img/site/ed-tezza-7995.jpg',
   serif: 'Strength, set to music.',
   tagline: 'Barre precision meets progressive resistance training: heavier weights, foundational patterns and real strength.',
   intro: 'FlowBarre X takes the musicality of barre and adds the principles of strength training. This training covers resistance training foundations, progressive overload and the major movement patterns, so you can lead a class that builds measurable strength without losing the FlowBarre feel.',
@@ -283,7 +283,7 @@ FH.courses = [
 {
   id: 'fusion', code: 'FX', title: 'FlowFormer x Barre Fusion', short: 'Fusion',
   tone: 'clay', status: 'Waitlist', level: 'Advanced specialist', hours: 24,
-  format: 'Online academy + practicum', next: 'Waitlist open for 2027', image: 'img/site/tezza-4146.jpg',
+  format: 'Online academy + practicum', next: 'Waitlist open for 2027', image: 'img/site/ed-tezza-4146.jpg',
   serif: 'Two disciplines, one class.',
   tagline: 'The best of the FlowFormer and FlowBarre combined into one seamless, intelligently paced class.',
   intro: 'Fusion asks instructors to move fluently between the FlowFormer and the barre. This advanced training teaches the architecture of a fusion class, efficient equipment transitions and the art of balancing resistance and endurance in a single, seamless experience.',
@@ -309,7 +309,7 @@ FH.courses = [
 {
   id: 'anatomy', code: 'FA', title: 'Functional Anatomy', short: 'Functional Anatomy',
   tone: 'ink', status: 'Enrolling', level: 'Core module, all instructors', hours: 20,
-  format: 'Online, self-paced', next: 'Open enrollment', image: 'img/site/tezza-9481.jpg',
+  format: 'Online, self-paced', next: 'Open enrollment', image: 'img/site/ed-tezza-9481.jpg',
   serif: 'Know the body you teach.',
   tagline: 'A standalone anatomy course for movement teachers: clear, applied and connected to every exercise you teach.',
   intro: 'Functional Anatomy is the anatomy course we wish we had when we started teaching. It is visual, applied and always connected back to movement on the FlowFormer and at the barre. Every instructor at Flowhouse completes it, and every lesson links to the Anatomy Library.',
