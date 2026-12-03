@@ -4,6 +4,10 @@ const announcements = ()=> (FH.s.announcements||[]).concat(FH.team.announcements
 const certTitle = c => c.title || (FH.course(c.course)||{}).title;
 
 /* ---------- Instructor Dashboard ---------- */
+/* dashboard-only editorial photography: seamless-backdrop versions of library photos */
+const DASH_ED=['twisted-plank-to-pike','side-plank','floor-lunge','kneeling-crunch','mermaid-release','facing-front-serve-a-tray'];
+const edPhoto = src => { const m=/img\/ex\/([a-z0-9-]+)\.jpg/.exec(src||''); return m&&DASH_ED.includes(m[1]) ? 'img/ex-ed/'+m[1]+'.jpg' : src; };
+const dashImg = c => c.id==='continuing' ? 'img/site/ed-tezza-0754.jpg' : c.image;
 v.dashboard = ()=>{
   FH._title='Dashboard';
   const s=FH.s, hr=new Date().getHours(), greet= hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
@@ -19,14 +23,14 @@ v.dashboard = ()=>{
     ${FH.sampleNote('Progress, plans and CE hours throughout the dashboard are sample data for a demo instructor.')}
   </div></section>
   <section class="sec sec--tight" style="padding-top:0"><div class="wrap">
-    <div class="continue tone tone--${main.tone}"><a href="#/learn/${main.id}/${nid}" class="ph-img" style="display:block"><img src="${(FH.allExercises[(nL.ch*7)%FH.allExercises.length]||{}).photo||main.image}" alt=""></a>
+    <div class="continue tone tone--${main.tone}"><a href="#/learn/${main.id}/${nid}" class="ph-img" style="display:block"><img src="${edPhoto((FH.allExercises[(nL.ch*7)%FH.allExercises.length]||{}).photo)||main.image}" alt=""></a>
     <div class="stack"><p class="eyebrow"><span class="tone-mark"></span>Continue learning</p><h2 style="font-size:clamp(1.8rem,1.3rem + 2vw,2.8rem)">${esc(nL.title)}</h2><p class="muted">${esc(main.title)} · Chapter ${String(nL.ch+1).padStart(2,'0')} · ${esc(nch.t)} · ${nL.min} min</p><p>${esc(nL.desc)}</p>
     <div style="max-width:420px"><div class="between"><span class="small">${mp.done} of ${mp.total} lessons</span><span class="pct">${mp.pct}%</span></div>${FH.progBar(mp.pct,true)}</div>
     <div class="row"><a href="#/learn/${main.id}/${nid}" class="btn btn--ink">Resume lesson</a><a href="#/academy/${main.id}" class="link">Course overview</a></div></div></div>
   </div></section>
   <section class="sec sec--tight"><div class="wrap">
     <div class="panel__h"><h3>Enrolled programs</h3><a href="#/academy" class="link small">The Academy</a></div>
-    <div class="g4">${en.map(c=>{ const p=FH.progress(c.id); return `<a href="#/academy/${c.id}" class="prog-card tone tone--${c.tone}"><img src="${c.image}" alt="" loading="lazy"><p class="eyebrow">${c.code}</p><h3>${esc(c.short)}</h3><div style="margin:.8rem 0 .4rem">${FH.progBar(p.pct)}</div><p class="small muted">${p.pct===100?'Complete':p.pct+'% · '+p.done+' of '+p.total}</p></a>`; }).join('')}</div>
+    <div class="g4">${en.map(c=>{ const p=FH.progress(c.id); return `<a href="#/academy/${c.id}" class="prog-card tone tone--${c.tone}"><img src="${dashImg(c)}" alt="" loading="lazy"><p class="eyebrow">${c.code}</p><h3>${esc(c.short)}</h3><div style="margin:.8rem 0 .4rem">${FH.progBar(p.pct)}</div><p class="small muted">${p.pct===100?'Complete':p.pct+'% · '+p.done+' of '+p.total}</p></a>`; }).join('')}</div>
   </div></section>
   <section class="sec sec--tight"><div class="wrap g3" style="gap:clamp(2rem,4vw,3.5rem)">
     <div class="panel"><div class="panel__h"><h3>Announcements</h3><a href="#/team" class="link small">Team Hub</a></div>${ann.map(a=>`<div style="padding:.8rem 0;border-bottom:1px solid var(--line)"><p class="tiny muted">${esc(a.date)}${a.pin?' · Pinned':''}</p><p style="font-weight:500;margin:.2rem 0">${esc(a.title)}</p><p class="small muted">${esc(a.body)}</p></div>`).join('')}</div>
@@ -39,7 +43,7 @@ v.dashboard = ()=>{
   </div></section>
   <section class="sec sec--tight"><div class="wrap">
     <div class="panel__h"><h3>Saved exercises</h3><a href="#/library" class="link small">Movement Library</a></div>
-    <div class="ex-grid two-m" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">${s.saved.slice(0,6).map(id=>FH.exById[id]).filter(Boolean).map(FH.exCard).join('')||'<p class="muted">Save exercises from the Movement Library to see them here.</p>'}</div>
+    <div class="ex-grid two-m" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">${s.saved.slice(0,6).map(id=>FH.exById[id]).filter(Boolean).map(e=>FH.exCard(Object.assign({},e,{photo:edPhoto(e.photo)}))).join('')||'<p class="muted">Save exercises from the Movement Library to see them here.</p>'}</div>
   </div></section>
   <section class="sec sec--tight"><div class="wrap g2" style="gap:clamp(2rem,4vw,3.5rem)">
     <div class="panel"><div class="panel__h"><h3>Saved sequences</h3><a href="#/programming" class="link small">Programming Room</a></div>${s.plans.slice(0,4).map(p=>{ const m=p.blocks.reduce((a,b)=>a+b.items.reduce((x,i)=>x+Number(i.min||0),0),0); return `<a href="#/programming/plan/${p.id}" class="li" style="grid-template-columns:1fr auto;padding:.8rem 0"><span><span class="li__t" style="font-size:.98rem">${esc(p.name)}</span><span class="li__d" style="display:block">${esc(p.format)}</span></span><span class="li__m">${m} min</span></a>`; }).join('')}<button class="btn btn--ghost btn--sm" style="margin-top:1rem" data-act="newplan">New class plan</button></div>
