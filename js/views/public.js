@@ -13,8 +13,8 @@ route('#/', () => {
   return `
   <section class="ta-hero">
     <img src="img/ex-ed/runners-lunge.jpg" alt="A client in a runner\u2019s lunge on the FlowFormer" class="ta-hero__img">
-    <div class="ta-hero__in"><h1>flowhouse education.</h1><p>The art, science &amp; practice of movement.</p></div>
-    <div class="ta-hero__cta"><a href="#/training" class="btn">Explore Teacher Training</a><a href="#/philosophy" class="btn btn--frost">Our Philosophy</a></div>
+    <div class="ta-hero__in"><h1>flowhouse education.</h1><p>The art, science &amp; practice of movement.</p>
+    <div class="ta-hero__cta"><a href="#/training" class="btn">Explore Teacher Training</a><a href="#/philosophy" class="btn btn--frost">Our Philosophy</a></div></div>
   </section>
 
   <section class="sec"><div class="wrap oh-split">
