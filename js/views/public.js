@@ -6,42 +6,84 @@ const S = FH.site;
 route('#/', () => {
   FH._title = 'The art, science & practice of movement';
   const ffN = FH.courses.flowformer.lessons.length, fbN = FH.courses.flowbarre.lessons.length;
+  const t = FH.topicsByCode('ff','2.4')[0];
+  const prin = t ? t.blocks.filter(b=>b.h && b.p.length && !/^(at a glance|why|in practice|summary)/i.test(b.h)).map(b=>b.h).filter(h=>/^\d/.test(h)).map(h=>h.replace(/^\d+\s*[\u00b7.:-]\s*/,'')).slice(0,6) : [];
+  const D = S.divisions, flag = D[0];
+  const ed = FH.monthlyEdit[0];
   return `
-  <section class="ta-split ta-split--hero">
-    <div class="ta-split__t"><div>
-      <p class="eyebrow">flowhouse education · Phase One</p>
-      <h1 class="h-hero mt">The art, science <span class="it">&amp;</span> practice of movement<span class="dot">.</span></h1>
-      <p class="lede mt">Teacher training, anatomy and continuing education from Flowhouse, a reformer Pilates and barre studio in Rehoboth Beach.</p>
-      <div class="row row--wrap mt"><a class="btn" href="#/training">Explore Teacher Training</a><a class="btn btn--ghost" href="#/philosophy">Our Philosophy</a></div>
-      <div class="hero__meta"><div><b>04</b>divisions</div><div><b>${FH.moves.length}</b>exercises in one library</div><div><b>15</b>anatomy chapters</div><div><b>${ffN+fbN}</b>lessons across two trainings</div></div>
-    </div></div>
-    <div class="ta-split__img"><img src="img/ex-ed/runners-lunge.jpg" alt="A client in a runner\u2019s lunge on the FlowFormer"></div>
+  <section class="ta-hero">
+    <img src="img/ex-ed/runners-lunge.jpg" alt="A client in a runner\u2019s lunge on the FlowFormer" class="ta-hero__img">
+    <div class="ta-hero__in"><h1>flowhouse education.</h1><p>The art, science &amp; practice of movement.</p></div>
+    <div class="ta-hero__cta"><a href="#/training" class="btn">Explore Teacher Training</a><a href="#/philosophy" class="btn btn--frost">Our Philosophy</a></div>
   </section>
-  <section><div class="wrap"><div class="grid g12" style="align-items:end">
-    <div style="grid-column:span 7">${img('img/photo/tezza-4228.jpg','Instructor teaching a FlowFormer class at Flowhouse','','ph--43')}<p class="cap"><b>Flowhouse</b>FlowFormer class, Rehoboth Beach</p></div>
-    <div style="grid-column:span 5">${img('img/photo/tezza-0754.jpg','Close detail of a client on the FlowFormer','','ph--34')}<p class="cap"><b>Detail</b>The FlowFormer, black frame and red bungees</p></div>
-  </div></div></section>
-  <section class="sec"><div class="wrap">
-    <div class="row row--between row--wrap"><p class="eyebrow eyebrow--ink">The four divisions</p><a class="tlink arrow" href="#/training">Teacher Training</a></div>
-    <div class="mt-l">${S.divisions.map(d=>`<article class="division">
-      <div class="division__img">${img(d.img, d.imgAlt, '', 'ph--43', d.id!=='anatomy')}</div>
-      <div><div class="row" style="align-items:flex-start;gap:1.5rem"><span class="division__n">${d.n}</span><div><p class="eyebrow">${esc(d.kicker)}</p><h2 class="h2 mt-s">${esc(d.name)}<span class="dot">.</span></h2></div></div>
-      <p class="mt body">${esc(d.d)}</p><a class="tlink arrow mt" style="display:inline-block" href="${d.route}">Enter ${esc(d.name)}</a></div>
-    </article>`).join('')}</div>
+
+  <section class="sec"><div class="wrap oh-split">
+    <p class="eyebrow">Introducing</p>
+    <div>
+      <p class="oh-quote">An education for teachers who believe movement should be precise, intentional and deeply human.</p>
+      <div class="grid g2 mt-l" style="gap:2rem">${S.about.paras.map(p=>`<p class="muted">${esc(p)}</p>`).join('')}</div>
+      <div class="hero__meta oh-meta"><div><b>04</b>divisions</div><div><b>${FH.moves.length}</b>exercises in one library</div><div><b>15</b>anatomy chapters</div><div><b>${ffN+fbN}</b>lessons across two trainings</div></div>
+    </div>
   </div></section>
-  <section class="sec sec--paper"><div class="wrap">
-    <p class="eyebrow">Our values</p><h2 class="h1 mt" style="max-width:16ch">Five values above every method<span class="dot">.</span></h2>
+
+  <section class="sec sec--soft" id="philosophy"><div class="wrap">
+    <div class="oh-head"><div><p class="eyebrow">Our educational philosophy</p><h2 class="h1 mt-s">${esc(S.philosophy.lede)}</h2></div><a class="btn btn--ghost" href="#/philosophy">Our Philosophy</a></div>
     <div class="values mt-l">${S.values.map(v=>`<div><h3>${v.k}</h3><p>${esc(v.d)}</p></div>`).join('')}</div>
     <p class="small muted mt">${esc(S.valuesNote)}</p>
   </div></section>
-  <section class="sec"><div class="wrap"><div class="issue">
-    ${img('img/ed/tr-observe.jpg','Instructor observing a class with a notebook','','ph--45')}
-    <div><p class="eyebrow">The Teacher\u2019s Room</p><h2 class="h1 mt">A private publication for thoughtful movement professionals<span class="dot">.</span></h2>
-    <p class="lead mt">The Monthly Edit, a searchable cue library, sequences, a class planner, workshops, a private journal and mentorship, for every Flowhouse instructor and graduate.</p>
-    <a class="btn btn--ghost mt" href="#/teachers-room">Inside the Room</a></div>
-  </div></div></section>
-  <section class="sec sec--ink"><div class="wrap center"><p class="eyebrow">Enrollment</p><h2 class="h1 mt">Dates and tuition will be announced<span class="dot">.</span></h2><p class="mt muted" style="max-width:52ch;margin-inline:auto">Register your interest and we\u2019ll write to you when the first cohorts open.</p><a class="btn btn--light mt" href="#/apply">Apply &amp; Enroll</a></div></section>`;
+
+  <section class="ta-split" id="method">
+    <div class="ta-split__img"><img src="img/photo/tezza-4146.jpg" alt="An instructor guiding a client on the FlowFormer" loading="lazy"></div>
+    <div class="ta-split__t oh-center"><div>
+      <p class="eyebrow">The FlowFormer Method</p>
+      <h2 class="oh-h2 mt-s">${esc(S.programs.flowformer.strap)}</h2>
+      <p class="mt">${esc(S.programs.flowformer.philosophy)}</p>
+      ${prin.length?`<div class="oh-list">${prin.map((h,i)=>`<div><span>0${i+1}</span>${esc(h)}</div>`).join('')}</div>`:''}
+      <a href="#/flowformer" class="btn mt">Study the method</a>
+    </div></div>
+  </section>
+
+  <section class="sec sec--teal"><div class="wrap">
+    <div class="oh-head"><div><p class="eyebrow">Phase One</p><h2 class="h1 mt-s">Four divisions.<br><span class="soft">One standard.</span></h2></div><a href="#/training" class="btn btn--ghost-light">Teacher Training</a></div>
+    <a href="${flag.route}" class="oh-flag">
+      ${img(flag.img, flag.imgAlt, '', 'ph--43')}
+      <div><p class="eyebrow">${flag.n} · ${esc(flag.kicker)}</p><h3>${esc(S.programs.flowformer.full)}</h3><p>${esc(flag.d)}</p><span class="tlink arrow">Enter FlowFormer</span></div>
+    </a>
+    <div class="grid g3 oh-tiles">${D.slice(1).map(d=>`<a href="${d.route}" class="oh-tile">${img(d.img, d.imgAlt, '', 'ph--43', d.id!=='anatomy')}<p class="eyebrow">${d.n} · ${esc(d.kicker)}</p><h4>${esc(d.name)}</h4><p>${esc(d.d)}</p></a>`).join('')}</div>
+  </div></section>
+
+  <section class="sec"><div class="wrap grid g2" style="align-items:center;gap:clamp(2rem,5vw,5rem)">
+    <div class="stack-l">
+      <p class="eyebrow">The Teacher\u2019s Room</p>
+      <h2 class="h1 mt-s">Never finished.</h2>
+      <p class="lead mt">The Monthly Edit, a searchable cue library, sequences, a class planner, workshops, a private journal and mentorship, for every Flowhouse instructor and graduate.</p>
+      <div class="oh-list oh-list--rows"><div><span>${esc(ed.no)}</span>${esc(ed.title)}<em>${esc(ed.month)}</em></div><div><span>Library</span>Cues and sequences<em>Searchable</em></div><div><span>Planner</span>Build the class before you teach it<em>Preview</em></div></div>
+      <a class="btn mt" href="#/teachers-room">Inside the Room</a>
+    </div>
+    ${img('img/photo/tezza-1149.jpg','Hands-on teaching on the FlowFormer','','ph--45')}
+  </div></section>
+
+  <section class="sec sec--soft"><div class="wrap grid g2" style="align-items:center;gap:clamp(2rem,5vw,5rem)">
+    ${img(S.about.founder.img, 'Samantha Ghabra, founder of Flowhouse', '', 'ph--45')}
+    <div class="stack-l">
+      <p class="eyebrow">A note from the founder</p>
+      <p class="oh-quote mt">${FH.tbc(FH.TBC('Founder note (approved wording)'))}</p>
+      <p class="mt"><b style="font-size:1.4rem;font-weight:500">${esc(S.about.founder.name)}</b><br><span class="small muted">${esc(S.about.founder.role)}</span></p>
+      <a class="tlink arrow mt" style="display:inline-block" href="#/about">About Flowhouse</a>
+    </div>
+  </div></section>
+
+  <section class="sec" id="faq"><div class="wrap oh-split">
+    <div><p class="eyebrow">Questions</p><h2 class="h1 mt-s">Frequently asked.</h2></div>
+    <div>${S.faq.slice(0,6).map(q=>`<details class="oh-acc"><summary>${esc(q.q)}</summary><p>${esc(q.a)}</p></details>`).join('')}<a class="tlink arrow mt" style="display:inline-block" href="#/faq">All questions</a></div>
+  </div></section>
+
+  <section class="sec sec--teal"><div class="wrap grid g2" style="align-items:end">
+    <div><p class="eyebrow">Apply &amp; Enroll</p><h2 class="h1 mt-s">Learn to teach<br><span class="soft">the Flowhouse way.</span></h2></div>
+    <div class="stack"><p class="soft">Dates and tuition will be announced. Register your interest and we\u2019ll write to you when the first cohorts open.</p><div class="row row--wrap mt"><a href="#/apply" class="btn btn--light">Apply &amp; Enroll</a><a href="#/login" class="btn btn--ghost-light">Student Login</a></div></div>
+  </div></section>`;
 });
+
 
 route('#/philosophy', () => {
   FH._title='Our Philosophy'; const p=S.philosophy;
