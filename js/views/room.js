@@ -143,7 +143,7 @@ route('#/room/handbook', (p, path) => { const g=FH.gate('handbook', path); if(g!
 route('#/room/community', (p, path) => { const g=gateRoom(path); if(g!==null) return g; FH._title='Community';
   const posts=[...FH.store.get('posts',[]), ...FH.communitySeed];
   return R('#/room/community', FH.ptitle('The Teacher\u2019s Room · moderated','Community<span class="dot">.</span>')+
-   `<div class="note note--proto">Preview. Posts stay in this browser and are not shared with anyone yet. In the live version, every post is reviewed by a moderator before it appears.</div>
+   `<div class="note note--proto">Preview. Posts are kept for this visit only and are not shared with anyone yet. In the live version, every post is reviewed by a moderator before it appears.</div>
    <div class="grid g12 mt-l"><div style="grid-column:span 8">${posts.map(x=>`<article class="lsec"><p class="eyebrow">${esc(x.who)} · ${esc(FH.roles[x.role]?FH.roles[x.role].label:x.role)}${x.pending?' · '+tag('draft','Awaiting moderation'):''}</p><h3 class="h3 mt-s">${esc(x.t)}</h3><p class="body mt-s">${esc(x.b)}</p></article>`).join('')}</div>
    <aside style="grid-column:span 4"><p class="eyebrow">New post</p><div class="stack-s mt-s"><input class="input" id="cpT" placeholder="Title"><textarea class="textarea" id="cpB" placeholder="Share a question or idea"></textarea><button class="btn btn--sm" data-act="postNew">Submit for moderation</button></div></aside></div>`); });
 FH.acts.postNew=()=>{ const t=FH.$('#cpT').value.trim(), b=FH.$('#cpB').value.trim(); if(!t) return; const P=FH.store.get('posts',[]); P.unshift({id:uid(), who:FH.state.name||'You', role:FH.state.role, t, b, pending:true}); FH.store.set('posts',P); FH.rerender(); FH.toast('Submitted for moderation (preview)'); };

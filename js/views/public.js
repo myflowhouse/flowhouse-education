@@ -153,7 +153,7 @@ document.addEventListener('submit', (e) => {
 
 route('#/login', () => { FH._title='Student Login'; const next=FH.query().next||'#/portal';
   return `<section class="sec"><div class="wrap wrap--narrow"><p class="eyebrow">Student Login</p><h1 class="h1 mt">Welcome back<span class="dot">.</span></h1>
-  <div class="note note--proto mt"><b>Preview sign-in.</b> Secure authentication is not connected yet, so there is no password. Choose a role to preview what each person will see. Your progress, notes and plans are ${FH.persistent?'saved in this browser only':'kept for this visit only'}.</div>
+  <div class="note note--proto mt"><b>Preview sign-in.</b> Secure authentication is not connected yet, so there is no password. Choose a role to preview what each person will see. Your progress, notes and plans are ${FH.persistent?'kept for this visit only':'kept for this visit only'}.</div>
   <div class="grid g2 mt-l">${Object.entries(FH.roles).filter(([k])=>k!=='visitor').map(([k,v])=>`<button class="card" data-act="login" data-role="${k}" data-next="${esc(next)}" style="text-align:left"><p class="eyebrow">Preview as</p><p class="h3">${v.label}</p><p class="small muted">${v.d}</p></button>`).join('')}</div></div></section>`;
 });
 FH.acts.login = (el) => { FH.setRole(el.dataset.role); location.hash = el.dataset.next || '#/portal'; FH.toast('Previewing as '+FH.roles[el.dataset.role].label); };
@@ -162,17 +162,17 @@ route('#/system', () => { FH._title='What works today'; return `<section class="
 FH.systemTable = () => {
   const rows=[
    ['All public pages, navigation and program information','Functional','Editable placeholders mark anything not yet confirmed'],
-   ['Course lessons, manual content, mark complete, notes, bookmarks','Functional','Saved in this browser only'],
+   ['Course lessons, manual content, mark complete, notes, bookmarks','Functional','Kept for this visit only'],
    ['Movement Library: search, 10 filters, muscle links','Functional',''],
-   ['Anatomy Library: chapters, body maps, muscle profiles, glossary, flashcards, quizzes','Functional','Quiz scores saved in this browser only'],
-   ['Class planner, journal, cue collections, observation and teaching logs','Functional','Saved in this browser only, with export'],
-   ['Production list and media library','Functional','Saved in this browser only; export CSV/JSON and import JSON'],
-   ['Content status and version log','Functional','Saved in this browser only; one editor at a time'],
+   ['Anatomy Library: chapters, body maps, muscle profiles, glossary, flashcards, quizzes','Functional','Quiz scores kept for this visit only'],
+   ['Class planner, journal, cue collections, observation and teaching logs','Functional','Kept for this visit only, with export'],
+   ['Production list and media library','Functional','Kept for this visit only; export CSV/JSON and import JSON'],
+   ['Content status and version log','Functional','Kept for this visit only; one editor at a time'],
    ['Sign-in, roles and permissions','Prototype','Preview role switcher. No authentication'],
    ['Student records, submissions, instructor feedback, certificates','Prototype','Shown as previews. No server storage'],
    ['Video hosting and playback','Prototype','Placeholders until videos are filmed and an integration is chosen'],
    ['Enrollment and payments','Not built','Not simulated. Needs a payment provider and backend'],
-   ['Community posting and moderation','Prototype','Posts stay in this browser only']];
+   ['Community posting and moderation','Prototype','Posts are kept for this visit only']];
   return `<div class="tbl-wrap mt"><table class="tbl"><thead><tr><th>Area</th><th>Status</th><th>Notes</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${FH.tag(r[1]==='Functional'?'ok':r[1]==='Prototype'?'proto':'draft',r[1])}</td><td class="muted">${r[2]}</td></tr>`).join('')}</tbody></table></div>`;
 };
 

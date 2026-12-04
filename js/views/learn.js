@@ -72,7 +72,7 @@ route('#/lesson/:course/:id', (p, path) => {
      S('Teaching considerations', teach.length?FH.paras(teach):placeholder('teaching considerations'))+
      S('Common mistakes', mist.length?FH.paras(mist):placeholder('common mistakes'))+
      S('Check your understanding', checks.length?`<ol class="qs">${checks.map(c=>`<li><span>${esc(c)}</span></li>`).join('')}</ol>`:placeholder('check-your-understanding'))+
-     S('Reflection', `<p class="small muted">Answer one question above in your own words. Your answer is ${FH.persistent?'saved in this browser only':'kept for this visit only'} and is not sent to a trainer yet.</p><textarea class="textarea mt-s" data-input="note" data-k="refl:${esc(key)}" data-title="Reflection · ${esc(L.title)}" placeholder="Write your reflection">${esc((FH.store.get('notes',{})['refl:'+key]||{}).t||'')}</textarea><p class="xs muted mt-s saved"></p>`);
+     S('Reflection', `<p class="small muted">Answer one question above in your own words. Your answer is ${FH.persistent?'kept for this visit only':'kept for this visit only'} and is not sent to a trainer yet.</p><textarea class="textarea mt-s" data-input="note" data-k="refl:${esc(key)}" data-title="Reflection · ${esc(L.title)}" placeholder="Write your reflection">${esc((FH.store.get('notes',{})['refl:'+key]||{}).t||'')}</textarea><p class="xs muted mt-s saved"></p>`);
   }
   const note=(FH.store.get('notes',{})[key]||{}).t||'';
   const done=FH.prog.done(key);

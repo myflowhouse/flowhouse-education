@@ -1,7 +1,7 @@
 /* flowhouse education — core: data assembly, state, router, layout helpers.
    FUNCTIONAL vs PROTOTYPE
    - Functional: all content, navigation, search and filters, lessons, quizzes and flashcards, the class planner,
-     production list and media library (saved in this browser only, with export/import).
+     production list and media library (kept for this visit only, with export/import).
    - Prototype: sign-in and roles (preview switcher, no authentication), student records, submissions, feedback,
      certificates, payments and enrollment. No backend is connected; nothing is sent or stored on a server. */
 window.FH = window.FH || {};
@@ -15,15 +15,14 @@ FH.$=$; FH.$$=$$; FH.esc=esc; FH.slug=slug;
 
 /* ---------- persistence: this browser only ---------- */
 const mem = {};
-let persistent = false;
-try { const k='__fhe'; window.localStorage.setItem(k,'1'); window.localStorage.removeItem(k); persistent = true; } catch(e) { persistent = false; }
+const persistent = false; /* no storage backend is connected: everything is held in memory for this visit */
 FH.persistent = persistent;
 FH.store = {
-  get(k, d){ try { if (persistent) { const v = localStorage.getItem('fhe:'+k); return v==null ? d : JSON.parse(v); } } catch(e){} return k in mem ? mem[k] : d; },
-  set(k, v){ mem[k]=v; try { if (persistent) localStorage.setItem('fhe:'+k, JSON.stringify(v)); } catch(e){} },
-  keys(){ const out=new Set(Object.keys(mem)); try{ if(persistent) for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i); if(k.startsWith('fhe:')) out.add(k.slice(4));} }catch(e){} return [...out]; }
+  get(k, d){ return k in mem ? JSON.parse(JSON.stringify(mem[k])) : d; },
+  set(k, v){ mem[k]=v; },
+  keys(){ return Object.keys(mem); }
 };
-FH.saveNote = persistent ? 'Saved in this browser only' : 'Preview only: not saved after you leave';
+FH.saveNote = 'Preview only: kept until you close or reload the page. Use Export to keep a copy';
 
 /* ---------- roles (preview only) ---------- */
 FH.roles = {

@@ -67,7 +67,7 @@ const ASSESS = [
 ];
 route('#/portal/assessments', (p, path) => { const g=G(path); if(g!==null) return g; FH._title='Assessments';
   const subs=FH.store.get('subs',{});
-  return FH.shell(path, FH.ptitle('My work','Assessments<span class="dot">.</span>')+`<div class="note note--proto">Preview. Submissions are saved in this browser only and are not sent to a trainer. Grading and instructor feedback need the student-records backend.</div>
+  return FH.shell(path, FH.ptitle('My work','Assessments<span class="dot">.</span>')+`<div class="note note--proto">Preview. Submissions are kept for this visit only and are not sent to a trainer. Grading and instructor feedback need the student-records backend.</div>
    <div class="tbl-wrap mt"><table class="tbl"><thead><tr><th>Course</th><th>Type</th><th>Assessment</th><th>Manual</th><th>Status</th><th></th></tr></thead><tbody>${ASSESS.map(a=>{const s=subs[a.id]; const t=FH.topicsByCode(a.c==='flowformer'?'ff':'fb',a.code)[0]; return `<tr><td>${esc(FH.courses[a.c].name)}</td><td>${esc(a.type)}</td><td>${esc(a.t)}</td><td>${t?`<a class="mlink" href="#/lesson/${a.c}/${t.id}">${esc(a.code)}</a>`:esc(a.code)}</td><td>${s?tag('draft','Draft saved'):tag('proto','Not started')}</td><td><button class="tlink xs" data-act="assessOpen" data-id="${a.id}">Open</button></td></tr>`;}).join('')}
    <tr><td>Both</td><td>Quiz</td><td>Anatomy quizzes and practice exam</td><td>—</td><td>${FH.store.get('quizHist',[]).length} attempts</td><td><a class="tlink xs" href="#/anatomy/quiz">Open</a></td></tr></tbody></table></div>`); });
 FH.acts.assessOpen=(el)=>{ const a=ASSESS.find(x=>x.id===el.dataset.id); const s=FH.store.get('subs',{})[a.id]||{}; const t=FH.topicsByCode(a.c==='flowformer'?'ff':'fb',a.code)[0];
