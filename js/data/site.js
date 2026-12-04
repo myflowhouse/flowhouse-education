@@ -1,0 +1,111 @@
+/* Site-wide editorial content and editable placeholders.
+   Rule: nothing here invents accreditations, faculty credentials, testimonials, dates, prices or final hours.
+   Any value wrapped in TBC() renders as a clearly marked placeholder for Samantha to fill in. */
+window.FH = window.FH || {};
+(function(FH){
+const TBC = (label) => ({tbc:true, label});
+FH.TBC = TBC;
+
+FH.site = {
+  name: 'flowhouse education',
+  title: 'The art, science & practice of movement.',
+  studio: 'Flowhouse · Rehoboth Beach, Delaware',
+  studioUrl: 'https://flowhouserb.com',
+  contactEmail: TBC('Education contact email'),
+  values: [
+    {k:'Intelligence', d:'Every exercise has a reason. We teach the why: the anatomy, the mechanics and the intention behind each choice.'},
+    {k:'Intention', d:'Nothing in a class is filler. Every block, spring change and cue is placed on purpose.'},
+    {k:'Connection', d:'Between breath and movement, teacher and client, one exercise and the next.'},
+    {k:'Precision', d:'Alignment, tempo and range taught exactly, so the work stays safe and effective.'},
+    {k:'Individuality', d:'One method, many bodies. We teach you to see the person in front of you and adapt the work to them.'}
+  ],
+  valuesNote: 'These five values sit above the methods. They do not replace the FlowFormer principles or the flowbarre pillars and principles, which come from the manuals.',
+  divisions: [
+    {id:'flowformer', n:'01', name:'FlowFormer', route:'#/flowformer', img:'img/bw/tezza-4146.jpg', imgAlt:'An instructor teaching on a FlowFormer at Flowhouse', kicker:'Instructor training', d:'The FlowFormer Method: our contemporary reformer system of springs, straps, shapes and intelligent programming. Twelve parts, from the method to assessment.'},
+    {id:'flowbarre', n:'02', name:'flowbarre', route:'#/flowbarre', img:'img/ed/fb-barre-hand.jpg', imgAlt:'A hand resting on a ballet barre', kicker:'Instructor training', d:'Barre teaching built on four pillars (Ballerina, Flow, Beat and Holistic) and six principles. Nine parts and a 77-exercise library.'},
+    {id:'anatomy', n:'03', name:'The Anatomy Library', route:'#/anatomy', img:'img/anat/map-muscles.jpg', imgAlt:'Anterior and posterior muscle plates', kicker:'Reference', d:'Fifteen chapters, interactive body maps, muscle profiles, flashcards and quizzes, written for movement teachers rather than medical students.'},
+    {id:'room', n:'04', name:'The Teacher\u2019s Room', route:'#/teachers-room', img:'img/ed/tr-notebook.jpg', imgAlt:'An open notebook with handwritten class notes', kicker:'For working instructors', d:'A private publication and studio for working instructors: The Monthly Edit, cues, sequences, the class planner, workshops and mentorship.'}
+  ],
+  philosophy: {
+    lede: 'We believe movement is something you learn to read, not just perform.',
+    paras: [
+      'flowhouse education is the teaching arm of Flowhouse, a reformer Pilates and barre studio in Rehoboth Beach. It exists so the standard of teaching in our rooms can be learned, practised and handed on with care.',
+      'Our programs bring together three things: the art of teaching (presence, timing, language and the room), the science of the body (anatomy, mechanics and evidence-informed practice) and the practice itself, hour after hour on the FlowFormer and at the barre.',
+      'We keep the distinctions clear. Where something is established anatomy, we say so and cite it. Where it is evidence-informed, we say how strong the evidence is. Where it is the Flowhouse method or a cueing preference, we name it as ours.'
+    ],
+    kinds: [
+      {tag:'fact', k:'Established anatomy', d:'Origins, insertions, innervation and joint actions, checked against standard references and cited.'},
+      {tag:'science', k:'Evidence-informed', d:'Guidance supported by research or professional bodies (for example ACOG on pregnancy). Strength of evidence noted.'},
+      {tag:'src', k:'Flowhouse method', d:'Our principles, pillars, class architecture and standards, taken from the training manuals.'},
+      {tag:'cue', k:'Cueing preference', d:'Language and imagery we like. Useful and intentional, but not the only right way.'},
+      {tag:'proposed', k:'Proposed', d:'New material drafted for this platform. Not yet approved by Flowhouse, and labelled as a draft until it is.'}
+    ]
+  },
+  about: {
+    lede: 'Flowhouse is a contemporary reformer Pilates and barre studio in Rehoboth Beach, Delaware.',
+    paras: [
+      'The studio teaches FlowFormer and flowbarre classes in a calm, intentional room. flowhouse education is how we train the teachers who lead them, and how we keep developing them once they do.',
+      'Phase One brings together our two instructor trainings, an Anatomy Library and a private Teacher\u2019s Room. Further specialty programs will follow in later phases.'
+    ],
+    founder: {name:'Samantha Ghabra', role:'Founder, Flowhouse', img:'img/bw/founder-sam-bw.jpg', bio: TBC('Founder biography (approved wording)')}
+  },
+  faculty: [
+    {name: TBC('Lead trainer name'), role:'Lead Trainer, FlowFormer', bio: TBC('Biography and credentials (as approved)')},
+    {name: TBC('Lead trainer name'), role:'Lead Trainer, flowbarre', bio: TBC('Biography and credentials (as approved)')},
+    {name: TBC('Mentor name'), role:'Mentor & Assessor', bio: TBC('Biography and credentials (as approved)')}
+  ],
+  faq: [
+    {q:'Do I need to be a Flowhouse instructor to train?', a:'No. Both trainings are open to movement professionals and committed students. Each program page lists its own prerequisites, and some will be confirmed before enrollment opens.'},
+    {q:'Is this training accredited or eligible for continuing-education credits?', a:'Not at this stage. We make no accreditation or CE claims. If that changes, it will be stated here and on the program pages with the awarding body named.'},
+    {q:'How is the training delivered?', a:'Each program combines online lessons in this platform with in-studio practical sessions, observation and practice teaching. The exact format and dates are still being finalised.'},
+    {q:'What do I receive on completion?', a:'Graduates receive a Flowhouse certificate of completion for the program and access to The Teacher\u2019s Room. Completion requirements are set out on each program page.'},
+    {q:'Can I take FlowFormer and flowbarre together?', a:'Yes. They are separate programs with their own assessments, but they share the Anatomy Library and the Movement Library.'},
+    {q:'How much does it cost, and when does it start?', a:'Pricing, dates and final hours will be published when enrollment opens. You can register your interest on the Apply & Enroll page now.'},
+    {q:'Is the student portal live?', a:'The portal on this site is a working preview. Sign-in, payments and permanent student records need a secure backend, which has not been connected yet. Nothing you enter in the preview is sent anywhere.'},
+    {q:'Are the anatomy illustrations accurate?', a:'Anatomy plates are rendered from BodyParts3D and Z-Anatomy (open-licensed 3D anatomy models) with their attribution kept. We do not use AI-generated anatomy as educational reference. Every educational illustration is reviewed before publication.'}
+  ],
+  // Editable program facts. Values that are not final are TBC placeholders.
+  programs: {
+    flowformer: {
+      name:'FlowFormer', full:'FlowFormer Instructor Training', manual:'FlowFormer Method · Instructor Training Manual',
+      hero:'img/bw/tezza-4146.jpg', heroAlt:'Instructor guiding a client on the FlowFormer',
+      strap:'The contemporary reformer, taught with intelligence.',
+      overview:'FlowFormer Instructor Training teaches the FlowFormer Method from the inside out: the history and principles of Pilates, the machine and its springs, applied anatomy, the art of cueing, class architecture, the movement library, modifications and safety, and the path to teaching your own room.',
+      philosophy:'The FlowFormer Method is a structured, full-body approach to the reformer. Every class follows a deliberate architecture, every spring choice has a purpose, and every cue is layered with care. We teach instructors to understand why the method works, not only how to run it.',
+      who:['Movement teachers who want to teach FlowFormer classes at Flowhouse or a licensed studio','Experienced Pilates instructors adding a contemporary reformer system','Committed FlowFormer clients ready to begin teaching (see prerequisites)'],
+      outcomes:['Teach a complete 50-minute FlowFormer class using the method\u2019s class architecture','Choose and explain spring loads for each exercise and each body','Cue with the P.E.A.C.E. R&R method and offer safe hands-on assists with consent','Apply anatomy to exercise selection, modifications and progressions','Adapt the work for common injuries, pregnancy, joint replacement and osteoporosis','Observe, give feedback and continue growing as an instructor'],
+      prereq:[TBC('Minimum classes taken on the FlowFormer'), TBC('Prior teaching or movement experience required'), 'Current CPR/AED certification is recommended before practical assessment', TBC('Age and other eligibility requirements')],
+      format:[TBC('Delivery format (online + in-studio weekends, etc.)'), 'Online lessons in this platform, studied at your own pace', 'In-studio practical sessions with a Flowhouse trainer', 'Observation hours and practice teaching, logged in the portal'],
+      hours:[{k:'Online study', v:TBC('hours')},{k:'In-studio contact', v:TBC('hours')},{k:'Observation', v:TBC('hours')},{k:'Practice teaching', v:TBC('hours')},{k:'Total', v:TBC('hours')}],
+      materials:['FlowFormer Method Instructor Training Manual (digital)','The Anatomy Library and Movement Library','Class planner and observation-log templates', TBC('Printed manual or kit, if included')],
+      assessment:['Knowledge checks at the end of each part','Written assessment covering the method, anatomy and safety','Observation log and practice-teaching log, reviewed by a trainer','Practical assessment: teaching a FlowFormer class to the standard in Part 12'],
+      completion:['All parts and knowledge checks complete','Required observation and practice-teaching hours logged and signed off', 'Written and practical assessments passed', 'Certificate of completion issued by Flowhouse'],
+      pricing:[{k:'Tuition', v:TBC('price')},{k:'Payment plan', v:TBC('options')},{k:'Flowhouse instructor rate', v:TBC('if offered')}],
+      dates:[{k:'Next cohort', v:TBC('dates')},{k:'Application deadline', v:TBC('date')}],
+      faq:[{q:'Do I need my own FlowFormer?',a:'No. Practical sessions take place in the studio. A machine is not required for the online lessons.'},{q:'How long do I have to complete the training?',a:'The completion window will be confirmed when enrollment opens.'},{q:'Is FlowFormer the same as classical reformer Pilates?',a:'It grows out of the Pilates tradition (Part 1 covers the lineage), but it is its own method with its own class architecture, springs and repertoire.'}]
+    },
+    flowbarre: {
+      name:'flowbarre', full:'flowbarre Teacher Training', manual:'flowbarre · Teacher Training Manual',
+      hero:'img/ed/fb-releve.jpg', heroAlt:'Feet in relevé at the barre',
+      strap:'Ballerina. Flow. Beat. Holistic.',
+      overview:'flowbarre Teacher Training teaches the method behind a flowbarre class: its lineage, four pillars and six principles, posture and alignment, anatomy for barre, technique, the 45-minute class, the 77-exercise library, modifications and safety, and the craft of cueing and class design.',
+      philosophy:'flowbarre is ballet-informed strength work set to music. The four pillars describe what every class delivers (Ballerina posture and line, Flow between movements, Beat that drives the room, and a Holistic approach to the whole person), and six principles keep the work precise.',
+      who:['Instructors who want to teach flowbarre at Flowhouse','Barre, Pilates and group-fitness teachers adding a ballet-informed format','Experienced flowbarre clients ready to begin teaching (see prerequisites)'],
+      outcomes:['Teach the 45-minute flowbarre class with confident transitions and musicality','Explain and demonstrate the four pillars and six principles','Cue posture, alignment and anatomically appropriate turnout','Use the 77-exercise library with its regressions and progressions','Modify for knees, hips, back, wrists, shoulders, pregnancy and more, and know when to refer','Design classes and themes using intentional selection and sequencing'],
+      prereq:[TBC('Minimum flowbarre classes taken'), TBC('Prior teaching or movement experience required'), 'Current CPR/AED certification is recommended before practical assessment', TBC('Other eligibility requirements')],
+      format:[TBC('Delivery format'), 'Online lessons in this platform', 'In-studio practical sessions with a Flowhouse trainer', 'Observation and practice teaching, logged in the portal'],
+      hours:[{k:'Online study', v:TBC('hours')},{k:'In-studio contact', v:TBC('hours')},{k:'Observation', v:TBC('hours')},{k:'Practice teaching', v:TBC('hours')},{k:'Total', v:TBC('hours')}],
+      materials:['flowbarre Teacher Training Manual (digital)','The Anatomy Library and Movement Library','Class-plan templates and music guidance', TBC('Printed manual or kit, if included')],
+      assessment:['Knowledge checks at the end of each part','Anatomy review and knowledge assessment (manual 10.5–10.6)','Practical assessment and observation (manual 10.7)','Self-reflection (manual 10.9)'],
+      completion:['Graduation requirements as set out in manual 10.4', 'Required observation and practice-teaching hours logged', 'Assessments passed and signed off', 'Certificate of completion issued by Flowhouse'],
+      pricing:[{k:'Tuition', v:TBC('price')},{k:'Payment plan', v:TBC('options')},{k:'Flowhouse instructor rate', v:TBC('if offered')}],
+      dates:[{k:'Next cohort', v:TBC('dates')},{k:'Application deadline', v:TBC('date')}],
+      faq:[{q:'Do I need a dance background?',a:'No. flowbarre is ballet-informed, and Part 1 teaches the language of barre from the beginning.'},{q:'Is music licensing covered?',a:'Part 2 covers music in class. Licensing arrangements for your own studio are your responsibility, and guidance will be confirmed.'},{q:'How many exercises will I learn?',a:'The manual\u2019s library has 77 exercises, each with setup, execution, breath, cues, regressions, progressions and safety notes.'}]
+    }
+  },
+  apply: {
+    steps:['Choose your program','Register your interest','Short application and conversation','Enrollment and payment (opens when dates are confirmed)','Begin your online lessons'],
+    note:'Enrollment and payment are not open yet. The form below opens a pre-addressed email from your device. Nothing is stored or charged on this site.'
+  }
+};
+})(window.FH);

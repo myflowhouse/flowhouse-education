@@ -1,214 +1,268 @@
-/* flowhouse education — core: state, helpers, router, shared components */
-(function(){
-const FH = window.FH;
-FH.v = {};
+/* flowhouse education — core: data assembly, state, router, layout helpers.
+   FUNCTIONAL vs PROTOTYPE
+   - Functional: all content, navigation, search and filters, lessons, quizzes and flashcards, the class planner,
+     production list and media library (saved in this browser only, with export/import).
+   - Prototype: sign-in and roles (preview switcher, no authentication), student records, submissions, feedback,
+     certificates, payments and enrollment. No backend is connected; nothing is sent or stored on a server. */
+window.FH = window.FH || {};
+(function(FH){
+'use strict';
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const esc = (s) => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+FH.$=$; FH.$$=$$; FH.esc=esc; FH.slug=slug;
 
-/* ---------- state (kept in memory for the session; a production build would save to the member's account) ---------- */
-let mem = null;
-function load(){ return mem; }
-function persist(){ mem = FH.s; }
-FH.save = persist;
+/* ---------- persistence: this browser only ---------- */
+const mem = {};
+let persistent = false;
+try { const k='__fhe'; window.localStorage.setItem(k,'1'); window.localStorage.removeItem(k); persistent = true; } catch(e) { persistent = false; }
+FH.persistent = persistent;
+FH.store = {
+  get(k, d){ try { if (persistent) { const v = localStorage.getItem('fhe:'+k); return v==null ? d : JSON.parse(v); } } catch(e){} return k in mem ? mem[k] : d; },
+  set(k, v){ mem[k]=v; try { if (persistent) localStorage.setItem('fhe:'+k, JSON.stringify(v)); } catch(e){} },
+  keys(){ const out=new Set(Object.keys(mem)); try{ if(persistent) for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i); if(k.startsWith('fhe:')) out.add(k.slice(4));} }catch(e){} return [...out]; }
+};
+FH.saveNote = persistent ? 'Saved in this browser only' : 'Preview only: not saved after you leave';
 
-/* ---------- curriculum index ---------- */
-const minutesFor = (s)=>{ let h=0; for(const c of s) h=(h*31+c.charCodeAt(0))%997; return 7 + (h % 9); };
-FH.lessons = {}; FH.lessonOrder = {};
-FH.allExercises = FH.ffExercises.concat(FH.extraExercises);
-FH.exById = Object.fromEntries(FH.allExercises.map(e=>[e.id,e]));
-FH.courses.forEach(c=>{
-  const order=[];
-  c.chapters.forEach((ch,ci)=>{
-    ch.n = ci+1; ch.id = c.id+'-'+(ci+1); ch.items=[];
-    ch.l.forEach((l,li)=>{
-      const [t,d,m] = l;
-      const L = {id:`${c.id}-${ci+1}-${li+1}`, course:c.id, ch:ci, n:li+1, title:t, desc:d, min:m||minutesFor(t), type:'lesson', review:!!ch.review};
-      ch.items.push(L); order.push(L.id); FH.lessons[L.id]=L;
-    });
-    const isFinal = /final assessment/i.test(ch.t);
-    if(!isFinal){
-      const K = {id:`${c.id}-${ci+1}-kc`, course:c.id, ch:ci, n:ch.items.length+1, title:'Knowledge check', desc:`A short check on the ideas in “${ch.t}”.`, min:6, type:'check', review:true};
-      ch.items.push(K); order.push(K.id); FH.lessons[K.id]=K;
-    }
-    if(c.id==='flowformer' && [3,6,7,8,11].includes(ci+1)){
-      const A = {id:`${c.id}-${ci+1}-pa`, course:c.id, ch:ci, n:ch.items.length+1, title:'Practical assignment', desc:assignmentText(c.id,ci+1), min:45, type:'assignment', review:true};
-      ch.items.push(A); order.push(A.id); FH.lessons[A.id]=A;
-    }
-  });
-  FH.lessonOrder[c.id]=order;
-  c.lessonCount = c.chapters.reduce((a,ch)=>a+ch.l.length,0);
-  c.minutes = order.reduce((a,id)=>a+FH.lessons[id].min,0);
+/* ---------- roles (preview only) ---------- */
+FH.roles = {
+  visitor:{label:'Visitor', d:'Public pages only'},
+  student:{label:'Student', d:'Courses, libraries, assessments and logs'},
+  instructor:{label:'Flowhouse instructor', d:'Everything a graduate has, plus the Instructor Handbook'},
+  graduate:{label:'Graduate', d:'Libraries and The Teacher\u2019s Room'},
+  admin:{label:'Admin', d:'Full management, production and media library'}
+};
+FH.permMap = {
+    portal:['student','instructor','graduate','admin'],
+    courses:['student','instructor','graduate','admin'],
+    library:['student','instructor','graduate','admin'],
+    anatomy:['student','instructor','graduate','admin'],
+    room:['instructor','graduate','admin'],
+    roomPreview:['student'],
+    handbook:['instructor','admin'],
+    admin:['admin']
+};
+FH.can = (perm, role) => (FH.permMap[perm]||[]).includes(role||FH.state.role);
+FH.state = { role: FH.store.get('role','visitor'), name: FH.store.get('name','') };
+FH.setRole = (r, name) => { FH.state.role=r; FH.state.name=name||FH.roles[r].label; FH.store.set('role',r); FH.store.set('name',FH.state.name); };
+
+/* ---------- data assembly ---------- */
+const FIXH={'Watchfor':'Watch for','Whatitis':'What it is','Contra indications':'Contraindications','Whatitdoes':'What it does'};
+FH.normBlocks = (t) => { const out=[]; (t.blocks||[]).forEach(b => { let h=FIXH[b.h]||b.h; const prev=out[out.length-1];
+  if (prev && !prev.p.length && h && /^[a-z]/.test(h)) { prev.h=(prev.h+' '+h).trim(); prev.p=b.p; return; }
+  if (!h && prev && !b.p.length) return; out.push({h, p:b.p}); }); t.blocks=out.filter(b=>b.h||b.p.length); };
+[...(FH.ffManual||[]), ...(FH.fbManual||[])].forEach(FH.normBlocks);
+FH.topics = {};
+[...(FH.ffManual||[]), ...(FH.fbManual||[])].forEach(t => { FH.topics[t.id] = t; });
+FH.topicsByCode = (src, code) => (src==='ff'?FH.ffManual:FH.fbManual).filter(t => t.code===code);
+
+// Muscles: manual profiles first (FlowFormer, then flowbarre extras), then drafted extras.
+FH.muscles = {};
+(FH.manualMuscles||[]).forEach(m => { if(!FH.muscles[m.id]) FH.muscles[m.id] = m; });
+(FH.draftMuscles||[]).forEach(m => { FH.muscles[m.id] = Object.assign({src:'draft'}, m); });
+FH.muscleList = Object.values(FH.muscles);
+const MUSCLE_RX = [
+ [/trapez/i,'trapezius'],[/rhomboid/i,'rhomboids'],[/pector|chest/i,'pectoralis-major-minor'],[/latiss|lats\b/i,'latissimus-dorsi'],[/deltoid|shoulder(?! stab)/i,'deltoid'],
+ [/bicep/i,'biceps-brachii'],[/tricep/i,'triceps-brachii'],[/rotator|infraspin|supraspin|teres minor|subscap/i,'rotator-cuff'],[/serratus/i,'serratus-anterior'],
+ [/transvers/i,'transversus-abdominis'],[/rectus abd|abdominals?\b|abdominis/i,'rectus-abdominis'],[/oblique/i,'internal-external-obliques'],[/erector|spinal extensor|back extensor/i,'erector-spinae'],
+ [/multifid/i,'multifidus'],[/quadratus/i,'quadratus-lumborum'],[/diaphragm/i,'the-diaphragm-the-core-connection'],[/pelvic floor/i,'the-pelvic-floor'],
+ [/tensor|tfl/i,'tensor-fasciae-latae'],[/iliotib|it band/i,'iliotibial-band'],[/hip flexor|iliopsoas|psoas|iliacus/i,'hip-flexors'],[/glute|seat/i,'gluteal-muscles'],[/piriform|deep rotator|external rotator/i,'piriformis'],
+ [/adduct|inner thigh|gracilis|pectineus/i,'adductors-abductors'],[/abduct/i,'adductors-abductors'],[/quad|rectus femoris|vastus/i,'quadriceps'],[/hamstring|biceps femoris|semitend|semimem/i,'hamstrings'],
+ [/calf|calves|gastroc|soleus/i,'calves-feet'],[/tibialis/i,'tibialis-anterior'],[/foot|feet|arch|intrinsic|toe/i,'the-feet'],[/levator/i,'levator-scapulae']
+];
+FH.muscleFor = (s) => { for (const [rx,id] of MUSCLE_RX) if (rx.test(s) && FH.muscles[id]) return id; return null; };
+
+// Movement library: one list for both repertoires.
+const FB_SECTION = {'7.2':'Warm-up','7.3':'Upper body','7.4':'Upper body','7.5':'Thighs','7.6':'Stretch','7.7':'Seat','7.8':'Stretch','7.9':'Core','7.10':'Core','7.11':'Back','7.12':'Closing'};
+const FF_SECTION = {'Plank variations':'Core','Center core':'Core','Long box':'Back','Arms in straps':'Upper body','Obliques':'Obliques','Lunges':'Lower body','Standing exercises':'Lower body','Supine exercises':'Lower body','Footwork':'Lower body','Glute-focused movement':'Lower body','Side-lying exercises':'Lower body','Kneeling exercises':'Lower body','Upper body':'Upper body','Integrated full-body':'Full body','Stretch and recovery':'Stretch'};
+const JOINT = (txt) => {
+  const j=new Set(); const t=txt.toLowerCase();
+  if(/squat|plié|plie|lunge|chair|footwork|press|sit/.test(t)) {j.add('Hip flexion/extension'); j.add('Knee flexion/extension');}
+  if(/hinge|bridge|hip extension|glute|kick|arabesque|donkey|fold/.test(t)) j.add('Hip flexion/extension');
+  if(/abduct|side|clam|fire|second/.test(t)) j.add('Hip abduction/adduction');
+  if(/adduct|inner thigh|squeeze/.test(t)) j.add('Hip abduction/adduction');
+  if(/relev|heel|calf|toe|point|flex/.test(t)) j.add('Ankle plantarflexion/dorsiflexion');
+  if(/crunch|curl|roll|flexion|tuck|c-curve|pike|jack/.test(t)) j.add('Spinal flexion');
+  if(/extension|swan|swim|back|prone|cobra|birddog/.test(t)) j.add('Spinal extension');
+  if(/twist|rotat|oblique|saw/.test(t)) j.add('Spinal rotation');
+  if(/mermaid|lateral|side bend|side stretch/.test(t)) j.add('Lateral flexion');
+  if(/row|pull|lat|rhomboid|swim/.test(t)) j.add('Shoulder extension/retraction');
+  if(/push|press|chest|plank|tricep/.test(t)) j.add('Shoulder flexion/protraction');
+  if(/bicep|curl/.test(t)) j.add('Elbow flexion/extension');
+  if(/tricep|push/.test(t)) j.add('Elbow flexion/extension');
+  if(!j.size) j.add('Multi-joint');
+  return [...j];
+};
+FH.moves = [];
+(FH.ffExercises||[]).forEach(e => {
+  const all=[...(e.primary||[]),...(e.secondary||[])];
+  FH.moves.push({id:e.id, prog:'ff', progName:'FlowFormer', name:e.name, difficulty:e.difficulty||'Not specified', position:e.position||'—', equipment:'FlowFormer', pattern:e.pattern||'—',
+    joints:JOINT(e.name+' '+(e.pattern||'')), section:FF_SECTION[e.category]||e.category, category:e.category, props:/box/i.test(e.name+e.equipment)?['Long box']:/strap/i.test(e.name+e.equipment)?['Straps']:['None'],
+    mods:(e.regressions||[]).length>0, muscles:[...new Set(all.map(FH.muscleFor).filter(Boolean))], primary:e.primary||[], photo:e.photo, raw:e, code:'8', spring:e.spring});
 });
-function assignmentText(cid,n){
-  return ({3:'Set up a FlowFormer for five exercises from different categories, then film a two-minute walkthrough of your spring and strap choices.',
-   6:'Teach three exercises from the movement vocabulary to a friend or colleague. Record your cues and submit a written reflection.',
-   7:'Build a complete 50-minute signature class in the Programming Room and submit it for mentor feedback.',
-   8:'Teach a ten-minute block to a practice group and submit a short recording focused on your verbal cueing.',
-   11:'Complete and submit your observation log for ten classes and two practice teaching sessions.'})[n];
-}
+(FH.fbExercises||[]).forEach(e => {
+  const sec=e.code.split('.').slice(0,2).join('.');
+  const props=[]; const p=(e.props||'')+' '+(e.equipment||'');
+  if(/barre/i.test(e.props)) props.push('Barre'); if(/mat/i.test(p)) props.push('Mat'); if(/ball/i.test(p)) props.push('Ball'); if(/block/i.test(p)) props.push('Block'); if(/weight|dumbbell/i.test(p)) props.push('Hand weights'); if(/band|loop/i.test(p)) props.push('Band'); if(!props.length) props.push('None');
+  const pos = /seated|sitting/i.test(e.props)?'Seated':/supine|on (your|the) back/i.test(e.props)?'Supine':/prone|on (your|the) (belly|stomach)/i.test(e.props)?'Prone':/plank/i.test(e.props)?'Plank':/kneel|all fours|quadruped/i.test(e.props)?'Kneeling':/side-lying|side lying|on (your|the) side/i.test(e.props)?'Side-lying':/stand/i.test(e.props)?'Standing':'—';
+  const all=[...(e.primary||[]),...(e.secondary||[])];
+  FH.moves.push({id:e.id, prog:'fb', progName:'flowbarre', name:e.name, difficulty:'All levels', position:pos, equipment:/barre/i.test(e.props)?'Barre':'Mat / open floor', pattern:(e.tags||'').split('·')[0].trim().replace(/\b\w/g,c=>c.toUpperCase()).replace(/\B\w+/g,w=>w.toLowerCase()),
+    joints:JOINT(e.name+' '+(e.focus||'')), section:FB_SECTION[sec]||e.section, category:e.section, props, mods:(e.regressions||'').length>0, muscles:[...new Set(all.map(FH.muscleFor).filter(Boolean))], primary:e.primary||[], photo:(e.photos&&e.photos[0]&&e.photos[0].src)||'', raw:e, code:e.code});
+});
+FH.moveById = {}; FH.moves.forEach(m => FH.moveById[m.prog+':'+m.id]=m);
+FH.movesForMuscle = (mid) => FH.moves.filter(m => m.muscles.includes(mid));
+FH.findMoves = (kw) => FH.moves.filter(m => (m.id+' '+m.name.toLowerCase()).includes(kw)).slice(0,4);
 
-/* ---------- seed sample state ---------- */
-function seed(){
-  const done={};
-  const ff=FH.lessonOrder.flowformer;
-  ff.slice(0,  ff.indexOf('flowformer-3-6')).forEach(id=>done[id]=1);
-  FH.lessonOrder.yin.forEach(id=>done[id]=1);
-  FH.lessonOrder.anatomy.slice(0,10).forEach(id=>done[id]=1);
-  return {
-    v:1, auth:false,
-    user:{name:'Hannah', last:'', email:'hannah@flowhouserb.com', role:'Instructor', since:'2025', bio:'Reformer Yin lead. Teaching Monday nights at Flowhouse, Rehoboth Beach.', avatar:'img/site/ed-avatar.jpg', admin:true},
-    enrolled:['flowformer','anatomy','yin','continuing'],
-    done, bookmarks:['flowformer-3-3','flowformer-2-5'],
-    notes:{'flowformer-2-5':'Try a 4-count lower on lunges in Monday class. Watch the room for gripping in the shoulders.','flowformer-3-3':'Heavier spring = more support on lunges. Lighter = more core on planks.'},
-    quick:'Ask Sam about the January cue workshop — bring my side plank layering.',
-    saved:['side-plank','floor-lunge','kneeling-crunch','mermaid-release','facing-front-serve-a-tray','supported-butterfly'],
-    plans:[ planFrom('flowformer','p-sample-1',true), planFrom('yin','p-sample-2',true) ],
-    ce:[{date:'2026-10-10',title:'Team training: spring safety refresher',hours:1.5,kind:'Recorded team training'},{date:'2026-11-14',title:'Workshop: holding space in a full room',hours:2,kind:'Monthly workshop'},{date:'2026-11-28',title:'Article: The first thirty seconds',hours:.5,kind:'Educational article'}],
-    status:{}, visible:{}, approved:{}, announcements:null,
-    applications:[{name:'Morgan Ellis',program:'FlowFormer Teacher Training',date:'1 Dec 2026',status:'New'},{name:'Priya Shah',program:'FlowBarre Teacher Training',date:'28 Nov 2026',status:'Interview'},{name:'Jordan Lee',program:'FlowFormer Teacher Training',date:'20 Nov 2026',status:'Accepted'}],
-    inquiries:[{studio:'Partner studio (name withheld)',city:'Mid-Atlantic',date:'Oct 2026',status:'Confirmed for July 2027'}],
-    journal:[{date:'2026-11-30',prompt:'What did the room teach you this week?',text:'Monday Yin was quieter than usual. I let the final rest run a full minute longer and nobody moved. Next week: fewer words in the hip shapes.'}],
-    certs:[{course:'yin',date:'March 2026'},{course:'flowformer-legacy',date:'September 2025',title:'FlowFormer Teacher Training (2025 cohort)'}]
-  };
-}
-function planFrom(fmt,id,sample){
-  const s = FH.sampleSequences[fmt];
-  const blocks = s.blocks.map(b=>({name:b, items:s.items.filter(i=>i[0]===b).map(i=>({ex:i[1],min:i[2],spring:i[3]||((FH.exById[i[1]]||{}).spring||'').replace('None',''),reps:i[4]||'',note:i[5]||''}))}));
-  return {id, name:s.name, format:s.format, updated:'Dec 2026', sample:!!sample, blocks};
-}
-FH.planFrom = planFrom;
-FH.s = load() || seed();
-FH.reset = ()=>{ FH.s = seed(); FH.s.auth=true; persist(); };
+// Courses → parts → lessons
+FH.courses = {};
+(FH.courseDefs||[]).forEach(c => {
+  const src=c.src, list=src==='ff'?FH.ffManual:FH.fbManual;
+  const parts = [...c.parts]; if (c.appendix) parts.push(Object.assign({n:'A', appendix:true}, c.appendix));
+  parts.forEach(p => {
+    let topics = p.partCode ? list.filter(t => t.code.split('.')[0]===p.partCode) : list.filter(t => (p.codes||[]).includes(t.code));
+    if (p.codes) topics.sort((a,b)=> p.codes.indexOf(a.code)-p.codes.indexOf(b.code)||a.page-b.page);
+    p.lessons = topics.map(t => ({id:t.id, title:t.title, code:t.code, topic:t, page:t.page}));
+    (p.proposed||[]).forEach(x => p.lessons.push(Object.assign({proposed:true, code:'—', topic:null}, x, {draft:(FH.proposedLessons||{})[x.id]})));
+    if (p.library) p.lessons.push({id:c.id+'-library', title: src==='ff' ? 'The 71 FlowFormer exercises' : 'The 77 flowbarre exercises', code:src==='ff'?'8.2–8.8':'7.2–7.12', library:src});
+  });
+  c.allParts = parts;
+  c.lessons = parts.flatMap(p => p.lessons.map(l => Object.assign(l, {course:c.id, part:p})));
+  FH.courses[c.id] = c;
+});
+FH.lessonById = {}; Object.values(FH.courses).forEach(c => c.lessons.forEach(l => FH.lessonById[c.id+':'+l.id]=l));
 
-/* ---------- helpers ---------- */
-FH.esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-FH.course = id => FH.courses.find(c=>c.id===id);
-FH.status = c => FH.s.status[c.id] || c.status;
-FH.isVisible = c => FH.s.visible[c.id] !== false;
-FH.progress = cid => { const o=FH.lessonOrder[cid]; const d=o.filter(id=>FH.s.done[id]).length; return {done:d,total:o.length,pct:Math.round(d/o.length*100)}; };
-FH.nextLesson = cid => FH.lessonOrder[cid].find(id=>!FH.s.done[id]) || FH.lessonOrder[cid][0];
-FH.isDraft = L => L.review && !FH.s.approved[L.course+'-'+(L.ch+1)];
-FH.chDraft = (c,ch) => ch.review && !FH.s.approved[ch.id];
-FH.fmtMin = m => m>=60 ? `${Math.floor(m/60)} h ${m%60?m%60+' min':''}`.trim() : `${m} min`;
-FH.ceHours = () => FH.s.ce.reduce((a,x)=>a+Number(x.hours||0),0);
+/* ---------- content status (admin) ---------- */
+FH.STATUSES = ['Not started','In development','Draft','Ready for review','Approved','Published'];
+FH.statusOf = (key, dflt) => (FH.store.get('status',{})[key]) || dflt;
+FH.setStatus = (key, v, note) => { const s=FH.store.get('status',{}); const old=s[key]; s[key]=v; FH.store.set('status',s); FH.logVersion(key, 'Status: '+(old||'—')+' → '+v, note); };
+FH.logVersion = (key, change, note) => { const v=FH.store.get('versions',[]); v.unshift({key, change, note:note||'', by:FH.state.name||'—', at:new Date().toISOString()}); FH.store.set('versions', v.slice(0,500)); };
+FH.defaultStatus = (l) => l.proposed ? 'Draft' : l.library ? 'In development' : 'Ready for review';
 
-FH.toast = (msg)=>{ const t=document.getElementById('toast'); t.textContent=msg; t.dataset.on='true'; clearTimeout(t._t); t._t=setTimeout(()=>t.dataset.on='false',2600); };
-FH.modal = (html)=>{ const m=document.getElementById('modal'); m.querySelector('.modal__box').innerHTML=html; m.dataset.open='true'; };
-FH.closeModal = ()=>{ document.getElementById('modal').dataset.open='false'; };
+/* ---------- progress, notes, bookmarks ---------- */
+FH.prog = {
+  done:(k)=>!!FH.store.get('done',{})[k],
+  toggle:(k)=>{const d=FH.store.get('done',{}); if(d[k]) delete d[k]; else d[k]=Date.now(); FH.store.set('done',d); const r=FH.store.get('recent',[]).filter(x=>x!==k); r.unshift(k); FH.store.set('recent',r.slice(0,12));},
+  visit:(k)=>{const r=FH.store.get('recent',[]).filter(x=>x!==k); r.unshift(k); FH.store.set('recent',r.slice(0,12)); FH.store.set('last',k);},
+  pct:(cid)=>{const c=FH.courses[cid]; const n=c.lessons.length; const d=c.lessons.filter(l=>FH.prog.done(cid+':'+l.id)).length; return {n,d,p:n?Math.round(d/n*100):0};}
+};
+FH.toggleSet = (key, id) => { const s=new Set(FH.store.get(key,[])); s.has(id)?s.delete(id):s.add(id); FH.store.set(key,[...s]); return s.has(id); };
+FH.inSet = (key, id) => FH.store.get(key,[]).includes(id);
 
-FH.draftNote = (txt)=>`<div class="draft-note"><b>Draft</b><span>${txt||'Technical instruction, anatomy guidance, safety recommendations and assessment criteria on this page are draft content awaiting Sam’s review.'}</span></div>`;
-FH.sampleNote = (txt)=>`<p class="sample-note">${txt||'Sample data shown for illustration.'}</p>`;
-
+/* ---------- small render helpers ---------- */
+FH.tbc = (v) => (v && v.tbc) ? `<span class="ph-field" title="Editable placeholder">${esc(v.label)} · to be confirmed</span>` : esc(v);
+FH.tag = (k, t) => `<span class="tag tag--${k}">${esc(t)}</span>`;
+FH.srcTag = (src, code, page) => `<span class="tag tag--src">${src==='ff'?'FlowFormer manual':src==='fb'?'flowbarre manual':'Draft'}${code?' · '+esc(code):''}${page?' · p. '+page:''}</span>`;
+FH.img = (src, alt, cls='', ratio='ph--43', bw=true) => `<figure class="ph ${ratio} ${bw?'bw':''} ${cls}"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async"></figure>`;
 FH.icon = {
-  play:'<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>',
-  pause:'<svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>',
-  heart:'<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
-  search:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5" stroke-linecap="round"/></svg>',
-  grip:'<svg viewBox="0 0 12 20"><circle cx="3" cy="4" r="1.4"/><circle cx="9" cy="4" r="1.4"/><circle cx="3" cy="10" r="1.4"/><circle cx="9" cy="10" r="1.4"/><circle cx="3" cy="16" r="1.4"/><circle cx="9" cy="16" r="1.4"/></svg>',
-  figure:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="32" cy="10" r="5"/><path d="M32 15v20M32 35l-8 20M32 35l8 20M20 24l12-4 12 4"/></svg>'
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  play:'<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>',
+  menu:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M3 7h18M3 12h18M3 17h18"/></svg>',
+  close:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M5 5l14 14M19 5 5 19"/></svg>'
 };
+FH.toast = (msg) => { const t=$('#toast'); t.textContent=msg; t.dataset.on='true'; clearTimeout(FH._tt); FH._tt=setTimeout(()=>t.dataset.on='false',2600); };
+FH.modal = (html) => { const m=$('#modal'); $('.modal__box',m).innerHTML=html+'<div class="mt"><button class="btn btn--ghost btn--sm" data-act="closeModal">Close</button></div>'; m.dataset.open='true'; };
+FH.download = (name, text, type='text/plain') => { const b=new Blob([text],{type}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},500); };
+FH.csv = (rows) => rows.map(r=>r.map(v=>{v=String(v==null?'':v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(',')).join('\n');
+FH.paras = (blocks) => blocks.map(b => `<div class="mblock"><h4>${esc(b.h)}</h4><div>${b.p.map(p=>`<p class="${p.k==='lead'?'lead':p.k==='quote'?'quote':''}">${esc(p.t)}</p>`).join('')}</div></div>`).join('');
 
-/* video placeholder */
-FH.video = (title, mins, poster)=>{
-  const dur = `${String(mins||12).padStart(2,'0')}:00`;
-  return `<div class="vid" data-vid>
-    ${poster?`<img src="${poster}" alt="" loading="lazy">`:''}
-    <span class="vid__soon">Lesson recording coming soon</span>
-    <span class="vid__title">${FH.esc(title||'')}</span>
-    <button class="vid__play" data-act="vid" aria-label="Play lesson video">${FH.icon.play}</button>
-    <div class="vid__bar"><button data-act="vid" aria-label="Play">${FH.icon.play}</button><span>00:00</span><div class="vid__track"><i></i><b></b></div><span>${dur}</span></div>
-    <span class="vid__msg">This recording is being filmed — it will appear here soon.</span>
-  </div>`;
+/* ---------- layout ---------- */
+const NAV = [
+  ['#/','Home'],['#/philosophy','Our Philosophy'],['#/training','Teacher Training'],['#/flowformer','FlowFormer'],['#/flowbarre','flowbarre'],
+  ['#/anatomy','The Anatomy Library'],['#/teachers-room','The Teacher\u2019s Room'],['#/about','About'],['#/faq','Frequently Asked Questions'],['#/apply','Apply & Enroll']
+];
+FH.NAV = NAV;
+const HDR_L = [['#/philosophy','Philosophy'],['#/training','Teacher Training'],['#/anatomy','Anatomy'],['#/teachers-room','Teacher\u2019s Room']];
+FH.header = (route) => {
+  const cur = (h) => (route===h || (h!=='#/' && route.startsWith(h))) ? 'aria-current="page"' : '';
+  const signed = FH.state.role!=='visitor';
+  return `<div class="proto-bar">Working preview. Sign-in, payments and student records are not connected to a backend yet. <a href="#/system">What works today</a></div>
+  <header class="hdr"><div class="hdr__row">
+    <nav class="hdr__l" aria-label="Primary">${HDR_L.map(([h,t])=>`<a href="${h}" ${cur(h)}>${t}</a>`).join('')}</nav>
+    <a href="#/" class="lockup" aria-label="flowhouse education home">flowhouse <em>education</em><span class="dot">.</span></a>
+    <div class="hdr__r">
+      <a class="lnk" href="#/about" ${cur('#/about')}>About</a><a class="lnk" href="#/apply" ${cur('#/apply')}>Apply &amp; Enroll</a>
+      ${signed?`<a class="btn btn--sm" href="#/portal">Portal</a>`:`<a class="btn btn--sm btn--ghost" href="#/login">Student Login</a>`}
+      <button class="burger" data-act="drawer" aria-label="Open menu">${FH.icon.menu}</button>
+    </div></div></header>
+  <div class="drawer" id="drawer" data-open="false" aria-hidden="true"><div class="drawer__head"><span class="lockup">flowhouse <em>education</em><span class="dot">.</span></span><button class="burger" style="display:inline-flex" data-act="drawer" aria-label="Close menu">${FH.icon.close}</button></div>
+    <nav>${NAV.map(([h,t])=>`<a href="${h}">${t}</a>`).join('')}<a href="${signed?'#/portal':'#/login'}">${signed?'Student Portal':'Student Login'}</a></nav></div>`;
 };
-
-/* ---------- auth gate ---------- */
-const PRIVATE = ['dashboard','learn','library','anatomy','programming','ce','team','account','admin','certificate'];
-
-/* ---------- header / footer ---------- */
-const MEMBER_NAV = [['dashboard','Dashboard'],['academy','The Academy'],['library','Movement Library'],['anatomy','Anatomy Library'],['programming','Programming Room'],['ce','Continuing Education'],['journal','The Instructor Journal'],['team','Team Hub'],['partnerships','Studio Partnerships'],['account','My Account'],['admin','Administrator']];
-function header(sec){
-  const s=FH.s, auth=s.auth;
-  const pub = [['academy','The Academy'],['home#method','The Method'],['partnerships','Studio Partnerships'],['journal','Journal']];
-  const cur = k => k===sec ? ' aria-current="page"':'';
-  const lock = `<a href="#/${auth?'dashboard':''}" class="lockup" aria-label="flowhouse education home">flowhouse <span>education.</span></a>`;
-  return `<header class="hdr hdr--dark"><div class="hdr__row">
-    ${auth ? `<nav class="pub pub--l" aria-label="Primary">${[['dashboard','Dashboard'],['academy','Academy'],['library','Library'],['programming','Programming'],['ce','Education']].map(([k,l])=>`<a href="#/${k}"${cur(k)}>${l}</a>`).join('')}</nav>${lock}
-      <div class="hdr__act"><a href="#/account" class="row" style="gap:.6rem" aria-label="My account"><span class="avatar"><img src="${s.user.avatar}" alt=""></span></a><button class="burger" data-act="drawer" aria-label="Open menu"><svg viewBox="0 0 30 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1 2h28M1 10h28M1 18h28"/></svg></button></div>`
-    : `<nav class="pub pub--l" aria-label="Primary">${pub.map(([k,l])=>`<a href="#/${k.replace('home','')}"${cur(k)}>${l}</a>`).join('')}</nav>${lock}
-      <div class="hdr__act"><a href="#/login" class="hdr__login">Instructor login</a><a href="#/apply" class="btn btn--pill btn--sm">Apply</a><button class="burger" data-act="drawer" aria-label="Open menu"><svg viewBox="0 0 30 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1 2h28M1 10h28M1 18h28"/></svg></button></div>`}
-  </div>
-  ${auth && sec!=='learn' ? `<div class="subnav"><div class="wrap">${MEMBER_NAV.filter(n=>n[0]!=='admin'||s.user.admin).map(([k,l])=>`<a href="#/${k}"${cur(k)}>${l}</a>`).join('')}</div></div>`:''}
-  </header>
-  <aside class="drawer" id="drawer" data-open="false" aria-label="Menu"><div class="drawer__head"><span class="lockup">flowhouse <span>education.</span></span><button data-act="drawer" aria-label="Close menu" style="font-size:1.6rem">×</button></div>
-  ${auth? `<nav>${MEMBER_NAV.filter(n=>n[0]!=='admin'||s.user.admin).map(([k,l])=>`<a href="#/${k}">${l}</a>`).join('')}</nav><p class="eyebrow">Public</p><nav><a href="#/">Education home</a></nav><button class="btn btn--ghost" style="margin-top:1.5rem" data-act="logout">Sign out</button>`
-   : `<nav><a href="#/">Home</a><a href="#/academy">The Academy</a><a href="#/#method">The Method</a><a href="#/partnerships">Studio Partnerships</a><a href="#/journal">Journal</a><a href="#/apply">Apply for training</a><a href="#/login">Instructor login</a></nav>`}
-  </aside>`;
-}
-function footer(){
-  return `<footer class="ftr"><div class="wrap">
+FH.footer = () => `<footer class="ftr"><div class="wrap">
   <div class="ftr__grid">
-    <div><p class="lockup">flowhouse <span>education.</span></p><p class="serif" style="font-size:1.35rem;margin-top:1rem;color:#e7d3c7">The art of movement.<br>The practice of teaching.</p><p class="small" style="margin-top:1rem;color:#9c918a">The professional education and teacher training division of Flowhouse, Rehoboth Beach, Delaware.</p></div>
-    <div><h5>Training</h5><ul>${FH.courses.filter(FH.isVisible).slice(0,6).map(c=>`<li><a href="#/academy/${c.id}">${c.short}</a></li>`).join('')}</ul></div>
-    <div><h5>Explore</h5><ul><li><a href="#/#method">The Flowhouse Method</a></li><li><a href="#/partnerships">Studio partnerships</a></li><li><a href="#/journal">The Instructor Journal</a></li><li><a href="#/#faq">Questions</a></li></ul></div>
-    <div><h5>Instructors</h5><ul><li><a href="#/login">Instructor login</a></li><li><a href="#/apply">Apply for training</a></li><li><a href="https://flowhouserb.com" target="_blank" rel="noopener">flowhouserb.com ↗</a></li><li><a href="mailto:education@flowhouserb.com">education@flowhouserb.com</a></li></ul></div>
+    <div><div class="lockup">flowhouse <em>education</em><span class="dot">.</span></div><p class="mt-s small" style="max-width:34ch;color:#b9b0a3">${esc(FH.site.title)} The professional education division of Flowhouse, Rehoboth Beach.</p></div>
+    <div><h5>Programs</h5><ul><li><a href="#/flowformer">FlowFormer</a></li><li><a href="#/flowbarre">flowbarre</a></li><li><a href="#/anatomy">The Anatomy Library</a></li><li><a href="#/teachers-room">The Teacher\u2019s Room</a></li></ul></div>
+    <div><h5>Institute</h5><ul><li><a href="#/philosophy">Our Philosophy</a></li><li><a href="#/about">About</a></li><li><a href="#/faq">FAQ</a></li><li><a href="#/bibliography">Bibliography</a></li></ul></div>
+    <div><h5>Students</h5><ul><li><a href="#/apply">Apply &amp; Enroll</a></li><li><a href="#/login">Student Login</a></li><li><a href="${FH.site.studioUrl}" target="_blank" rel="noopener">flowhouserb.com</a></li></ul></div>
   </div>
-  <div class="ftr__base"><span>© 2026 Flowhouse · Rehoboth Beach, Delaware</span><span>Prototype — videos, manuals and photography to be supplied by Flowhouse</span></div>
-  </div></footer>`;
-}
+  <div class="ftr__base"><span>\u00a9 2026 Flowhouse. No accreditation or continuing-education credit is claimed.</span><span>Anatomy plates: BodyParts3D (DBCLS) CC BY-SA 2.1 JP · Z-Anatomy CC BY-SA 4.0</span></div>
+</div></footer>`;
+
+// Portal shell
+FH.sideNav = (route) => {
+  const r = FH.state.role; const cur=(h)=> route===h || (h.length>2 && route.startsWith(h+'/')) ? 'aria-current="page"':'';
+  const L=(h,t,x='')=>`<a href="${h}" ${cur(h)}>${t}${x?`<span class="xs">${x}</span>`:''}</a>`;
+  let s = `<aside class="side" aria-label="Portal">`;
+  s += `<h6>Portal</h6>${L('#/portal','Welcome')}${L('#/portal/announcements','Announcements')}`;
+  if (FH.can('courses')) s += `<h6>Learning</h6>${L('#/course/flowformer','FlowFormer',FH.prog.pct('flowformer').p+'%')}${L('#/course/flowbarre','flowbarre',FH.prog.pct('flowbarre').p+'%')}${L('#/portal/progress','Progress')}${L('#/portal/workshops','Workshops')}${L('#/portal/downloads','Manuals & downloads')}`;
+  if (FH.can('library')) s += `<h6>Libraries</h6>${L('#/library','Movement Library')}${L('#/anatomy/home','Anatomy Library')}${L('#/anatomy/glossary','Glossary')}${L('#/anatomy/flashcards','Flashcards')}${L('#/anatomy/quiz','Quizzes & exams')}`;
+  s += `<h6>My work</h6>${L('#/portal/notes','Notes')}${L('#/portal/bookmarks','Bookmarks & saved')}${L('#/portal/assessments','Assessments')}${L('#/portal/logs','Observation & teaching logs')}${L('#/portal/feedback','Instructor feedback')}${L('#/portal/certificates','Certificates')}${L('#/portal/profile','Profile')}`;
+  if (FH.can('room') || FH.can('roomPreview')) s += `<h6>The Teacher\u2019s Room</h6>${L('#/room','Room home')}${L('#/room/edit','The Monthly Edit')}` + (FH.can('room') ? `${L('#/room/studio','Teaching Studio')}${L('#/room/cues','Cue Library')}${L('#/room/adjustments','Hands-On Adjustments')}${L('#/room/sequences','Sequence Library')}${L('#/room/planner','Class Planner')}${L('#/room/workshops','Workshop Library')}${L('#/room/journal','Instructor Journal')}${L('#/room/mentorship','Feedback & Mentorship')}${FH.can('handbook')?L('#/room/handbook','Instructor Handbook'):''}${L('#/room/community','Community')}` : '');
+  if (FH.can('admin')) s += `<h6>Admin</h6>${L('#/admin','Overview')}${L('#/admin/production','Production list')}${L('#/admin/media','Media library')}${L('#/admin/review','Content review')}${L('#/admin/users','Users & roles')}${L('#/admin/versions','Versions')}${L('#/admin/system','System status')}`;
+  s += `<div class="side__x" style="margin:2rem .6rem 0"><label class="lbl" for="roleSel">Preview as</label><select id="roleSel" class="select mt-s" data-change="role" style="padding:.45rem .5rem;font-size:.8rem">${Object.entries(FH.roles).filter(([k])=>k!=='visitor').map(([k,v])=>`<option value="${k}" ${k===r?'selected':''}>${v.label}</option>`).join('')}</select><p class="xs muted mt-s">${FH.saveNote}.</p><button class="tlink xs mt-s" data-act="signout">Sign out of preview</button></div>`;
+  return s + `</aside>`;
+};
+FH.shell = (route, inner) => `<div class="shell">${FH.sideNav(route)}<main class="main" id="main">${inner}</main></div>`;
+FH.ptitle = (eyebrow, title, right='') => `<div class="ptitle"><div><p class="eyebrow">${eyebrow}</p><h1 class="mt-s">${title}</h1></div><div class="row row--wrap">${right}</div></div>`;
+FH.gate = (perm, route) => {
+  if (FH.can(perm)) return null;
+  if (FH.state.role==='visitor') { location.hash = '#/login?next=' + encodeURIComponent(route); return ''; }
+  return FH.shell(route, FH.ptitle('Access','Not available for this role.') + `<p class="body">This area is for ${perm==='handbook'?'Flowhouse instructors':perm==='admin'?'administrators':'instructors and graduates'}. Use the "Preview as" menu to switch role.</p>`);
+};
 
 /* ---------- router ---------- */
-function parse(){
-  let h = location.hash.replace(/^#\/?/,'');
-  let anchor = null;
-  if(h.includes('#')){ [h,anchor] = h.split('#'); }
-  const [path,query] = h.split('?');
-  const parts = path.split('/').filter(Boolean);
-  return {sec:parts[0]||'home', parts, anchor, query:new URLSearchParams(query||'')};
-}
-FH.route = parse;
-function render(){
-  const r = parse();
-  let sec = r.sec;
-  if(!FH.s.auth && PRIVATE.includes(sec)){ FH._after = location.hash; sec='login'; }
-  if(sec==='admin' && !FH.s.user.admin) sec='dashboard';
-  const view = FH.v[sec] || FH.v.notfound;
-  const app = document.getElementById('app');
-  let main;
-  try { main = view(r); } catch(e){ console.error(e); main = FH.v.notfound(r); }
-  const bare = sec==='learn';
-  app.innerHTML = header(sec==='home'?'':sec) + `<main id="main">${main}</main>` + (bare?'':footer());
-  document.title = (FH._title ? FH._title+' — ' : '') + 'flowhouse education.';
-  FH._title = null;
-  if(r.anchor){ const el=document.getElementById(r.anchor); if(el){ requestAnimationFrame(()=>el.scrollIntoView()); } else window.scrollTo(0,0); }
-  else if(!FH._keepScroll) window.scrollTo(0,0);
-  FH._keepScroll=false;
-  (FH.after||[]).forEach(fn=>fn()); FH.after=[];
-}
-FH.render = render;
-FH.rerender = ()=>{ FH._keepScroll=true; const y=scrollY; render(); window.scrollTo(0,y); };
-FH.go = h => { if(location.hash===h) render(); else location.hash=h; };
-window.addEventListener('hashchange', render);
-
-/* ---------- global events ---------- */
-document.addEventListener('click', e=>{
-  const a = e.target.closest('[data-act]'); if(!a) return;
-  const act = a.dataset.act;
-  const fn = FH.acts[act]; if(fn){ e.preventDefault(); fn(a,e); }
-});
-FH.acts = {
-  drawer(){ const d=document.getElementById('drawer'); d.dataset.open = d.dataset.open==='true'?'false':'true'; },
-  logout(){ FH.s.auth=false; persist(); FH.go('#/'); },
-  closemodal(){ FH.closeModal(); },
-  vid(el){ const v=el.closest('[data-vid]'); const playing = v.dataset.playing==='true'; v.dataset.playing = playing?'false':'true';
-    v.querySelectorAll('[data-act=vid]').forEach(b=>b.innerHTML = playing?FH.icon.play:FH.icon.pause);
-    v.dataset.msg='true'; clearTimeout(v._t); v._t=setTimeout(()=>{v.dataset.msg='false'},2400); },
-  save(el){ const id=el.dataset.id; const s=FH.s.saved; const i=s.indexOf(id); if(i>-1){s.splice(i,1);FH.toast('Removed from saved exercises');} else {s.push(id);FH.toast('Saved to your favorites');} el.setAttribute('aria-pressed', i===-1); persist(); }
+FH.routes = [];
+FH.route = (pattern, fn) => { const keys=[]; const rx=new RegExp('^'+pattern.replace(/:(\w+)/g,(_,k)=>{keys.push(k);return '([^/?]+)';})+'(?:\\?.*)?$'); FH.routes.push({rx,keys,fn}); };
+FH.query = () => { const q=(location.hash.split('?')[1]||''); return Object.fromEntries(new URLSearchParams(q)); };
+FH.render = () => {
+  const hash = location.hash || '#/';
+  const path = hash.split('?')[0];
+  let html = null;
+  for (const r of FH.routes) { const m = path.match(r.rx); if (m) { const p={}; r.keys.forEach((k,i)=>p[k]=decodeURIComponent(m[i+1])); html = r.fn(p, path); break; } }
+  if (html === '') return; // redirected
+  if (html == null) html = FH.page404();
+  const isPortal = /^#\/(portal|course|lesson|library|ex|anatomy\/|muscle|room|admin)/.test(path);
+  $('#app').innerHTML = FH.header(path) + html + (isPortal ? '' : FH.footer());
+  document.title = (FH._title ? FH._title + ' · ' : '') + 'flowhouse education.';
+  FH._title = '';
+  if (!FH._keepScroll) window.scrollTo(0,0); FH._keepScroll=false;
+  (FH._after||[]).forEach(f=>f()); FH._after=[];
 };
-document.addEventListener('click', e=>{ if(e.target.id==='modal') FH.closeModal(); });
-document.addEventListener('keydown', e=>{ if(e.key==='Escape') FH.closeModal(); });
+FH.after = (f) => (FH._after=FH._after||[]).push(f);
+FH.rerender = () => { FH._keepScroll=true; const y=window.scrollY; FH.render(); window.scrollTo(0,y); };
+FH.page404 = () => `<section class="sec"><div class="wrap"><p class="eyebrow">Not found</p><h1 class="h1 mt">This page isn\u2019t here.</h1><p class="mt"><a class="tlink" href="#/">Return home</a></p></div></section>`;
 
-/* shared bits */
-FH.exCard = (e)=>`<article class="ex-card"><a href="#/library/${e.id}"><img src="${e.photo}" alt="${FH.esc(e.name)}" loading="lazy"><h4>${FH.esc(e.name)}</h4><p class="meta">${e.format} · ${e.category} · ${e.difficulty}</p></a><button class="save" data-act="save" data-id="${e.id}" aria-pressed="${FH.s.saved.includes(e.id)}" aria-label="Save ${FH.esc(e.name)}">${FH.icon.heart}</button></article>`;
-FH.progBar = (pct,ox)=>`<div class="prog${ox?' prog--ox':''}" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>`;
-FH.statusBadge = c => { const s=FH.status(c); return `<span class="badge">${s==='Enrolling'?'<span class="dot" style="color:#5d7a5a"></span>':s==='In development'?'<span class="dot" style="color:var(--ox)"></span>':'<span class="dot" style="color:var(--stone)"></span>'}${FH.esc(s)}</span>`; };
-
-window.addEventListener('DOMContentLoaded', render);
-})();
+/* ---------- events ---------- */
+FH.acts = {
+  drawer(){ const d=$('#drawer'); const o=d.dataset.open!=='true'; d.dataset.open=o; d.setAttribute('aria-hidden',!o); document.body.style.overflow=o?'hidden':''; },
+  closeModal(){ $('#modal').dataset.open='false'; },
+  signout(){ FH.setRole('visitor',''); location.hash='#/'; FH.toast('Signed out of the preview'); },
+  toggleDone(el){ FH.prog.toggle(el.dataset.k); FH.rerender(); FH.toast(FH.prog.done(el.dataset.k)?'Marked complete':'Marked incomplete'); },
+  bookmark(el){ const on=FH.toggleSet(el.dataset.set||'bookmarks', el.dataset.k); FH.rerender(); FH.toast(on?'Saved':'Removed'); },
+  print(){ window.print(); }
+};
+FH.changes = {
+  role(el){ FH.setRole(el.value); FH.render(); FH.toast('Previewing as '+FH.roles[el.value].label); },
+  note(el){ const n=FH.store.get('notes',{}); if(el.value.trim()) n[el.dataset.k]={t:el.value, at:Date.now(), title:el.dataset.title||''}; else delete n[el.dataset.k]; FH.store.set('notes',n); const s=el.parentElement.querySelector('.saved'); if(s) s.textContent=FH.saveNote+' · '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}); }
+};
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-act]'); if (a && FH.acts[a.dataset.act]) { e.preventDefault(); FH.acts[a.dataset.act](a, e); return; }
+  const l = e.target.closest('a[href^="#"]'); if (l && $('#drawer') && $('#drawer').dataset.open==='true') { FH.acts.drawer(); }
+  if (e.target.id==='modal') FH.acts.closeModal();
+});
+document.addEventListener('change', (e) => { const el=e.target.closest('[data-change]'); if (el && FH.changes[el.dataset.change]) FH.changes[el.dataset.change](el, e); });
+document.addEventListener('input', (e) => { const el=e.target.closest('[data-input]'); if (el && FH.changes[el.dataset.input]) FH.changes[el.dataset.input](el, e); });
+document.addEventListener('keydown', (e) => { if (e.key==='Escape') { FH.acts.closeModal(); const d=$('#drawer'); if(d && d.dataset.open==='true') FH.acts.drawer(); } });
+window.addEventListener('hashchange', () => { document.body.style.overflow=''; FH.render(); });
+FH.start = () => FH.render();
+})(window.FH);
