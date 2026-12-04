@@ -172,18 +172,34 @@ const NAV = [
 ];
 FH.NAV = NAV;
 const HDR_L = [['#/philosophy','Philosophy'],['#/training','Teacher Training'],['#/anatomy','Anatomy']];
+const MEGA = [
+  {id:'tt', t:'Teacher Training', cols:[
+    ['Instructor Trainings',[['#/flowformer','FlowFormer'],['#/flowbarre','flowbarre'],['#/training','Compare the trainings']]],
+    ['Libraries',[['#/library','The Movement Library'],['#/anatomy','The Anatomy Library'],['#/bibliography','Bibliography']]],
+    ['Enrollment',[['#/apply','Apply & Enroll'],['#/faq','Frequently Asked Questions'],['#/login','Student Login']]]],
+    foot:['Not sure where to start?',['#/training','Compare the trainings'],['#/apply','Register your interest']]},
+  {id:'why', t:'Why Flowhouse', cols:[
+    ['Our Approach',[['#/philosophy','Our Philosophy'],['#/philosophy','Our Values']]],
+    ['About Us',[['#/about','About Flowhouse'],['#/faq','Frequently Asked Questions']]],
+    ['The Studio',[[FH.site.studioUrl,'flowhouserb.com']]]],
+    foot:['Questions about training?',['#/faq','Read the FAQ'],['#/apply','Get in touch']]}
+];
 FH.header = (route) => {
   const cur = (h) => (route===h || (h!=='#/' && route.startsWith(h))) ? 'aria-current="page"' : '';
   const signed = FH.state.role!=='visitor';
   return `<div class="proto-bar">Working preview. Sign-in, payments and student records are not connected to a backend yet. <a href="#/system">What works today</a></div>
   <header class="hdr hdr--bb"><div class="hdr__row">
     <div class="hdr__l"><a href="#/" class="lockup" aria-label="flowhouse education home">flowhouse <em>education</em><span class="dot">.</span></a>
-    <nav aria-label="Primary">${HDR_L.map(([h,t])=>`<a href="${h}" ${cur(h)}>${t}</a>`).join('')}<a href="#/about" ${cur('#/about')}>About</a></nav></div>
+    <nav aria-label="Primary">${MEGA.map(m=>`<button type="button" class="hdr__mb" data-act="mega" data-m="${m.id}" aria-expanded="false" aria-controls="mega-${m.id}">${m.t}</button>`).join('')}<a href="#/anatomy" ${cur('#/anatomy')}>Anatomy Library</a></nav></div>
     <div class="hdr__r">
       ${signed?`<a class="btn btn--sm btn--hdr-o" href="#/portal">Portal</a>`:`<a class="btn btn--sm btn--hdr-o" href="#/login">Student Login</a>`}
       <a class="btn btn--sm btn--hdr" href="#/apply">Apply &amp; Enroll</a>
       <button class="burger" data-act="drawer" aria-label="Open menu">${FH.icon.menu}</button>
-    </div></div></header>
+    </div></div>
+    ${MEGA.map(m=>`<div class="mega" id="mega-${m.id}" data-open="false"><div class="mega__in">
+      <div class="mega__cols">${m.cols.map(([h,ls])=>`<div><h4>${h}</h4><ul>${ls.map(([u,t])=>`<li><a href="${u}"${u.startsWith('http')?' target="_blank" rel="noopener"':''}>${t}</a></li>`).join('')}</ul></div>`).join('')}</div>
+      <div class="mega__foot"><span>${m.foot[0]}</span>${m.foot.slice(1).map(([u,t])=>`<a href="${u}">${t}</a>`).join('')}</div>
+    </div></div>`).join('')}</header>
   <div class="drawer" id="drawer" data-open="false" aria-hidden="true"><div class="drawer__head"><span class="lockup">flowhouse <em>education</em><span class="dot">.</span></span><button class="burger" style="display:inline-flex" data-act="drawer" aria-label="Close menu">${FH.icon.close}</button></div>
     <nav>${NAV.map(([h,t])=>`<a href="${h}">${t}</a>`).join('')}<a href="${signed?'#/portal':'#/login'}">${signed?'Student Portal':'Student Login'}</a></nav></div>`;
 };
@@ -246,6 +262,8 @@ FH.page404 = () => `<section class="sec"><div class="wrap"><p class="eyebrow">No
 /* ---------- events ---------- */
 FH.acts = {
   drawer(){ const d=$('#drawer'); const o=d.dataset.open!=='true'; d.dataset.open=o; d.setAttribute('aria-hidden',!o); document.body.style.overflow=o?'hidden':''; },
+  mega(el){ const id=el.dataset.m, p=$('#mega-'+id), o=p.dataset.open!=='true'; FH.acts.megaClose(); if(o){p.dataset.open='true'; el.setAttribute('aria-expanded','true');} },
+  megaClose(){ document.querySelectorAll('.mega').forEach(m=>m.dataset.open='false'); document.querySelectorAll('.hdr__mb').forEach(b=>b.setAttribute('aria-expanded','false')); },
   closeModal(){ $('#modal').dataset.open='false'; },
   signout(){ FH.setRole('visitor',''); location.hash='#/'; FH.toast('Signed out of the preview'); },
   toggleDone(el){ FH.prog.toggle(el.dataset.k); FH.rerender(); FH.toast(FH.prog.done(el.dataset.k)?'Marked complete':'Marked incomplete'); },
@@ -258,12 +276,13 @@ FH.changes = {
 };
 document.addEventListener('click', (e) => {
   const a = e.target.closest('[data-act]'); if (a && FH.acts[a.dataset.act]) { e.preventDefault(); FH.acts[a.dataset.act](a, e); return; }
+  if (!e.target.closest('.mega')) FH.acts.megaClose(); else if (e.target.closest('a')) FH.acts.megaClose();
   const l = e.target.closest('a[href^="#"]'); if (l && $('#drawer') && $('#drawer').dataset.open==='true') { FH.acts.drawer(); }
   if (e.target.id==='modal') FH.acts.closeModal();
 });
 document.addEventListener('change', (e) => { const el=e.target.closest('[data-change]'); if (el && FH.changes[el.dataset.change]) FH.changes[el.dataset.change](el, e); });
 document.addEventListener('input', (e) => { const el=e.target.closest('[data-input]'); if (el && FH.changes[el.dataset.input]) FH.changes[el.dataset.input](el, e); });
-document.addEventListener('keydown', (e) => { if (e.key==='Escape') { FH.acts.closeModal(); const d=$('#drawer'); if(d && d.dataset.open==='true') FH.acts.drawer(); } });
+document.addEventListener('keydown', (e) => { if (e.key==='Escape') { FH.acts.megaClose(); FH.acts.closeModal(); const d=$('#drawer'); if(d && d.dataset.open==='true') FH.acts.drawer(); } });
 window.addEventListener('hashchange', () => { document.body.style.overflow=''; FH.render(); });
 FH.start = () => FH.render();
 })(window.FH);
