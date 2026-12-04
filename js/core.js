@@ -176,12 +176,12 @@ FH.header = (route) => {
   const cur = (h) => (route===h || (h!=='#/' && route.startsWith(h))) ? 'aria-current="page"' : '';
   const signed = FH.state.role!=='visitor';
   return `<div class="proto-bar">Working preview. Sign-in, payments and student records are not connected to a backend yet. <a href="#/system">What works today</a></div>
-  <header class="hdr"><div class="hdr__row">
-    <nav class="hdr__l" aria-label="Primary">${HDR_L.map(([h,t])=>`<a href="${h}" ${cur(h)}>${t}</a>`).join('')}</nav>
-    <a href="#/" class="lockup" aria-label="flowhouse education home">flowhouse <em>education</em><span class="dot">.</span></a>
+  <header class="hdr hdr--bb"><div class="hdr__row">
+    <div class="hdr__l"><a href="#/" class="lockup" aria-label="flowhouse education home">flowhouse <em>education</em><span class="dot">.</span></a>
+    <nav aria-label="Primary">${HDR_L.map(([h,t])=>`<a href="${h}" ${cur(h)}>${t}</a>`).join('')}<a href="#/about" ${cur('#/about')}>About</a></nav></div>
     <div class="hdr__r">
-      <a class="lnk" href="#/about" ${cur('#/about')}>About</a><a class="lnk" href="#/apply" ${cur('#/apply')}>Apply &amp; Enroll</a>
-      ${signed?`<a class="btn btn--sm" href="#/portal">Portal</a>`:`<a class="btn btn--sm btn--ghost" href="#/login">Student Login</a>`}
+      ${signed?`<a class="btn btn--sm btn--hdr-o" href="#/portal">Portal</a>`:`<a class="btn btn--sm btn--hdr-o" href="#/login">Student Login</a>`}
+      <a class="btn btn--sm btn--hdr" href="#/apply">Apply &amp; Enroll</a>
       <button class="burger" data-act="drawer" aria-label="Open menu">${FH.icon.menu}</button>
     </div></div></header>
   <div class="drawer" id="drawer" data-open="false" aria-hidden="true"><div class="drawer__head"><span class="lockup">flowhouse <em>education</em><span class="dot">.</span></span><button class="burger" style="display:inline-flex" data-act="drawer" aria-label="Close menu">${FH.icon.close}</button></div>
