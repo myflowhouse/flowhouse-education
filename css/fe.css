@@ -471,3 +471,4 @@ h1 .it,h2 .it,h1 em,h2 em,.h1 em,.h2 em,.h-hero em,.h-hero .it{color:var(--muted
 @media (max-width:900px){.ta-split{grid-template-columns:1fr;min-height:0}.ta-split__img{min-height:0;aspect-ratio:4/3}}
 .tlink{white-space:nowrap}
 @media (max-width:480px){.hdr .btn--ghost{display:none}}
+.ta-split .hero__meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem 2rem;max-width:440px}
