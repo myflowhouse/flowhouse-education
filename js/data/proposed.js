@@ -51,7 +51,7 @@ FH.proposedLessons = {
    {h:'The week as a whole', p:[P('Regular clients take several classes a week. Plan so that consecutive days do not repeat the same heavy pattern. Use the class planner to tag focus areas.')]}],
    checks:['How would you plan two consecutive days for the same regular client?']},
  'ff-p-prog-seasonal': {obj:['Give a month of classes a theme and a progression.'], blocks:[
-   {h:'Themes', p:[P('A theme can be a principle (control), a region (the posterior chain) or a skill (single-leg balance). The Monthly Edit in The Teacher\u2019s Room offers a theme each month.')]}],
+   {h:'Themes', p:[P('A theme can be a principle (control), a region (the posterior chain) or a skill (single-leg balance).')]}],
    checks:['Draft a four-week theme with one progression per week.']}
 };
 })(window.FH);

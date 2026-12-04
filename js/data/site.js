@@ -24,7 +24,7 @@ FH.site = {
     {id:'flowformer', n:'01', name:'FlowFormer', route:'#/flowformer', img:'img/photo/tezza-4146.jpg', imgAlt:'An instructor teaching on a FlowFormer at Flowhouse', kicker:'Instructor training', d:'The FlowFormer Method: our contemporary reformer system of springs, straps, shapes and intelligent programming. Twelve parts, from the method to assessment.'},
     {id:'flowbarre', n:'02', name:'flowbarre', route:'#/flowbarre', img:'img/photo/studio-real-wide.jpg', imgAlt:'The Flowhouse barre room', kicker:'Instructor training', d:'Barre teaching built on four pillars (Ballerina, Flow, Beat and Holistic) and six principles. Nine parts and a 77-exercise library.'},
     {id:'anatomy', n:'03', name:'The Anatomy Library', route:'#/anatomy', img:'img/anat/map-muscles.jpg', imgAlt:'Anterior and posterior muscle plates', kicker:'Reference', d:'Fifteen chapters, interactive body maps, muscle profiles, flashcards and quizzes, written for movement teachers rather than medical students.'},
-    {id:'room', n:'04', name:'The Teacher\u2019s Room', route:'#/teachers-room', img:'img/ed/tr-notebook.jpg', imgAlt:'An open notebook with handwritten class notes', kicker:'For working instructors', d:'A private publication and studio for working instructors: The Monthly Edit, cues, sequences, the class planner, workshops and mentorship.'}
+    // {id:'room', n:'04', name:'The Teacher\u2019s Room', route:'#/teachers-room', img:'img/ed/tr-notebook.jpg', imgAlt:'An open notebook with handwritten class notes', kicker:'For working instructors', d:'A private publication and studio for working instructors: The Monthly Edit, cues, sequences, the class planner, workshops and mentorship.'}
   ],
   philosophy: {
     lede: 'We believe movement is something you learn to read, not just perform.',
@@ -45,7 +45,7 @@ FH.site = {
     lede: 'Flowhouse is a contemporary reformer Pilates and barre studio in Rehoboth Beach, Delaware.',
     paras: [
       'The studio teaches FlowFormer and flowbarre classes in a calm, intentional room. flowhouse education is how we train the teachers who lead them, and how we keep developing them once they do.',
-      'Phase One brings together our two instructor trainings, an Anatomy Library and a private Teacher\u2019s Room. Further specialty programs will follow in later phases.'
+      'Phase One brings together our two instructor trainings, and an Anatomy Library. Further specialty programs will follow in later phases.'
     ],
     founder: {name:'Samantha Ghabra', role:'Founder, Flowhouse', img:'img/photo/hero-sam-portrait.jpg', bio: TBC('Founder biography (approved wording)')}
   },
@@ -58,7 +58,7 @@ FH.site = {
     {q:'Do I need to be a Flowhouse instructor to train?', a:'No. Both trainings are open to movement professionals and committed students. Each program page lists its own prerequisites, and some will be confirmed before enrollment opens.'},
     {q:'Is this training accredited or eligible for continuing-education credits?', a:'Not at this stage. We make no accreditation or CE claims. If that changes, it will be stated here and on the program pages with the awarding body named.'},
     {q:'How is the training delivered?', a:'Each program combines online lessons in this platform with in-studio practical sessions, observation and practice teaching. The exact format and dates are still being finalised.'},
-    {q:'What do I receive on completion?', a:'Graduates receive a Flowhouse certificate of completion for the program and access to The Teacher\u2019s Room. Completion requirements are set out on each program page.'},
+    {q:'What do I receive on completion?', a:'Graduates receive a Flowhouse certificate of completion for the program and continued access to the libraries. Completion requirements are set out on each program page.'},
     {q:'Can I take FlowFormer and flowbarre together?', a:'Yes. They are separate programs with their own assessments, but they share the Anatomy Library and the Movement Library.'},
     {q:'How much does it cost, and when does it start?', a:'Pricing, dates and final hours will be published when enrollment opens. You can register your interest on the Apply & Enroll page now.'},
     {q:'Is the student portal live?', a:'The portal on this site is a working preview. Sign-in, payments and permanent student records need a secure backend, which has not been connected yet. Nothing you enter in the preview is sent anywhere.'},

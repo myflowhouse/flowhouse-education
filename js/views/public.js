@@ -22,7 +22,7 @@ route('#/', () => {
     <div>
       <p class="oh-quote">An education for teachers who believe movement should be precise, intentional and deeply human.</p>
       <div class="grid g2 mt-l" style="gap:2rem">${S.about.paras.map(p=>`<p class="muted">${esc(p)}</p>`).join('')}</div>
-      <div class="hero__meta oh-meta"><div><b>04</b>divisions</div><div><b>${FH.moves.length}</b>exercises in one library</div><div><b>15</b>anatomy chapters</div><div><b>${ffN+fbN}</b>lessons across two trainings</div></div>
+      <div class="hero__meta oh-meta"><div><b>${String(D.length).padStart(2,'0')}</b>divisions</div><div><b>${FH.moves.length}</b>exercises in one library</div><div><b>15</b>anatomy chapters</div><div><b>${ffN+fbN}</b>lessons across two trainings</div></div>
     </div>
   </div></section>
 
@@ -44,23 +44,12 @@ route('#/', () => {
   </section>
 
   <section class="sec sec--teal"><div class="wrap">
-    <div class="oh-head"><div><p class="eyebrow">Phase One</p><h2 class="h1 mt-s">Four divisions.<br><span class="soft">One standard.</span></h2></div><a href="#/training" class="btn btn--ghost-light">Teacher Training</a></div>
+    <div class="oh-head"><div><p class="eyebrow">Phase One</p><h2 class="h1 mt-s">${['','One','Two','Three','Four'][D.length]} divisions.<br><span class="soft">One standard.</span></h2></div><a href="#/training" class="btn btn--ghost-light">Teacher Training</a></div>
     <a href="${flag.route}" class="oh-flag">
       ${img(flag.img, flag.imgAlt, '', 'ph--43')}
       <div><p class="eyebrow">${flag.n} · ${esc(flag.kicker)}</p><h3>${esc(S.programs.flowformer.full)}</h3><p>${esc(flag.d)}</p><span class="tlink arrow">Enter FlowFormer</span></div>
     </a>
-    <div class="grid g3 oh-tiles">${D.slice(1).map(d=>`<a href="${d.route}" class="oh-tile">${img(d.img, d.imgAlt, '', 'ph--43', d.id!=='anatomy')}<p class="eyebrow">${d.n} · ${esc(d.kicker)}</p><h4>${esc(d.name)}</h4><p>${esc(d.d)}</p></a>`).join('')}</div>
-  </div></section>
-
-  <section class="sec"><div class="wrap grid g2" style="align-items:center;gap:clamp(2rem,5vw,5rem)">
-    <div class="stack-l">
-      <p class="eyebrow">The Teacher\u2019s Room</p>
-      <h2 class="h1 mt-s">Never finished.</h2>
-      <p class="lead mt">The Monthly Edit, a searchable cue library, sequences, a class planner, workshops, a private journal and mentorship, for every Flowhouse instructor and graduate.</p>
-      <div class="oh-list oh-list--rows"><div><span>${esc(ed.no)}</span>${esc(ed.title)}<em>${esc(ed.month)}</em></div><div><span>Library</span>Cues and sequences<em>Searchable</em></div><div><span>Planner</span>Build the class before you teach it<em>Preview</em></div></div>
-      <a class="btn mt" href="#/teachers-room">Inside the Room</a>
-    </div>
-    ${img('img/photo/tezza-1149.jpg','Hands-on teaching on the FlowFormer','','ph--45')}
+    <div class="grid ${D.length>3?'g3':'g2'} oh-tiles">${D.slice(1).map(d=>`<a href="${d.route}" class="oh-tile">${img(d.img, d.imgAlt, '', 'ph--43', d.id!=='anatomy')}<p class="eyebrow">${d.n} · ${esc(d.kicker)}</p><h4>${esc(d.name)}</h4><p>${esc(d.d)}</p></a>`).join('')}</div>
   </div></section>
 
   <section class="sec sec--soft"><div class="wrap grid g2" style="align-items:center;gap:clamp(2rem,5vw,5rem)">
@@ -113,7 +102,7 @@ route('#/training', () => {
     <p class="eyebrow">${id==='flowformer'?'01':'02'} · Instructor training</p><h2 class="h1 mt-s">${esc(P.name)}<span class="dot">.</span></h2><p class="lede mt">${esc(P.strap)}</p><p class="body mt">${esc(P.overview)}</p>
     <dl class="kv mt"><dt>Parts</dt><dd>${C.parts.length}${C.appendix?' + appendix':''}</dd><dt>Lessons</dt><dd>${C.lessons.length}</dd><dt>Hours</dt><dd>${tbc(P.hours[P.hours.length-1].v)}</dd><dt>Tuition</dt><dd>${tbc(P.pricing[0].v)}</dd></dl>
     <a class="btn mt" href="#/${id}">View the program</a></div></article>`;};
-  return `<section class="hero"><div class="wrap"><p class="eyebrow">Teacher Training</p><h1 class="h-hero mt">Two methods<span class="dot">.</span> One standard<span class="dot">.</span></h1><p class="lede mt">Phase One offers two instructor trainings. Both share the Anatomy Library, the Movement Library and The Teacher\u2019s Room.</p></div></section>
+  return `<section class="hero"><div class="wrap"><p class="eyebrow">Teacher Training</p><h1 class="h-hero mt">Two methods<span class="dot">.</span> One standard<span class="dot">.</span></h1><p class="lede mt">Phase One offers two instructor trainings. Both share the Anatomy Library and the Movement Library.</p></div></section>
   <section class="sec--tight"><div class="wrap">${prog('flowformer')}${prog('flowbarre')}</div></section>
   <section class="sec sec--paper"><div class="wrap"><p class="eyebrow">How every training works</p><div class="grid g4 mt">${['Online lessons, in chapters','In-studio practical sessions','Observation and practice teaching','Written and practical assessment'].map((x,i)=>`<div class="stat"><b>0${i+1}</b><span>${x}</span></div>`).join('')}</div></div></section>`;
 });

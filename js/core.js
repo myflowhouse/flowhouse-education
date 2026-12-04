@@ -29,7 +29,7 @@ FH.roles = {
   visitor:{label:'Visitor', d:'Public pages only'},
   student:{label:'Student', d:'Courses, libraries, assessments and logs'},
   instructor:{label:'Flowhouse instructor', d:'Everything a graduate has, plus the Instructor Handbook'},
-  graduate:{label:'Graduate', d:'Libraries and The Teacher\u2019s Room'},
+  graduate:{label:'Graduate', d:'Libraries and reference'},
   admin:{label:'Admin', d:'Full management, production and media library'}
 };
 FH.permMap = {
@@ -168,10 +168,10 @@ FH.paras = (blocks) => blocks.map(b => `<div class="mblock"><h4>${esc(b.h)}</h4>
 /* ---------- layout ---------- */
 const NAV = [
   ['#/','Home'],['#/philosophy','Our Philosophy'],['#/training','Teacher Training'],['#/flowformer','FlowFormer'],['#/flowbarre','flowbarre'],
-  ['#/anatomy','The Anatomy Library'],['#/teachers-room','The Teacher\u2019s Room'],['#/about','About'],['#/faq','Frequently Asked Questions'],['#/apply','Apply & Enroll']
+  ['#/anatomy','The Anatomy Library'],['#/about','About'],['#/faq','Frequently Asked Questions'],['#/apply','Apply & Enroll']
 ];
 FH.NAV = NAV;
-const HDR_L = [['#/philosophy','Philosophy'],['#/training','Teacher Training'],['#/anatomy','Anatomy'],['#/teachers-room','Teacher\u2019s Room']];
+const HDR_L = [['#/philosophy','Philosophy'],['#/training','Teacher Training'],['#/anatomy','Anatomy']];
 FH.header = (route) => {
   const cur = (h) => (route===h || (h!=='#/' && route.startsWith(h))) ? 'aria-current="page"' : '';
   const signed = FH.state.role!=='visitor';
@@ -190,7 +190,7 @@ FH.header = (route) => {
 FH.footer = () => `<footer class="ftr"><div class="wrap">
   <div class="ftr__grid">
     <div><div class="lockup">flowhouse <em>education</em><span class="dot">.</span></div><p class="mt-s small" style="max-width:34ch;color:#b9b0a3">${esc(FH.site.title)} The professional education division of Flowhouse, Rehoboth Beach.</p></div>
-    <div><h5>Programs</h5><ul><li><a href="#/flowformer">FlowFormer</a></li><li><a href="#/flowbarre">flowbarre</a></li><li><a href="#/anatomy">The Anatomy Library</a></li><li><a href="#/teachers-room">The Teacher\u2019s Room</a></li></ul></div>
+    <div><h5>Programs</h5><ul><li><a href="#/flowformer">FlowFormer</a></li><li><a href="#/flowbarre">flowbarre</a></li><li><a href="#/anatomy">The Anatomy Library</a></li></ul></div>
     <div><h5>Institute</h5><ul><li><a href="#/philosophy">Our Philosophy</a></li><li><a href="#/about">About</a></li><li><a href="#/faq">FAQ</a></li><li><a href="#/bibliography">Bibliography</a></li></ul></div>
     <div><h5>Students</h5><ul><li><a href="#/apply">Apply &amp; Enroll</a></li><li><a href="#/login">Student Login</a></li><li><a href="${FH.site.studioUrl}" target="_blank" rel="noopener">flowhouserb.com</a></li></ul></div>
   </div>
@@ -206,7 +206,7 @@ FH.sideNav = (route) => {
   if (FH.can('courses')) s += `<h6>Learning</h6>${L('#/course/flowformer','FlowFormer',FH.prog.pct('flowformer').p+'%')}${L('#/course/flowbarre','flowbarre',FH.prog.pct('flowbarre').p+'%')}${L('#/portal/progress','Progress')}${L('#/portal/workshops','Workshops')}${L('#/portal/downloads','Manuals & downloads')}`;
   if (FH.can('library')) s += `<h6>Libraries</h6>${L('#/library','Movement Library')}${L('#/anatomy/home','Anatomy Library')}${L('#/anatomy/glossary','Glossary')}${L('#/anatomy/flashcards','Flashcards')}${L('#/anatomy/quiz','Quizzes & exams')}`;
   s += `<h6>My work</h6>${L('#/portal/notes','Notes')}${L('#/portal/bookmarks','Bookmarks & saved')}${L('#/portal/assessments','Assessments')}${L('#/portal/logs','Observation & teaching logs')}${L('#/portal/feedback','Instructor feedback')}${L('#/portal/certificates','Certificates')}${L('#/portal/profile','Profile')}`;
-  if (FH.can('room') || FH.can('roomPreview')) s += `<h6>The Teacher\u2019s Room</h6>${L('#/room','Room home')}${L('#/room/edit','The Monthly Edit')}` + (FH.can('room') ? `${L('#/room/studio','Teaching Studio')}${L('#/room/cues','Cue Library')}${L('#/room/adjustments','Hands-On Adjustments')}${L('#/room/sequences','Sequence Library')}${L('#/room/planner','Class Planner')}${L('#/room/workshops','Workshop Library')}${L('#/room/journal','Instructor Journal')}${L('#/room/mentorship','Feedback & Mentorship')}${FH.can('handbook')?L('#/room/handbook','Instructor Handbook'):''}${L('#/room/community','Community')}` : '');
+  if (FH.flags.room && (FH.can('room') || FH.can('roomPreview'))) s += `<h6>The Teacher\u2019s Room</h6>${L('#/room','Room home')}${L('#/room/edit','The Monthly Edit')}` + (FH.can('room') ? `${L('#/room/studio','Teaching Studio')}${L('#/room/cues','Cue Library')}${L('#/room/adjustments','Hands-On Adjustments')}${L('#/room/sequences','Sequence Library')}${L('#/room/planner','Class Planner')}${L('#/room/workshops','Workshop Library')}${L('#/room/journal','Instructor Journal')}${L('#/room/mentorship','Feedback & Mentorship')}${FH.can('handbook')?L('#/room/handbook','Instructor Handbook'):''}${L('#/room/community','Community')}` : '');
   if (FH.can('admin')) s += `<h6>Admin</h6>${L('#/admin','Overview')}${L('#/admin/production','Production list')}${L('#/admin/media','Media library')}${L('#/admin/review','Content review')}${L('#/admin/users','Users & roles')}${L('#/admin/versions','Versions')}${L('#/admin/system','System status')}`;
   s += `<div class="side__x" style="margin:2rem .6rem 0"><label class="lbl" for="roleSel">Preview as</label><select id="roleSel" class="select mt-s" data-change="role" style="padding:.45rem .5rem;font-size:.8rem">${Object.entries(FH.roles).filter(([k])=>k!=='visitor').map(([k,v])=>`<option value="${k}" ${k===r?'selected':''}>${v.label}</option>`).join('')}</select><p class="xs muted mt-s">${FH.saveNote}.</p><button class="tlink xs mt-s" data-act="signout">Sign out of preview</button></div>`;
   return s + `</aside>`;
@@ -223,7 +223,9 @@ FH.gate = (perm, route) => {
 FH.routes = [];
 FH.route = (pattern, fn) => { const keys=[]; const rx=new RegExp('^'+pattern.replace(/:(\w+)/g,(_,k)=>{keys.push(k);return '([^/?]+)';})+'(?:\\?.*)?$'); FH.routes.push({rx,keys,fn}); };
 FH.query = () => { const q=(location.hash.split('?')[1]||''); return Object.fromEntries(new URLSearchParams(q)); };
+FH.flags = FH.flags || {room:false}; // The Teacher's Room is hidden for now. Set room:true to bring it back.
 FH.render = () => {
+  if (!FH.flags.room && /^#\/(room|teachers-room)(\/|\?|$)/.test(location.hash)) { location.replace('#/'); return; }
   const hash = location.hash || '#/';
   const path = hash.split('?')[0];
   let html = null;
