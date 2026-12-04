@@ -8,7 +8,7 @@ FH.video = (key, title, desc, thumb) => {
   const pr = (FH.store.get('prod',{})[key]||{});
   const status = pr.pub || 'Not filmed';
   const watched = FH.prog.done('vid:'+key);
-  return `<div class="vid">${thumb?`<img src="${esc(thumb)}" alt="" style="filter:grayscale(1)">`:''}<div class="vid__in"><span class="vid__status">Video · ${esc(status)}</span>
+  return `<div class="vid">${thumb?`<img src="${esc(thumb)}" alt="">`:''}<div class="vid__in"><span class="vid__status">Video · ${esc(status)}</span>
     <button class="vid__play" data-act="vidInfo" data-k="${esc(key)}" aria-label="About this video">${FH.icon.play}</button>
     <div><p class="vid__t">${esc(title)}</p><p class="xs" style="opacity:.8">${esc(desc||'')}</p></div></div></div>
   <div class="row row--wrap row--between mt-s xs muted"><span>Transcript and resources appear here when the video is published.</span><button class="chip ${watched?'chip--on':''}" data-act="toggleDone" data-k="vid:${esc(key)}">${watched?'Watched':'Mark watched'}</button></div>`;
@@ -137,7 +137,7 @@ route('#/ex/:prog/:id', (p, path) => {
      <div class="grid g2">${blk('Regressions',ul(e.regressions))}${blk('Progressions',ul(e.progressions))}</div>
      ${blk('Safety',`<div class="note note--draft">${esc(e.safety)}</div>`)}${blk('Benefits',`<p class="body">${esc(e.benefits)}</p>`)}${blk('Teaching tips',`<p class="body">${esc(e.tips)}</p>`)}`;
   } else {
-    body = `<div class="ex-photos ex-photos--1">${img(m.photo, m.name+' on the FlowFormer','','ph--169')}</div><p class="xs muted mt-s">Flowhouse studio photography. Accuracy review pending.</p>
+    body = `<div class="ex-photos ex-photos--1">${img(m.photo, m.name+' on the FlowFormer','','ph--169')}</div><p class="xs muted mt-s">Original editorial image made for Flowhouse. Accuracy review pending.</p>
      <dl class="kv mt-l"><dt>Category</dt><dd>${esc(e.category)}</dd><dt>Difficulty</dt><dd>${esc(e.difficulty)}</dd><dt>Position</dt><dd>${esc(e.position)}</dd><dt>Spring</dt><dd>${esc(e.spring)}${/confirm/i.test(e.springNote)?' '+tag('draft','Spring to confirm'):''}<br><span class="xs muted">${esc(e.springNote)}</span></dd><dt>Equipment</dt><dd>${esc(e.equipment)}</dd><dt>Primary</dt><dd>${muscleLinks(e.primary||[])}</dd><dt>Secondary</dt><dd>${muscleLinks(e.secondary||[])}</dd></dl>
      ${blk('Overview',`<p class="lead">${esc(e.lede)}</p>`)}${blk('Setup',ul(e.setup,'list--num'))}${blk('Execution',ul(e.execution,'list--num'))}${blk('Breath',ul(e.breath))}${blk('Cues',ul(e.cues,'list--cue'))}
      ${blk('Visual cues',ul(e.visual))}${blk('Hands-on',ul(e.handson))}<div class="grid g2">${blk('Common mistakes',ul(e.mistakes))}${blk('Compensations',ul(e.compensations))}</div>

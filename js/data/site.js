@@ -21,8 +21,8 @@ FH.site = {
   ],
   valuesNote: 'These five values sit above the methods. They do not replace the FlowFormer principles or the flowbarre pillars and principles, which come from the manuals.',
   divisions: [
-    {id:'flowformer', n:'01', name:'FlowFormer', route:'#/flowformer', img:'img/bw/tezza-4146.jpg', imgAlt:'An instructor teaching on a FlowFormer at Flowhouse', kicker:'Instructor training', d:'The FlowFormer Method: our contemporary reformer system of springs, straps, shapes and intelligent programming. Twelve parts, from the method to assessment.'},
-    {id:'flowbarre', n:'02', name:'flowbarre', route:'#/flowbarre', img:'img/ed/fb-barre-hand.jpg', imgAlt:'A hand resting on a ballet barre', kicker:'Instructor training', d:'Barre teaching built on four pillars (Ballerina, Flow, Beat and Holistic) and six principles. Nine parts and a 77-exercise library.'},
+    {id:'flowformer', n:'01', name:'FlowFormer', route:'#/flowformer', img:'img/photo/tezza-4146.jpg', imgAlt:'An instructor teaching on a FlowFormer at Flowhouse', kicker:'Instructor training', d:'The FlowFormer Method: our contemporary reformer system of springs, straps, shapes and intelligent programming. Twelve parts, from the method to assessment.'},
+    {id:'flowbarre', n:'02', name:'flowbarre', route:'#/flowbarre', img:'img/photo/studio-real-wide.jpg', imgAlt:'The Flowhouse barre room', kicker:'Instructor training', d:'Barre teaching built on four pillars (Ballerina, Flow, Beat and Holistic) and six principles. Nine parts and a 77-exercise library.'},
     {id:'anatomy', n:'03', name:'The Anatomy Library', route:'#/anatomy', img:'img/anat/map-muscles.jpg', imgAlt:'Anterior and posterior muscle plates', kicker:'Reference', d:'Fifteen chapters, interactive body maps, muscle profiles, flashcards and quizzes, written for movement teachers rather than medical students.'},
     {id:'room', n:'04', name:'The Teacher\u2019s Room', route:'#/teachers-room', img:'img/ed/tr-notebook.jpg', imgAlt:'An open notebook with handwritten class notes', kicker:'For working instructors', d:'A private publication and studio for working instructors: The Monthly Edit, cues, sequences, the class planner, workshops and mentorship.'}
   ],
@@ -47,7 +47,7 @@ FH.site = {
       'The studio teaches FlowFormer and flowbarre classes in a calm, intentional room. flowhouse education is how we train the teachers who lead them, and how we keep developing them once they do.',
       'Phase One brings together our two instructor trainings, an Anatomy Library and a private Teacher\u2019s Room. Further specialty programs will follow in later phases.'
     ],
-    founder: {name:'Samantha Ghabra', role:'Founder, Flowhouse', img:'img/bw/founder-sam-bw.jpg', bio: TBC('Founder biography (approved wording)')}
+    founder: {name:'Samantha Ghabra', role:'Founder, Flowhouse', img:'img/photo/hero-sam-portrait.jpg', bio: TBC('Founder biography (approved wording)')}
   },
   faculty: [
     {name: TBC('Lead trainer name'), role:'Lead Trainer, FlowFormer', bio: TBC('Biography and credentials (as approved)')},
@@ -68,7 +68,7 @@ FH.site = {
   programs: {
     flowformer: {
       name:'FlowFormer', full:'FlowFormer Instructor Training', manual:'FlowFormer Method · Instructor Training Manual',
-      hero:'img/bw/tezza-4146.jpg', heroAlt:'Instructor guiding a client on the FlowFormer',
+      hero:'img/photo/tezza-4146.jpg', heroAlt:'Instructor guiding a client on the FlowFormer',
       strap:'The contemporary reformer, taught with intelligence.',
       overview:'FlowFormer Instructor Training teaches the FlowFormer Method from the inside out: the history and principles of Pilates, the machine and its springs, applied anatomy, the art of cueing, class architecture, the movement library, modifications and safety, and the path to teaching your own room.',
       philosophy:'The FlowFormer Method is a structured, full-body approach to the reformer. Every class follows a deliberate architecture, every spring choice has a purpose, and every cue is layered with care. We teach instructors to understand why the method works, not only how to run it.',
@@ -86,7 +86,7 @@ FH.site = {
     },
     flowbarre: {
       name:'flowbarre', full:'flowbarre Teacher Training', manual:'flowbarre · Teacher Training Manual',
-      hero:'img/ed/fb-releve.jpg', heroAlt:'Feet in relevé at the barre',
+      hero:'img/photo/founder-sam-2026.jpg', heroAlt:'Samantha at the barre in the Flowhouse studio',
       strap:'Ballerina. Flow. Beat. Holistic.',
       overview:'flowbarre Teacher Training teaches the method behind a flowbarre class: its lineage, four pillars and six principles, posture and alignment, anatomy for barre, technique, the 45-minute class, the 77-exercise library, modifications and safety, and the craft of cueing and class design.',
       philosophy:'flowbarre is ballet-informed strength work set to music. The four pillars describe what every class delivers (Ballerina posture and line, Flow between movements, Beat that drives the room, and a Holistic approach to the whole person), and six principles keep the work precise.',

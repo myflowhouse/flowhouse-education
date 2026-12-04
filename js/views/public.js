@@ -7,18 +7,19 @@ route('#/', () => {
   FH._title = 'The art, science & practice of movement';
   const ffN = FH.courses.flowformer.lessons.length, fbN = FH.courses.flowbarre.lessons.length;
   return `
-  <section class="hero"><div class="wrap">
-    <p class="eyebrow">flowhouse education · Phase One</p>
-    <div class="hero__grid mt">
-      <h1 class="h-hero">The art, science <span class="it">&amp;</span> practice of movement<span class="dot">.</span></h1>
-      <div><p class="lede">Teacher training, anatomy and continuing education from Flowhouse, a reformer Pilates and barre studio in Rehoboth Beach.</p>
-      <div class="row row--wrap mt"><a class="btn" href="#/training">Explore Teacher Training</a><a class="btn btn--ghost" href="#/philosophy">Our Philosophy</a></div></div>
-    </div>
-    <div class="hero__meta"><div><b>04</b>divisions</div><div><b>${FH.moves.length}</b>exercises in one library</div><div><b>15</b>anatomy chapters</div><div><b>${ffN+fbN}</b>lessons across two trainings</div></div>
-  </div></section>
+  <section class="ta-split ta-split--hero">
+    <div class="ta-split__t"><div>
+      <p class="eyebrow">flowhouse education · Phase One</p>
+      <h1 class="h-hero mt">The art, science <span class="it">&amp;</span> practice of movement<span class="dot">.</span></h1>
+      <p class="lede mt">Teacher training, anatomy and continuing education from Flowhouse, a reformer Pilates and barre studio in Rehoboth Beach.</p>
+      <div class="row row--wrap mt"><a class="btn" href="#/training">Explore Teacher Training</a><a class="btn btn--ghost" href="#/philosophy">Our Philosophy</a></div>
+      <div class="hero__meta"><div><b>04</b>divisions</div><div><b>${FH.moves.length}</b>exercises in one library</div><div><b>15</b>anatomy chapters</div><div><b>${ffN+fbN}</b>lessons across two trainings</div></div>
+    </div></div>
+    <div class="ta-split__img"><img src="img/ex-ed/runners-lunge.jpg" alt="A client in a runner\u2019s lunge on the FlowFormer"></div>
+  </section>
   <section><div class="wrap"><div class="grid g12" style="align-items:end">
-    <div style="grid-column:span 7">${img('img/bw/tezza-4228.jpg','Instructor teaching a FlowFormer class at Flowhouse','','ph--43')}<p class="cap"><b>Flowhouse</b>FlowFormer class, Rehoboth Beach</p></div>
-    <div style="grid-column:span 5">${img('img/bw/tezza-0754.jpg','Close detail of a client on the FlowFormer','','ph--34')}<p class="cap"><b>Detail</b>The FlowFormer, black frame and red bungees</p></div>
+    <div style="grid-column:span 7">${img('img/photo/tezza-4228.jpg','Instructor teaching a FlowFormer class at Flowhouse','','ph--43')}<p class="cap"><b>Flowhouse</b>FlowFormer class, Rehoboth Beach</p></div>
+    <div style="grid-column:span 5">${img('img/photo/tezza-0754.jpg','Close detail of a client on the FlowFormer','','ph--34')}<p class="cap"><b>Detail</b>The FlowFormer, black frame and red bungees</p></div>
   </div></div></section>
   <section class="sec"><div class="wrap">
     <div class="row row--between row--wrap"><p class="eyebrow eyebrow--ink">The four divisions</p><a class="tlink arrow" href="#/training">Teacher Training</a></div>
@@ -46,7 +47,7 @@ route('#/philosophy', () => {
   FH._title='Our Philosophy'; const p=S.philosophy;
   return `<section class="hero"><div class="wrap"><p class="eyebrow">Our Philosophy</p><h1 class="h-hero mt">Read the body<span class="dot">.</span><br><span class="it">Teach</span> the person<span class="dot">.</span></h1></div></section>
   <section class="sec--tight"><div class="wrap"><div class="grid g12">
-    <div style="grid-column:span 5">${img('img/bw/tezza-1149.jpg','Hands-on teaching on the FlowFormer','','ph--34')}</div>
+    <div style="grid-column:span 5">${img('img/photo/tezza-1149.jpg','Hands-on teaching on the FlowFormer','','ph--34')}</div>
     <div style="grid-column:span 7" class="stack-l"><p class="lede" style="max-width:none">${esc(p.lede)}</p><div class="body">${p.paras.map(x=>`<p>${esc(x)}</p>`).join('')}</div></div>
   </div></div></section>
   <section class="sec"><div class="wrap"><p class="eyebrow">The values</p><div class="values mt">${S.values.map(v=>`<div><h3>${v.k}</h3><p>${esc(v.d)}</p></div>`).join('')}</div><p class="small muted mt">${esc(S.valuesNote)}</p></div></section>
@@ -93,7 +94,7 @@ function programPage(id){
     enroll:`<p class="body">Enrollment is not open yet. Register your interest and you\u2019ll be the first to hear when dates and tuition are confirmed.</p><a class="btn mt" href="#/apply?program=${id}">Register interest</a>`,
     faq:P.faq.map(q=>`<details class="mblock"><summary class="h4" style="cursor:pointer">${esc(q.q)}</summary><p class="mt-s">${esc(q.a)}</p></details>`).join('')
   };
-  return `<section class="cover">${`<img src="${P.hero}" alt="${esc(P.heroAlt)}" class="bw" style="filter:grayscale(1) sepia(.12)">`}<div class="cover__in"><div class="wrap"><p class="eyebrow" style="color:#e6ded2">Instructor training</p><h1 class="h-hero mt">${esc(P.name)}<span class="dot">.</span></h1><p class="lede mt" style="color:#efe8dd">${esc(P.strap)}</p></div></div></section>
+  return `<section class="cover">${`<img src="${P.hero}" alt="${esc(P.heroAlt)}">`}<div class="cover__in"><div class="wrap"><p class="eyebrow" style="color:#e6ded2">Instructor training</p><h1 class="h-hero mt">${esc(P.name)}<span class="dot">.</span></h1><p class="lede mt" style="color:#efe8dd">${esc(P.strap)}</p></div></div></section>
   <nav class="tp-nav" aria-label="On this page"><div class="wrap">${secs.map(([k,t])=>`<a href="#/${id}" data-act="jump" data-to="tp-${k}">${t}</a>`).join('')}</div></nav>
   <div class="wrap">${secs.map(([k,t],i)=>sec(i,k,t,body[k])).join('')}</div>
   <section class="sec sec--paper"><div class="wrap row row--between row--wrap"><h2 class="h2">Begin with Part One<span class="dot">.</span></h2><div class="row"><a class="btn" href="#/apply?program=${id}">Apply &amp; Enroll</a><a class="btn btn--ghost" href="#/course/${id}">Preview the course</a></div></div></section>`;
@@ -122,7 +123,7 @@ route('#/teachers-room', () => {
 
 route('#/about', () => { FH._title='About'; const a=S.about;
   return `<section class="hero"><div class="wrap"><p class="eyebrow">About</p><h1 class="h-hero mt">Flowhouse<span class="dot">,</span> <span class="it">Rehoboth Beach</span><span class="dot">.</span></h1></div></section>
-  <section class="sec--tight"><div class="wrap">${img('img/bw/studio-real-wide.jpg','The Flowhouse studio with FlowFormers','','ph--21')}</div></section>
+  <section class="sec--tight"><div class="wrap">${img('img/photo/studio-real-wide.jpg','The Flowhouse studio with FlowFormers','','ph--21')}</div></section>
   <section class="sec"><div class="wrap"><div class="grid g12"><div style="grid-column:span 7"><p class="lede" style="max-width:none">${esc(a.lede)}</p><div class="body mt">${a.paras.map(p=>`<p>${esc(p)}</p>`).join('')}</div><a class="tlink arrow mt" style="display:inline-block" href="${S.studioUrl}" target="_blank" rel="noopener">Visit flowhouserb.com</a></div>
   <div style="grid-column:span 5">${img(a.founder.img,'Samantha Ghabra, founder of Flowhouse','','ph--45')}<p class="cap"><b>${esc(a.founder.name)}</b>${esc(a.founder.role)}</p><p class="small mt-s">${tbc(a.founder.bio)}</p></div></div></div></section>
   <section class="sec sec--paper"><div class="wrap"><p class="eyebrow">Faculty</p><div class="grid g3 mt">${S.faculty.map(f=>`<div class="card--flat card"><p class="eyebrow">${esc(f.role)}</p><p class="h4">${tbc(f.name)}</p><p class="small">${tbc(f.bio)}</p></div>`).join('')}</div></div></section>`;
