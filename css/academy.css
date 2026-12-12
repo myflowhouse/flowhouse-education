@@ -620,3 +620,4 @@ html[data-theme=dark] .bb-copy p,html[data-theme=dark] .bb-steps li,html[data-th
 html[data-theme=dark] .bb-steps,html[data-theme=dark] .bb-steps li,html[data-theme=dark] .oh-list,html[data-theme=dark] .oh-list>div{border-color:var(--rule)}
 html[data-theme=dark] .bb-steps li::before,html[data-theme=dark] .oh-list span,html[data-theme=dark] .oh-list em{color:var(--muted)}
 html[data-theme=dark] .bb-circle{background:#1b2220}
+.hrsf{grid-template-columns:1fr 1fr}.hrsf select{grid-column:1/-1}
