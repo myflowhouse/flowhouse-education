@@ -57,8 +57,8 @@ route('#/lesson/:course/:id', (p, path) => {
   let sec=0; const S=(title, body)=>`<section class="lsec"><p class="eyebrow">${n(++sec)} ${title}</p>${body}</section>`;
   let main='';
   if (L.library) {
-    const ms=FH.moves.filter(m=>m.prog===L.library); const cats=[...new Set(ms.map(m=>m.category))];
-    main = S('The library', `<p class="body">This part of the course is the ${L.library==='ff'?'FlowFormer':'flowbarre'} repertoire: ${ms.length} exercises${L.library==='fb'?' with the manual\u2019s counts, cues and cautions':''}. Each exercise has its own page in the Movement Library.</p>`+
+    const ms=FH.moves.filter(m=>m.prog===L.library&&(!L.kind||m.kind===L.kind)); const cats=[...new Set(ms.map(m=>m.category))];
+    main = S('The library', `<p class="body">${L.library==='ry'?`This part of the course is the Reformer Yin ${L.kind==='Release'?'myofascial release':'shape'} library: ${ms.length} ${L.kind==='Release'?'releases':'shapes'} on the FlowFormer, each with its springs, props, meridians, hold, steps, cues, variations and cautions from the manual. Each one has its own page in the Movement Library.`:`This part of the course is the ${L.library==='ff'?'FlowFormer':'flowbarre'} repertoire: ${ms.length} exercises${L.library==='fb'?' with the manual\u2019s counts, cues and cautions':''}. Each exercise has its own page in the Movement Library.`}</p>`+
       cats.map(c=>`<h3 class="h4 mt-l">${esc(c)}</h3><div class="exgrid mt">${ms.filter(m=>m.category===c).map(FH.exCard).join('')}</div>`).join(''));
   } else if (L.kind==='values') {
     main = S('Written material', `<div class="values">${FH.site.values.map(v=>`<div><h3>${v.k}</h3><p>${esc(v.d)}</p></div>`).join('')}</div>`+FH.paras(blocks));
@@ -85,7 +85,7 @@ route('#/lesson/:course/:id', (p, path) => {
    <div class="lesson mt"><article>
     <header style="padding-bottom:2rem"><p class="eyebrow">Part ${pad(L.part.n)} · ${esc(L.code)}</p><h1 class="h1 mt">${esc(L.title)}<span class="dot">.</span></h1>
      ${(t||L).lede||(t&&t.lede)?`<p class="lede mt">${esc(t?t.lede:L.lede)}</p>`:''}
-     <div class="row row--wrap mt">${t?FH.srcTag(t.src,t.code,t.page):tag('proposed','Proposed draft · not yet approved')}${L.part&&/anatomy|safety|modif/i.test(L.part.title)&&t?tag('science','Check against bibliography'):''}<button class="chip ${FH.inSet('bookmarks','lesson:'+key)?'chip--on':''}" data-act="bookmark" data-k="lesson:${esc(key)}">${FH.inSet('bookmarks','lesson:'+key)?'Bookmarked':'Bookmark'}</button></div>
+     <div class="row row--wrap mt">${t?FH.srcTag(t.src,t.code,t.page):L.library==='ry'?FH.srcTag('ry',L.code):tag('proposed','Proposed draft · not yet approved')}${L.part&&/anatomy|safety|modif/i.test(L.part.title)&&t?tag('science','Check against bibliography'):''}<button class="chip ${FH.inSet('bookmarks','lesson:'+key)?'chip--on':''}" data-act="bookmark" data-k="lesson:${esc(key)}">${FH.inSet('bookmarks','lesson:'+key)?'Bookmarked':'Bookmark'}</button></div>
      ${L.proposed?`<div class="note note--draft mt"><b>Proposed draft.</b> This lesson is not in the ${esc(C.manualName)}. It was drafted for the platform and needs Flowhouse approval before it is taught.</div>`:''}
     </header>
     ${main}
@@ -95,7 +95,7 @@ route('#/lesson/:course/:id', (p, path) => {
 });
 
 /* ---------- Movement Library ---------- */
-FH.exCard = (m) => `<a class="excard" href="#/ex/${m.prog}/${m.id}">${m.photo?img(m.photo, m.name+' demonstration', '', 'ph--43'):'<div class="ph ph--43"></div>'}<p class="eyebrow">${esc(m.progName)} · ${esc(m.section)}</p><h3 class="mt-s">${esc(m.name)}</h3><p class="xs muted">${esc(m.difficulty)} · ${esc(m.position)}</p></a>`;
+FH.exCard = (m) => `<a class="excard" href="#/ex/${m.prog}/${m.id}">${m.photo?img(m.photo, m.name+' demonstration', '', 'ph--43'):m.prog==='ry'?`<div class="ph ph--43 ph--type"><span>${esc(m.code)}</span><em>${esc(m.kind)}</em></div>`:'<div class="ph ph--43"></div>'}<p class="eyebrow">${esc(m.progName)} · ${esc(m.section)}</p><h3 class="mt-s">${esc(m.name)}</h3><p class="xs muted">${m.prog==='ry'?esc((m.raw.hold?'Hold '+m.raw.hold:'')+(m.raw.springs?' · '+m.raw.springs:'')):esc(m.difficulty)+' · '+esc(m.position)}</p></a>`;
 const FILTERS=[['prog','Program',m=>m.progName],['difficulty','Difficulty',m=>m.difficulty],['position','Position',m=>m.position],['equipment','Equipment',m=>m.equipment],['muscle','Muscle',m=>m.muscles.map(id=>FH.muscles[id].name)],['pattern','Pattern',m=>m.pattern],['joint','Joint action',m=>m.joints],['section','Class section',m=>m.section],['props','Props',m=>m.props],['mods','Modifications',m=>m.mods?'Has modifications':'No modifications listed']];
 FH.lib = FH.lib || {q:'', f:{}};
 function libFiltered(){ const q=FH.lib.q.toLowerCase(); return FH.moves.filter(m=>{
@@ -107,7 +107,7 @@ route('#/library', (p, path) => {
   const g=FH.gate('library', path); if(g!==null) return g;
   FH._title='Movement Library'; const q=FH.query(); if(q.muscle){FH.lib.f={muscle:q.muscle}; FH.lib.q='';} if(q.prog){FH.lib.f={prog:q.prog}; FH.lib.q='';}
   const opts=(k,get)=>{const s=new Set(); FH.moves.forEach(m=>{const v=get(m); (Array.isArray(v)?v:[v]).forEach(x=>x&&s.add(x));}); return [...s].sort();};
-  return FH.shell('#/library', FH.ptitle('One library · two repertoires','The Movement Library<span class="dot">.</span>', `<span class="xs muted">${FH.moves.filter(m=>m.prog==='ff').length} FlowFormer · ${FH.moves.filter(m=>m.prog==='fb').length} flowbarre</span>`)+
+  return FH.shell('#/library', FH.ptitle('One library · three repertoires','The Movement Library<span class="dot">.</span>', `<span class="xs muted">${FH.moves.filter(m=>m.prog==='ff').length} FlowFormer · ${FH.moves.filter(m=>m.prog==='fb').length} flowbarre · ${FH.moves.filter(m=>m.prog==='ry').length} Reformer Yin</span>`)+
    `<div class="search">${FH.icon.search}<input class="input" type="search" placeholder="Search exercises, muscles or patterns" value="${esc(FH.lib.q)}" data-input="libq" aria-label="Search exercises"></div>
    <div class="filters mt">${FILTERS.map(([k,l,get])=>`<div class="field"><label for="f-${k}">${l}</label><select id="f-${k}" class="select" data-change="libf" data-k="${k}"><option value="">All</option>${opts(k,get).map(o=>`<option ${FH.lib.f[k]===o?'selected':''}>${esc(o)}</option>`).join('')}</select></div>`).join('')}</div>
    <div class="row row--between mt"><button class="tlink xs" data-act="libClear">Clear filters</button><span class="xs muted">Positions, joint actions and props for flowbarre are classified from the manual text. Classification proposed, review in Admin.</span></div>
@@ -127,7 +127,14 @@ route('#/ex/:prog/:id', (p, path) => {
   const key='ex:'+m.prog+':'+m.id; const saved=FH.inSet('savedEx',key);
   const blk=(t,b)=>`<section class="lsec"><p class="eyebrow">${t}</p>${b}</section>`;
   let body='';
-  if (m.prog==='fb') {
+  if (m.prog==='ry') {
+    const st=(v)=>v&&v.length?ul(v,'list--num'):'<p class="small muted">Not given in the manual.</p>';
+    body = `<div class="ex-photos ex-photos--1"><div class="ph ph--169 ph--type"><span>${esc(e.code)}</span><em>${esc(e.kind)} · step photos to be added</em></div></div><p class="xs muted mt-s">The manual\u2019s step photographs are licensed for the printed manual. They will be added here once web use is confirmed.</p>
+     <dl class="kv mt-l"><dt>Focus</dt><dd>${esc(e.focus||'—')}</dd><dt>Springs</dt><dd>${esc(e.springs||'—')}</dd><dt>Props</dt><dd>${esc(e.props||'—')}</dd><dt>Meridians</dt><dd>${esc(e.meridians||'—')}</dd><dt>Hold</dt><dd>${esc(e.hold||'—')}</dd><dt>Section</dt><dd>${esc(e.section)}</dd></dl>
+     ${blk('Setup',st(e.setup))}${blk('Execution',st(e.execution))}${blk('Teaching cues',ul(e.cues,'list--cue'))}
+     ${(e.variations||[]).length?blk('Variations &amp; modifications',ul(e.variations)):''}
+     ${blk('Cautions &amp; contraindications',`<div class="note note--draft">${ul(e.cautions)}</div>`)}${(e.notes||[]).length?blk('Good to know',ul(e.notes)):''}`;
+  } else if (m.prog==='fb') {
     body = `<div class="ex-photos">${(e.photos||[]).map(ph=>`<figure>${img(ph.src, m.name+': '+ph.cap,'','ph--34')}<p class="cap">${esc(ph.cap)}</p></figure>`).join('')}</div><p class="xs muted mt-s">Manual photography. Accuracy review pending before publication.</p>
      <dl class="kv mt-l"><dt>Props &amp; position</dt><dd>${esc(e.props)}</dd><dt>Focus</dt><dd>${esc(e.focus)}</dd><dt>Counts &amp; reps</dt><dd>${esc(e.reps)}</dd><dt>Equipment</dt><dd>${esc(e.equipment)}</dd><dt>Primary</dt><dd>${muscleLinks(e.primary||[])}</dd><dt>Secondary</dt><dd>${muscleLinks(e.secondary||[])}</dd></dl>
      ${e.purpose?blk('Purpose',`<p class="lead">${esc(e.purpose)}</p>`):''}
@@ -146,8 +153,8 @@ route('#/ex/:prog/:id', (p, path) => {
   }
   const related=FH.moves.filter(x=>x!==m && x.category===m.category).slice(0,4);
   return FH.shell('#/library', `<p class="xs"><a class="tlink" href="#/library">Movement Library</a> · ${esc(m.progName)} · ${esc(m.category)}</p>
-   <div class="ptitle mt"><div><p class="eyebrow">${esc(m.progName)} ${m.prog==='fb'?esc(e.code):''} · ${esc(m.section)}</p><h1 class="mt-s">${esc(m.name)}<span class="dot">.</span></h1>${m.prog==='fb'&&e.lede?`<p class="lede mt-s">${esc(e.lede)}</p>`:''}</div>
-   <div class="row row--wrap">${FH.srcTag(m.prog, m.prog==='fb'?e.code:'Part 8', m.prog==='fb'?e.page:null)}<button class="chip ${saved?'chip--on':''}" data-act="bookmark" data-set="savedEx" data-k="${key}">${saved?'Saved':'Save exercise'}</button>${FH.can('room')?`<button class="chip" data-act="addToPlan" data-k="${m.prog}:${m.id}">Add to class plan</button>`:''}</div></div>
+   <div class="ptitle mt"><div><p class="eyebrow">${esc(m.progName)} ${m.prog!=='ff'?esc(e.code):''} · ${esc(m.section)}</p><h1 class="mt-s">${esc(m.name)}<span class="dot">.</span></h1>${m.prog!=='ff'&&e.lede?`<p class="lede mt-s">${esc(e.lede)}</p>`:''}</div>
+   <div class="row row--wrap">${FH.srcTag(m.prog, m.prog!=='ff'?e.code:'Part 8', m.prog!=='ff'?e.page:null)}<button class="chip ${saved?'chip--on':''}" data-act="bookmark" data-set="savedEx" data-k="${key}">${saved?'Saved':'Save exercise'}</button>${FH.can('room')?`<button class="chip" data-act="addToPlan" data-k="${m.prog}:${m.id}">Add to class plan</button>`:''}</div></div>
    <div style="max-width:960px">${body}
    ${blk('Muscles in the Anatomy Library', m.muscles.length?`<div class="row row--wrap">${m.muscles.map(id=>`<a class="chip" href="#/muscle/${id}">${esc(FH.muscles[id].name)}</a>`).join('')}</div>`:'<p class="small muted">No linked profiles.</p>')}
    ${blk('Demonstration video', FH.video(key, m.name, m.progName+' demonstration', m.photo))}

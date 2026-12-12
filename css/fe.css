@@ -635,3 +635,8 @@ h1 .it,h2 .it,h1 em,h2 em,.h1 em,.h2 em,.h-hero em,.h-hero .it{color:var(--muted
 .bb-hero:has(.bb-hero__img[src*="hero-barre-terracotta"]) .bb-hero__in{padding-top:clamp(2.5rem,6vh,4.5rem)}
 .bb-hero:has(.bb-hero__img[src*="hero-barre-terracotta"])::after{background:rgba(10,16,14,.18)}
 @media (max-width:640px){.bb-hero:has(.bb-hero__img[src*="hero-barre-terracotta"]) .bb-hero__in{padding-top:1.6rem}}
+/* Reformer Yin typographic placeholder (step photos pending web licence) */
+.ph--type{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:1rem 1.1rem;background:#ece7df!important;aspect-ratio:4/3}
+.ex-photos .ph--type{aspect-ratio:auto;height:220px;width:100%;grid-column:1/-1}
+.ph--type span{font-family:var(--serif,Georgia,serif);font-size:2.2rem;line-height:1;color:#3b342c}
+.ph--type em{font-style:normal;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#7c7166;margin-top:.45rem}

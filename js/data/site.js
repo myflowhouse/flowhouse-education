@@ -23,7 +23,8 @@ FH.site = {
   divisions: [
     {id:'flowformer', n:'01', name:'FlowFormer', route:'#/flowformer', img:'img/photo/tezza-4146.jpg', imgAlt:'An instructor teaching on a FlowFormer at Flowhouse', kicker:'Instructor training', d:'The FlowFormer Method: our contemporary reformer system of springs, straps, shapes and intelligent programming. Twelve parts, from the method to assessment.'},
     {id:'flowbarre', n:'02', name:'flowbarre', route:'#/flowbarre', img:'img/photo/studio-real-wide.jpg', imgAlt:'The Flowhouse barre room', kicker:'Instructor training', d:'Barre teaching built on four pillars (Ballerina, Flow, Beat and Holistic) and six principles. Nine parts and a 77-exercise library.'},
-    {id:'anatomy', n:'03', name:'The Anatomy Library', route:'#/anatomy', img:'img/anat/map-muscles.jpg', imgAlt:'Anterior and posterior muscle plates', kicker:'Reference', d:'Fifteen chapters, interactive body maps, muscle profiles, flashcards and quizzes, written for movement teachers rather than medical students.'},
+    {id:'reformer-yin', n:'03', name:'Reformer Yin', route:'#/reformer-yin', img:'img/photo/flowformer-real.jpg', imgAlt:'FlowFormers set up in the quiet Flowhouse studio', kicker:'Instructor training', d:'Supported movement, longer holds and room to recover. Yin practice on the FlowFormer, in nine parts, with 19 shapes and 9 myofascial releases.'},
+    {id:'anatomy', n:'04', name:'The Anatomy Library', route:'#/anatomy', img:'img/anat/map-muscles.jpg', imgAlt:'Anterior and posterior muscle plates', kicker:'Reference', d:'Fifteen chapters, interactive body maps, muscle profiles, flashcards and quizzes, written for movement teachers rather than medical students.'},
     // {id:'room', n:'04', name:'The Teacher\u2019s Room', route:'#/teachers-room', img:'img/ed/tr-notebook.jpg', imgAlt:'An open notebook with handwritten class notes', kicker:'For working instructors', d:'A private publication and studio for working instructors: The Monthly Edit, cues, sequences, the class planner, workshops and mentorship.'}
   ],
   philosophy: {
@@ -59,7 +60,7 @@ FH.site = {
     {q:'Is this training accredited or eligible for continuing-education credits?', a:'Not at this stage. We make no accreditation or CE claims. If that changes, it will be stated here and on the program pages with the awarding body named.'},
     {q:'How is the training delivered?', a:'Each program combines online lessons in this platform with in-studio practical sessions, observation and practice teaching. The exact format and dates are still being finalised.'},
     {q:'What do I receive on completion?', a:'Graduates receive a Flowhouse certificate of completion for the program and continued access to the libraries. Completion requirements are set out on each program page.'},
-    {q:'Can I take FlowFormer and flowbarre together?', a:'Yes. They are separate programs with their own assessments, but they share the Anatomy Library and the Movement Library.'},
+    {q:'Can I take more than one training?', a:'Yes. FlowFormer, flowbarre and Reformer Yin are separate programs with their own assessments, but they share the Anatomy Library and the Movement Library.'},
     {q:'How much does it cost, and when does it start?', a:'Pricing, dates and final hours will be published when enrollment opens. You can register your interest on the Apply & Enroll page now.'},
     {q:'Is the student portal live?', a:'The portal on this site is a working preview. Sign-in, payments and permanent student records need a secure backend, which has not been connected yet. Nothing you enter in the preview is sent anywhere.'},
     {q:'Are the anatomy illustrations accurate?', a:'Anatomy plates are rendered from BodyParts3D and Z-Anatomy (open-licensed 3D anatomy models) with their attribution kept. We do not use AI-generated anatomy as educational reference. Every educational illustration is reviewed before publication.'}
@@ -101,6 +102,24 @@ FH.site = {
       pricing:[{k:'Tuition', v:TBC('price')},{k:'Payment plan', v:TBC('options')},{k:'Flowhouse instructor rate', v:TBC('if offered')}],
       dates:[{k:'Next cohort', v:TBC('dates')},{k:'Application deadline', v:TBC('date')}],
       faq:[{q:'Do I need a dance background?',a:'No. flowbarre is ballet-informed, and Part 1 teaches the language of barre from the beginning.'},{q:'Is music licensing covered?',a:'Part 2 covers music in class. Licensing arrangements for your own studio are your responsibility, and guidance will be confirmed.'},{q:'How many exercises will I learn?',a:'The manual\u2019s library has 77 exercises, each with setup, execution, breath, cues, regressions, progressions and safety notes.'}]
+    },
+    'reformer-yin': {
+      name:'Reformer Yin', full:'Reformer Yin Teacher Training', manual:'Reformer Yin · Teacher Training Manual',
+      hero:'img/photo/flowformer-real.jpg', heroAlt:'FlowFormers set up in the quiet Flowhouse studio',
+      strap:'Supported movement. Longer holds. Room to recover.',
+      overview:'Reformer Yin Teacher Training teaches yin practice on the FlowFormer: what Reformer Yin is and where it comes from, holding space, anatomy for yin, the energetics, breath and the nervous system, stretching with the springs, the shape library, myofascial release, and class design and sequencing.',
+      philosophy:'Reformer Yin brings together mindful movement and nourishing stillness. The FlowFormer becomes a tool for building deep awareness of the body, through intentional breath, slow meditative movement and targeted release of the fascia. The springs support the body, so a long hold can soften rather than strain.',
+      who:['FlowFormer instructors who want to add a restorative format','Yoga and Pilates teachers who want to bring yin onto the reformer','Experienced FlowFormer clients ready to begin teaching (see prerequisites)'],
+      outcomes:['Describe Reformer Yin and explain how the FlowFormer\u2019s springs change a yin practice','Hold space: set the room, guide long holds and offer assists with consent','Apply anatomy for yin, including joints, tendons, ligaments, fascia and the fascial lines','Teach the 19 shapes and 9 myofascial releases with their springs, props, cues and cautions','Use breath practices to shift the nervous system and set the pace of a class','Design and sequence a Reformer Yin class around a theme'],
+      prereq:[TBC('Minimum classes taken'), TBC('Prior teaching or movement experience required'), TBC('Other eligibility requirements')],
+      format:[TBC('Delivery format'), 'Online lessons in this platform', 'In-studio practical sessions with a Flowhouse trainer', 'Observation and practice teaching, logged in the portal'],
+      hours:[{k:'Online study', v:TBC('hours')},{k:'In-studio contact', v:TBC('hours')},{k:'Observation', v:TBC('hours')},{k:'Practice teaching', v:TBC('hours')},{k:'Total', v:TBC('hours')}],
+      materials:['Reformer Yin Teacher Training Manual (digital)','The Anatomy Library and Movement Library','Five class-plan templates (manual 9.11)', TBC('Printed manual or kit, if included')],
+      assessment:['Check-your-understanding questions at the end of most sections','Part Four knowledge check (manual 4.20)','Your own class plans (manual 9.11)', TBC('Practical assessment format')],
+      completion:[TBC('Completion requirements'), 'Certificate of completion issued by Flowhouse'],
+      pricing:[{k:'Tuition', v:TBC('price')},{k:'Payment plan', v:TBC('options')},{k:'Flowhouse instructor rate', v:TBC('if offered')}],
+      dates:[{k:'Next cohort', v:TBC('dates')},{k:'Application deadline', v:TBC('date')}],
+      faq:[{q:'Do I need a yoga background?',a:'No. Part One covers yin and yang, what yin yoga is and its history before you teach a single shape.'},{q:'Is it taught on the FlowFormer?',a:'Yes. Every shape and release in the manual is set up on the FlowFormer, with its spring setting and the props to have ready.'},{q:'Is Reformer Yin a medical treatment?',a:'No. It is a movement practice. The manual covers contraindications, scope of practice and when to refer a client to a qualified healthcare provider.'}]
     }
   },
   apply: {

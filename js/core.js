@@ -51,10 +51,10 @@ const FIXH={'Watchfor':'Watch for','Whatitis':'What it is','Contra indications':
 FH.normBlocks = (t) => { const out=[]; (t.blocks||[]).forEach(b => { let h=FIXH[b.h]||b.h; const prev=out[out.length-1];
   if (prev && !prev.p.length && h && /^[a-z]/.test(h)) { prev.h=(prev.h+' '+h).trim(); prev.p=b.p; return; }
   if (!h && prev && !b.p.length) return; out.push({h, p:b.p}); }); t.blocks=out.filter(b=>b.h||b.p.length); };
-[...(FH.ffManual||[]), ...(FH.fbManual||[])].forEach(FH.normBlocks);
+[...(FH.ffManual||[]), ...(FH.fbManual||[]), ...(FH.ryManual||[])].forEach(FH.normBlocks);
 FH.topics = {};
-[...(FH.ffManual||[]), ...(FH.fbManual||[])].forEach(t => { FH.topics[t.id] = t; });
-FH.topicsByCode = (src, code) => (src==='ff'?FH.ffManual:FH.fbManual).filter(t => t.code===code);
+[...(FH.ffManual||[]), ...(FH.fbManual||[]), ...(FH.ryManual||[])].forEach(t => { FH.topics[t.id] = t; });
+FH.topicsByCode = (src, code) => (src==='ff'?FH.ffManual:src==='ry'?(FH.ryManual||[]):FH.fbManual).filter(t => t.code===code);
 
 // Muscles: manual profiles first (FlowFormer, then flowbarre extras), then drafted extras.
 FH.muscles = {};
@@ -109,6 +109,13 @@ FH.moves = [];
   FH.moves.push({id:e.id, prog:'fb', progName:'flowbarre', name:e.name, difficulty:'All levels', position:pos, equipment:/barre/i.test(e.props)?'Barre':'Mat / open floor', pattern:(e.tags||'').split('·')[0].trim().replace(/\b\w/g,c=>c.toUpperCase()).replace(/\B\w+/g,w=>w.toLowerCase()),
     joints:JOINT(e.name+' '+(e.focus||'')), section:FB_SECTION[sec]||e.section, category:e.section, props, mods:(e.regressions||'').length>0, muscles:[...new Set(all.map(FH.muscleFor).filter(Boolean))], primary:e.primary||[], photo:(e.photos&&e.photos[0]&&e.photos[0].src)||'', raw:e, code:e.code});
 });
+(FH.ryShapes||[]).forEach(e => {
+  const t=(e.name+' '+(e.focus||'')+' '+(e.setup||[]).join(' ')).toLowerCase();
+  const props=(e.props&&!/^none$/i.test(e.props))?e.props.split(/,| and |·/).map(x=>x.trim()).filter(Boolean).map(x=>x[0].toUpperCase()+x.slice(1)):['None'];
+  const pos='—';
+  FH.moves.push({id:e.id, prog:'ry', progName:'Reformer Yin', name:e.name, difficulty:'All levels', position:pos, equipment:'FlowFormer', pattern:e.kind==='Release'?'Myofascial release':'Yin shape',
+    joints:JOINT(e.name+' '+(e.focus||'')), section:e.section, category:e.section, kind:e.kind, props, mods:(e.variations||[]).length>0, muscles:[], primary:[], photo:'', raw:e, code:e.code, spring:e.springs});
+});
 FH.moveById = {}; FH.moves.forEach(m => FH.moveById[m.prog+':'+m.id]=m);
 FH.movesForMuscle = (mid) => FH.moves.filter(m => m.muscles.includes(mid));
 FH.findMoves = (kw) => FH.moves.filter(m => (m.id+' '+m.name.toLowerCase()).includes(kw)).slice(0,4);
@@ -116,14 +123,16 @@ FH.findMoves = (kw) => FH.moves.filter(m => (m.id+' '+m.name.toLowerCase()).incl
 // Courses → parts → lessons
 FH.courses = {};
 (FH.courseDefs||[]).forEach(c => {
-  const src=c.src, list=src==='ff'?FH.ffManual:FH.fbManual;
+  const src=c.src, list=src==='ff'?FH.ffManual:src==='ry'?(FH.ryManual||[]):FH.fbManual;
   const parts = [...c.parts]; if (c.appendix) parts.push(Object.assign({n:'A', appendix:true}, c.appendix));
   parts.forEach(p => {
     let topics = p.partCode ? list.filter(t => t.code.split('.')[0]===p.partCode) : list.filter(t => (p.codes||[]).includes(t.code));
     if (p.codes) topics.sort((a,b)=> p.codes.indexOf(a.code)-p.codes.indexOf(b.code)||a.page-b.page);
     p.lessons = topics.map(t => ({id:t.id, title:t.title, code:t.code, topic:t, page:t.page}));
     (p.proposed||[]).forEach(x => p.lessons.push(Object.assign({proposed:true, code:'—', topic:null}, x, {draft:(FH.proposedLessons||{})[x.id]})));
-    if (p.library) p.lessons.push({id:c.id+'-library', title: src==='ff' ? 'The 71 FlowFormer exercises' : 'The 77 flowbarre exercises', code:src==='ff'?'8.2–8.8':'7.2–7.12', library:src});
+    if (p.library==='ry-shape') p.lessons.push({id:'ry-shapes', title:'The '+FH.moves.filter(m=>m.prog==='ry'&&m.kind==='Shape').length+' Reformer Yin shapes', code:'7.2–7.3', library:'ry', kind:'Shape'});
+    else if (p.library==='ry-release') p.lessons.push({id:'ry-releases', title:'The '+FH.moves.filter(m=>m.prog==='ry'&&m.kind==='Release').length+' myofascial releases', code:'8.2–8.10', library:'ry', kind:'Release'});
+    else if (p.library) p.lessons.push({id:c.id+'-library', title: src==='ff' ? 'The 71 FlowFormer exercises' : 'The 77 flowbarre exercises', code:src==='ff'?'8.2–8.8':'7.2–7.12', library:src});
   });
   c.allParts = parts;
   c.lessons = parts.flatMap(p => p.lessons.map(l => Object.assign(l, {course:c.id, part:p})));
@@ -151,7 +160,7 @@ FH.inSet = (key, id) => FH.store.get(key,[]).includes(id);
 /* ---------- small render helpers ---------- */
 FH.tbc = (v) => (v && v.tbc) ? `<span class="ph-field" title="Editable placeholder">${esc(v.label)} · to be confirmed</span>` : esc(v);
 FH.tag = (k, t) => `<span class="tag tag--${k}">${esc(t)}</span>`;
-FH.srcTag = (src, code, page) => `<span class="tag tag--src">${src==='ff'?'FlowFormer manual':src==='fb'?'flowbarre manual':'Draft'}${code?' · '+esc(code):''}${page?' · p. '+page:''}</span>`;
+FH.srcTag = (src, code, page) => `<span class="tag tag--src">${src==='ff'?'FlowFormer manual':src==='fb'?'flowbarre manual':src==='ry'?'Reformer Yin manual':'Draft'}${code?' · '+esc(code):''}${page?' · p. '+page:''}</span>`;
 FH.img = (src, alt, cls='', ratio='ph--43', bw=true) => `<figure class="ph ${ratio} ${bw?'bw':''} ${cls}"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async"></figure>`;
 FH.icon = {
   search:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
@@ -167,14 +176,14 @@ FH.paras = (blocks) => blocks.map(b => `<div class="mblock"><h4>${esc(b.h)}</h4>
 
 /* ---------- layout ---------- */
 const NAV = [
-  ['#/','Home'],['#/philosophy','Our Philosophy'],['#/training','Teacher Training'],['#/flowformer','FlowFormer'],['#/flowbarre','flowbarre'],
+  ['#/','Home'],['#/philosophy','Our Philosophy'],['#/training','Teacher Training'],['#/flowformer','FlowFormer'],['#/flowbarre','flowbarre'],['#/reformer-yin','Reformer Yin'],
   ['#/anatomy','The Anatomy Library'],['#/about','About'],['#/faq','Frequently Asked Questions'],['#/apply','Apply & Enroll']
 ];
 FH.NAV = NAV;
 const HDR_L = [['#/philosophy','Philosophy'],['#/training','Teacher Training'],['#/anatomy','Anatomy']];
 const MEGA = [
   {id:'tt', t:'Teacher Training', cols:[
-    ['Instructor Trainings',[['#/flowformer','FlowFormer'],['#/flowbarre','flowbarre'],['#/training','Compare the trainings']]],
+    ['Instructor Trainings',[['#/flowformer','FlowFormer'],['#/flowbarre','flowbarre'],['#/reformer-yin','Reformer Yin'],['#/training','Compare the trainings']]],
     ['Libraries',[['#/library','The Movement Library'],['#/anatomy','The Anatomy Library'],['#/bibliography','Bibliography']]],
     ['Enrollment',[['#/apply','Apply & Enroll'],['#/faq','Frequently Asked Questions'],['#/login','Student Login']]]],
     foot:['Not sure where to start?',['#/training','Compare the trainings'],['#/apply','Register your interest']]},
@@ -206,7 +215,7 @@ FH.header = (route) => {
 FH.footer = () => `<footer class="ftr"><div class="wrap">
   <div class="ftr__grid">
     <div><div class="lockup">flowhouse <em>education</em><span class="dot">.</span></div><p class="mt-s small" style="max-width:34ch;color:#b9b0a3">${esc(FH.site.title)} The professional education division of Flowhouse, Rehoboth Beach.</p></div>
-    <div><h5>Programs</h5><ul><li><a href="#/flowformer">FlowFormer</a></li><li><a href="#/flowbarre">flowbarre</a></li><li><a href="#/anatomy">The Anatomy Library</a></li></ul></div>
+    <div><h5>Programs</h5><ul><li><a href="#/flowformer">FlowFormer</a></li><li><a href="#/flowbarre">flowbarre</a></li><li><a href="#/reformer-yin">Reformer Yin</a></li><li><a href="#/anatomy">The Anatomy Library</a></li></ul></div>
     <div><h5>Institute</h5><ul><li><a href="#/philosophy">Our Philosophy</a></li><li><a href="#/about">About</a></li><li><a href="#/faq">FAQ</a></li><li><a href="#/bibliography">Bibliography</a></li></ul></div>
     <div><h5>Students</h5><ul><li><a href="#/apply">Apply &amp; Enroll</a></li><li><a href="#/login">Student Login</a></li><li><a href="${FH.site.studioUrl}" target="_blank" rel="noopener">flowhouserb.com</a></li></ul></div>
   </div>
@@ -219,7 +228,7 @@ FH.sideNav = (route) => {
   const L=(h,t,x='')=>`<a href="${h}" ${cur(h)}>${t}${x?`<span class="xs">${x}</span>`:''}</a>`;
   let s = `<aside class="side" aria-label="Portal">`;
   s += `<h6>Portal</h6>${L('#/portal','Welcome')}${L('#/portal/announcements','Announcements')}`;
-  if (FH.can('courses')) s += `<h6>Learning</h6>${L('#/course/flowformer','FlowFormer',FH.prog.pct('flowformer').p+'%')}${L('#/course/flowbarre','flowbarre',FH.prog.pct('flowbarre').p+'%')}${L('#/portal/progress','Progress')}${L('#/portal/workshops','Workshops')}${L('#/portal/downloads','Manuals & downloads')}`;
+  if (FH.can('courses')) s += `<h6>Learning</h6>${L('#/course/flowformer','FlowFormer',FH.prog.pct('flowformer').p+'%')}${L('#/course/flowbarre','flowbarre',FH.prog.pct('flowbarre').p+'%')}${L('#/course/reformer-yin','Reformer Yin',FH.prog.pct('reformer-yin').p+'%')}${L('#/portal/progress','Progress')}${L('#/portal/workshops','Workshops')}${L('#/portal/downloads','Manuals & downloads')}`;
   if (FH.can('library')) s += `<h6>Libraries</h6>${L('#/library','Movement Library')}${L('#/anatomy/home','Anatomy Library')}${L('#/anatomy/glossary','Glossary')}${L('#/anatomy/flashcards','Flashcards')}${L('#/anatomy/quiz','Quizzes & exams')}`;
   s += `<h6>My work</h6>${L('#/portal/notes','Notes')}${L('#/portal/bookmarks','Bookmarks & saved')}${L('#/portal/assessments','Assessments')}${L('#/portal/logs','Observation & teaching logs')}${L('#/portal/feedback','Instructor feedback')}${L('#/portal/certificates','Certificates')}${L('#/portal/profile','Profile')}`;
   if (FH.flags.room && (FH.can('room') || FH.can('roomPreview'))) s += `<h6>The Teacher\u2019s Room</h6>${L('#/room','Room home')}${L('#/room/edit','The Monthly Edit')}` + (FH.can('room') ? `${L('#/room/studio','Teaching Studio')}${L('#/room/cues','Cue Library')}${L('#/room/adjustments','Hands-On Adjustments')}${L('#/room/sequences','Sequence Library')}${L('#/room/planner','Class Planner')}${L('#/room/workshops','Workshop Library')}${L('#/room/journal','Instructor Journal')}${L('#/room/mentorship','Feedback & Mentorship')}${FH.can('handbook')?L('#/room/handbook','Instructor Handbook'):''}${L('#/room/community','Community')}` : '');

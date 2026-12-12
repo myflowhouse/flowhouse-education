@@ -3,7 +3,7 @@
 const {esc, route, tag, img} = FH;
 const G=(path)=>FH.gate('portal', path);
 FH.announcements = [
- {at:'December 2026', t:'Welcome to the flowhouse education preview', b:'Phase One is in development. FlowFormer and flowbarre lessons are drawn from the manuals; proposed lessons are marked as drafts.'},
+ {at:'December 2026', t:'Welcome to the flowhouse education preview', b:'Phase One is in development. FlowFormer, flowbarre and Reformer Yin lessons are drawn from the manuals; proposed lessons are marked as drafts.'},
  {at:'To be confirmed', t:'First cohort dates', b:'Dates, hours and tuition will be announced here when they are confirmed.'}
 ];
 const lessonFromKey=(k)=>FH.lessonById[k];
@@ -14,7 +14,7 @@ route('#/portal', (p, path) => { const g=G(path); if(g!==null) return g; FH._tit
   const card=(id)=>{const C=FH.courses[id], pr=FH.prog.pct(id), nx=C.lessons.find(l=>!FH.prog.done(id+':'+l.id)); return `<div class="card"><p class="eyebrow">${esc(C.full)}</p><p class="h2">${esc(C.name)}<span class="dot">.</span></p><div class="prog mt-s"><div class="bar"><i style="width:${pr.p}%"></i></div><span class="tnum">${pr.d}/${pr.n}</span></div>${nx?`<p class="small mt-s">Next: ${esc(nx.title)}</p>`:''}<div class="row mt-s"><a class="btn btn--sm" href="#/course/${id}">Open course</a>${nx?`<a class="tlink xs" href="#/lesson/${id}/${nx.id}">Next lesson</a>`:''}</div></div>`;};
   return FH.shell('#/portal', FH.ptitle(esc(FH.roles[FH.state.role].label)+' · preview', 'Welcome'+(FH.state.name&&FH.state.name!==FH.roles[FH.state.role].label?', '+esc(FH.state.name):'')+'<span class="dot">.</span>')+
    (L?`<a class="issue" href="#/lesson/${L.course}/${L.id}" style="border-top:1px solid var(--ink);padding-top:1.5rem;margin-bottom:3rem"><div><p class="eyebrow">Continue learning</p><p class="h2 mt-s">${esc(L.title)}<span class="dot">.</span></p><p class="small muted mt-s">${esc(FH.courses[L.course].name)} · Part ${L.part.n} · ${esc(L.part.title)}</p></div><span class="btn">Resume</span></a>`:'')+
-   (FH.can('courses')?`<div class="grid g2">${card('flowformer')}${card('flowbarre')}</div>`:'')+
+   (FH.can('courses')?`<div class="grid g3">${card('flowformer')}${card('flowbarre')}${card('reformer-yin')}</div>`:'')+
    `<div class="grid ${FH.flags.room?'g3':'g2'} mt-l"><div><p class="eyebrow">Recent lessons</p>${recent.length?`<nav class="ltoc mt-s">${recent.map(l=>`<a href="#/lesson/${l.course}/${l.id}"><span class="num">${esc(l.code)}</span><span>${esc(l.title)}</span><span></span></a>`).join('')}</nav>`:'<p class="small muted mt-s">Lessons you open will appear here.</p>'}</div>
     <div><p class="eyebrow">Announcements</p>${FH.announcements.slice(0,2).map(a=>`<div class="mt-s"><p class="xs muted">${esc(a.at)}</p><p class="small"><b>${esc(a.t)}</b></p></div>`).join('')}<a class="tlink xs" href="#/portal/announcements">All announcements</a></div>
     ${FH.flags.room?`<div><p class="eyebrow">The Teacher\u2019s Room</p><p class="small mt-s">${FH.can('room')?'Full access.':'Students see The Monthly Edit. The full Room opens when you graduate.'}</p><a class="btn btn--sm btn--ghost mt-s" href="#/room">Enter the Room</a></div>`:''}</div>
@@ -35,7 +35,7 @@ route('#/portal/workshops', (p, path) => { const g=G(path); if(g!==null) return 
 
 route('#/portal/downloads', (p, path) => { const g=G(path); if(g!==null) return g; FH._title='Manuals & downloads';
   return FH.shell(path, FH.ptitle('Portal','Manuals &amp; downloads<span class="dot">.</span>')+`<div class="note note--proto">Manual PDFs are not published to the open web. They will be downloadable here once secure student accounts are connected. Every lesson already shows the manual page it comes from.</div>
-   <div class="tbl-wrap mt"><table class="tbl"><thead><tr><th>Document</th><th>Pages</th><th>Status</th></tr></thead><tbody><tr><td>FlowFormer Method · Instructor Training Manual</td><td>347</td><td>${tag('proto','Secure download pending')}</td></tr><tr><td>flowbarre · Teacher Training Manual (v8)</td><td>417</td><td>${tag('proto','Secure download pending')}</td></tr><tr><td>Observation log template</td><td>—</td><td><a class="tlink" href="#/portal/logs">Use the online log</a></td></tr><tr><td>Class plan template</td><td>—</td><td><a class="tlink" href="#/room/planner">Use the planner</a> (instructors)</td></tr></tbody></table></div>`); });
+   <div class="tbl-wrap mt"><table class="tbl"><thead><tr><th>Document</th><th>Pages</th><th>Status</th></tr></thead><tbody><tr><td>FlowFormer Method · Instructor Training Manual</td><td>347</td><td>${tag('proto','Secure download pending')}</td></tr><tr><td>flowbarre · Teacher Training Manual (revised edition, December 2026)</td><td>435</td><td>${tag('proto','Secure download pending')}</td></tr><tr><td>Reformer Yin · Teacher Training Manual</td><td>232</td><td>${tag('proto','Secure download pending')}</td></tr><tr><td>Observation log template</td><td>—</td><td><a class="tlink" href="#/portal/logs">Use the online log</a></td></tr><tr><td>Class plan template</td><td>—</td><td><a class="tlink" href="#/room/planner">Use the planner</a> (instructors)</td></tr></tbody></table></div>`); });
 
 route('#/portal/notes', (p, path) => { const g=G(path); if(g!==null) return g; FH._title='Notes';
   const N=Object.entries(FH.store.get('notes',{})).sort((a,b)=>b[1].at-a[1].at);
@@ -63,14 +63,16 @@ const ASSESS = [
  {id:'fb-anat', c:'flowbarre', type:'Written assessment', t:'Anatomy review', code:'10.5'},
  {id:'fb-know', c:'flowbarre', type:'Written assessment', t:'Knowledge assessment', code:'10.6'},
  {id:'fb-practical', c:'flowbarre', type:'Practical submission', t:'Practical assessment & observation', code:'10.7'},
- {id:'fb-assign-plan', c:'flowbarre', type:'Assignment', t:'Your class plans', code:'9.10'}
+ {id:'fb-assign-plan', c:'flowbarre', type:'Assignment', t:'Your class plans', code:'9.10'},
+ {id:'ry-kc-energetics', c:'reformer-yin', type:'Knowledge check', t:'The energetics knowledge check', code:'4.20'},
+ {id:'ry-assign-plan', c:'reformer-yin', type:'Assignment', t:'Your class plans', code:'9.11'}
 ];
 route('#/portal/assessments', (p, path) => { const g=G(path); if(g!==null) return g; FH._title='Assessments';
   const subs=FH.store.get('subs',{});
   return FH.shell(path, FH.ptitle('My work','Assessments<span class="dot">.</span>')+`<div class="note note--proto">Preview. Submissions are kept for this visit only and are not sent to a trainer. Grading and instructor feedback need the student-records backend.</div>
-   <div class="tbl-wrap mt"><table class="tbl"><thead><tr><th>Course</th><th>Type</th><th>Assessment</th><th>Manual</th><th>Status</th><th></th></tr></thead><tbody>${ASSESS.map(a=>{const s=subs[a.id]; const t=FH.topicsByCode(a.c==='flowformer'?'ff':'fb',a.code)[0]; return `<tr><td>${esc(FH.courses[a.c].name)}</td><td>${esc(a.type)}</td><td>${esc(a.t)}</td><td>${t?`<a class="mlink" href="#/lesson/${a.c}/${t.id}">${esc(a.code)}</a>`:esc(a.code)}</td><td>${s?tag('draft','Draft saved'):tag('proto','Not started')}</td><td><button class="tlink xs" data-act="assessOpen" data-id="${a.id}">Open</button></td></tr>`;}).join('')}
-   <tr><td>Both</td><td>Quiz</td><td>Anatomy quizzes and practice exam</td><td>—</td><td>${FH.store.get('quizHist',[]).length} attempts</td><td><a class="tlink xs" href="#/anatomy/quiz">Open</a></td></tr></tbody></table></div>`); });
-FH.acts.assessOpen=(el)=>{ const a=ASSESS.find(x=>x.id===el.dataset.id); const s=FH.store.get('subs',{})[a.id]||{}; const t=FH.topicsByCode(a.c==='flowformer'?'ff':'fb',a.code)[0];
+   <div class="tbl-wrap mt"><table class="tbl"><thead><tr><th>Course</th><th>Type</th><th>Assessment</th><th>Manual</th><th>Status</th><th></th></tr></thead><tbody>${ASSESS.map(a=>{const s=subs[a.id]; const t=FH.topicsByCode(a.c==='flowformer'?'ff':a.c==='reformer-yin'?'ry':'fb',a.code)[0]; return `<tr><td>${esc(FH.courses[a.c].name)}</td><td>${esc(a.type)}</td><td>${esc(a.t)}</td><td>${t?`<a class="mlink" href="#/lesson/${a.c}/${t.id}">${esc(a.code)}</a>`:esc(a.code)}</td><td>${s?tag('draft','Draft saved'):tag('proto','Not started')}</td><td><button class="tlink xs" data-act="assessOpen" data-id="${a.id}">Open</button></td></tr>`;}).join('')}
+   <tr><td>All</td><td>Quiz</td><td>Anatomy quizzes and practice exam</td><td>—</td><td>${FH.store.get('quizHist',[]).length} attempts</td><td><a class="tlink xs" href="#/anatomy/quiz">Open</a></td></tr></tbody></table></div>`); });
+FH.acts.assessOpen=(el)=>{ const a=ASSESS.find(x=>x.id===el.dataset.id); const s=FH.store.get('subs',{})[a.id]||{}; const t=FH.topicsByCode(a.c==='flowformer'?'ff':a.c==='reformer-yin'?'ry':'fb',a.code)[0];
   const qs=t&&t.checks&&t.checks.length?t.checks:['Describe your approach in your own words.'];
   FH.modal(`<p class="eyebrow">${esc(a.type)} · ${esc(FH.courses[a.c].name)}</p><h3 class="h3 mt-s">${esc(a.t)}</h3>${/Practical/.test(a.type)?`<p class="small mt">Upload of a video or plan will be available when secure storage is connected. Write a summary of your submission below.</p>`:''}
    <div class="stack mt">${qs.map((q,i)=>`<div class="field"><label>${esc(q)}</label><textarea class="textarea" data-q="${i}">${esc((s.a||[])[i]||'')}</textarea></div>`).join('')}</div><button class="btn btn--sm mt" data-act="assessSave" data-id="${a.id}">Save draft</button>`); };

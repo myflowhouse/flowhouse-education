@@ -38,5 +38,16 @@ FH.courseDefs = [
   {n:8, title:'Modifications & Safety', intro:'Screening, joints, pregnancy and postnatal, hypermobility, bone health, older clients and scope of practice.', partCode:'8'},
   {n:9, title:'Cueing & Class Design', intro:'The layers of a cue, counting and music, correcting a room, observation and planning a class.', partCode:'9'}
  ], appendix:{title:'Appendix: Standards & Graduation', intro:'Teaching expectations, professional conduct, graduation requirements and assessments (manual Part 10).', partCode:'10'}}
+ ,{id:'reformer-yin', src:'ry', name:'Reformer Yin', full:'Reformer Yin Teacher Training', manualName:'Reformer Yin · Teacher Training Manual', parts:[
+  {n:1, title:'Reformer Yin', intro:'What Reformer Yin is, where it comes from, who it serves and when to adapt it.', partCode:'1'},
+  {n:2, title:'Holding Space', intro:'Setting the room, welcoming every body, guiding the practice, and assisting with consent.', partCode:'2'},
+  {n:3, title:'Anatomy for Yin', intro:'Muscles, joints, tendons, ligaments and fascia: the tissues a long, supported hold reaches.', partCode:'3'},
+  {n:4, title:'The Energetics', intro:'Meridians, nadis and chakras, presented as the traditions behind yin practice.', partCode:'4'},
+  {n:5, title:'Breath & the Nervous System', intro:'How breath shapes the nervous system, and the breathing practices that set the pace of class.', partCode:'5'},
+  {n:6, title:'Stretching & Springs', intro:'Mobility and flexibility, types of stretching, the edge, long holds, props, and the springs as support.', partCode:'6'},
+  {n:7, title:'The Shape Library', intro:'Every Reformer Yin shape on the FlowFormer: setup, springs, props, cues, cautions and variations.', partCode:'7', library:'ry-shape'},
+  {n:8, title:'Myofascial Release', intro:'Ball, block and strap techniques for the feet, legs, back, ribs, shoulders and neck.', partCode:'8', library:'ry-release'},
+  {n:9, title:'Class Design & Sequencing', intro:'Themes, the arc of a class, example Reformer Yin classes and your own class plans.', partCode:'9'}
+ ]}
 ];
 })(window.FH);

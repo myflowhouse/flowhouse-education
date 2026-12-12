@@ -5,9 +5,9 @@ const S = FH.site;
 
 route('#/', () => {
   FH._title = 'The art, science & practice of movement';
-  const ffN = FH.courses.flowformer.lessons.length, fbN = FH.courses.flowbarre.lessons.length;
+  const ffN = FH.courses.flowformer.lessons.length, fbN = FH.courses.flowbarre.lessons.length, ryN = FH.courses['reformer-yin'].lessons.length;
   const D = S.divisions;
-  const steps = ['Choose your training: FlowFormer, flowbarre or both.','Learn online in chapters, then practise in the studio.','Observe, practice-teach and complete your written and practical assessment.','Keep growing with the Movement Library and the Anatomy Library.'];
+  const steps = ['Choose your training: FlowFormer, flowbarre, Reformer Yin, or more than one.','Learn online in chapters, then practise in the studio.','Observe, practice-teach and complete your written and practical assessment.','Keep growing with the Movement Library and the Anatomy Library.'];
   const row = (h,t) => `<a class="bb-row" href="${h}"><span>${t}</span><span class="bb-arr" aria-hidden="true">\u2192</span></a>`;
   const people = [['img/photo/team-hero-2026.jpg','The Flowhouse instructor team'],['img/photo/tezza-3712.jpg','A flowbarre class at the barre'],['img/photo/tezza-4228.jpg','A FlowFormer class at Flowhouse']];
   return `
@@ -15,7 +15,7 @@ route('#/', () => {
     <img src="img/photo/hero-barre-terracotta.jpg" alt="Two dancers stretching at a single wooden barre against a terracotta backdrop" class="bb-hero__img">
     <div class="bb-hero__in">
       <h1>The art, science &amp; practice of movement.</h1>
-      <p>FlowFormer and flowbarre instructor training from Flowhouse, Rehoboth Beach.</p>
+      <p>FlowFormer, flowbarre and Reformer Yin instructor training from Flowhouse, Rehoboth Beach.</p>
       <div class="bb-hero__cta"><a href="#/training" class="btn">View the trainings</a><a href="#/apply" class="btn btn--line">Apply &amp; Enroll</a></div>
     </div>
   </section>
@@ -23,13 +23,13 @@ route('#/', () => {
   <section class="bb-band bb-band--teal"><div class="wrap bb-stats">
     <p class="bb-label">Phase One</p>
     <div><b>${String(D.length).padStart(2,'0')}</b><span>divisions</span></div>
-    <div><b>${ffN+fbN}</b><span>lessons across two trainings</span></div>
+    <div><b>${ffN+fbN+ryN}</b><span>lessons across three trainings</span></div>
     <div><b>${FH.moves.length}</b><span>exercises in one library</span></div>
     <div><b>15</b><span>anatomy chapters</span></div>
   </div></section>
 
   <section class="sec"><div class="wrap bb-two">
-    <h2 class="bb-h2">Become a FlowFormer or flowbarre instructor with Flowhouse.</h2>
+    <h2 class="bb-h2">Become a FlowFormer, flowbarre or Reformer Yin instructor with Flowhouse.</h2>
     <div class="bb-copy">
       <p>${esc(S.about.paras[0])}</p>
       <p>Training with us is four steps:</p>
@@ -39,10 +39,10 @@ route('#/', () => {
 
   <section class="bb-band bb-band--forest"><div class="wrap">
     <h2 class="bb-h2">Find your training.</h2>
-    <p class="bb-intro">Two instructor trainings, one standard. Both combine online lessons with in-studio practical sessions, and both share the Movement Library and the Anatomy Library.</p>
+    <p class="bb-intro">Three instructor trainings, one standard. Each combines online lessons with in-studio practical sessions, and all three share the Movement Library and the Anatomy Library.</p>
     <div class="bb-cards">
       <div class="bb-card"><h3>Instructor trainings</h3><p>Online lessons in chapters, plus practical sessions in the studio.</p>
-        ${row('#/flowformer','FlowFormer Instructor Training')}${row('#/flowbarre','flowbarre Instructor Training')}${row('#/training','Compare the trainings')}</div>
+        ${row('#/flowformer','FlowFormer Instructor Training')}${row('#/flowbarre','flowbarre Instructor Training')}${row('#/reformer-yin','Reformer Yin Teacher Training')}${row('#/training','Compare the trainings')}</div>
       <div class="bb-card"><h3>Libraries &amp; reference</h3><p>Shared by every Flowhouse student and graduate.</p>
         ${row('#/library','The Movement Library')}${row('#/anatomy','The Anatomy Library')}${row('#/philosophy','Our Philosophy')}</div>
     </div>
@@ -96,11 +96,11 @@ function principles(src){
 route('#/training', () => {
   FH._title='Teacher Training';
   const prog=(id)=>{const P=S.programs[id], C=FH.courses[id]; return `<article class="division"><div class="division__img">${img(P.hero,P.heroAlt,'','ph--43')}</div><div>
-    <p class="eyebrow">${id==='flowformer'?'01':'02'} · Instructor training</p><h2 class="h1 mt-s">${esc(P.name)}<span class="dot">.</span></h2><p class="lede mt">${esc(P.strap)}</p><p class="body mt">${esc(P.overview)}</p>
+    <p class="eyebrow">${id==='flowformer'?'01':id==='flowbarre'?'02':'03'} · Instructor training</p><h2 class="h1 mt-s">${esc(P.name)}<span class="dot">.</span></h2><p class="lede mt">${esc(P.strap)}</p><p class="body mt">${esc(P.overview)}</p>
     <dl class="kv mt"><dt>Parts</dt><dd>${C.parts.length}${C.appendix?' + appendix':''}</dd><dt>Lessons</dt><dd>${C.lessons.length}</dd><dt>Hours</dt><dd>${tbc(P.hours[P.hours.length-1].v)}</dd><dt>Tuition</dt><dd>${tbc(P.pricing[0].v)}</dd></dl>
     <a class="btn mt" href="#/${id}">View the program</a></div></article>`;};
-  return `<section class="hero"><div class="wrap"><p class="eyebrow">Teacher Training</p><h1 class="h-hero mt">Two methods<span class="dot">.</span> One standard<span class="dot">.</span></h1><p class="lede mt">Phase One offers two instructor trainings. Both share the Anatomy Library and the Movement Library.</p></div></section>
-  <section class="sec--tight"><div class="wrap">${prog('flowformer')}${prog('flowbarre')}</div></section>
+  return `<section class="hero"><div class="wrap"><p class="eyebrow">Teacher Training</p><h1 class="h-hero mt">Three methods<span class="dot">.</span> One standard<span class="dot">.</span></h1><p class="lede mt">Phase One offers three instructor trainings. All three share the Anatomy Library and the Movement Library.</p></div></section>
+  <section class="sec--tight"><div class="wrap">${prog('flowformer')}${prog('flowbarre')}${prog('reformer-yin')}</div></section>
   <section class="sec sec--paper"><div class="wrap"><p class="eyebrow">How every training works</p><div class="grid g4 mt">${['Online lessons, in chapters','In-studio practical sessions','Observation and practice teaching','Written and practical assessment'].map((x,i)=>`<div class="stat"><b>0${i+1}</b><span>${x}</span></div>`).join('')}</div></div></section>`;
 });
 
@@ -130,6 +130,7 @@ function programPage(id){
 FH.acts.jump = (el) => { const t=document.getElementById(el.dataset.to); if(t) t.scrollIntoView({behavior:'smooth'}); };
 route('#/flowformer', () => programPage('flowformer'));
 route('#/flowbarre', () => programPage('flowbarre'));
+route('#/reformer-yin', () => programPage('reformer-yin'));
 
 route('#/anatomy', () => {
   FH._title='The Anatomy Library';
@@ -167,7 +168,7 @@ route('#/apply', () => { FH._title='Apply & Enroll'; const q=FH.query();
   <section class="sec--tight"><div class="wrap"><div class="grid g12">
    <div style="grid-column:span 5"><ol class="objs">${S.apply.steps.map(s=>`<li><span>${esc(s)}</span></li>`).join('')}</ol><div class="note note--proto mt-l">${esc(S.apply.note)}</div></div>
    <form style="grid-column:span 7" class="stack" id="applyForm" data-act-submit="apply">
-     <div class="field"><label for="ap-prog">Program</label><select id="ap-prog" class="select" name="program"><option value="flowformer" ${q.program==='flowformer'?'selected':''}>FlowFormer Instructor Training</option><option value="flowbarre" ${q.program==='flowbarre'?'selected':''}>flowbarre Teacher Training</option><option value="both">Both</option></select></div>
+     <div class="field"><label for="ap-prog">Program</label><select id="ap-prog" class="select" name="program"><option value="flowformer" ${q.program==='flowformer'?'selected':''}>FlowFormer Instructor Training</option><option value="flowbarre" ${q.program==='flowbarre'?'selected':''}>flowbarre Teacher Training</option><option value="reformer-yin" ${q.program==='reformer-yin'?'selected':''}>Reformer Yin Teacher Training</option><option value="both">More than one</option></select></div>
      <div class="grid g2"><div class="field"><label for="ap-name">Name</label><input id="ap-name" class="input" name="name" required autocomplete="name"></div><div class="field"><label for="ap-email">Email</label><input id="ap-email" class="input" name="email" type="email" required autocomplete="email"></div></div>
      <div class="field"><label for="ap-exp">Movement and teaching experience</label><textarea id="ap-exp" class="textarea" name="exp"></textarea></div>
      <div class="field"><label for="ap-why">Why flowhouse education?</label><textarea id="ap-why" class="textarea" name="why"></textarea></div>
@@ -209,7 +210,7 @@ route('#/bibliography', () => { FH._title='Bibliography';
   const refs=(FH.fbReferences||[]);
   return `<section class="sec"><div class="wrap wrap--narrow"><p class="eyebrow">Bibliography</p><h1 class="h1 mt">Sources<span class="dot">.</span></h1>
   <p class="body mt">The two Flowhouse manuals are the source of truth for the method. General anatomy and safety guidance is checked against the references below.</p>
-  <h2 class="h3 mt-l">Flowhouse manuals</h2><ul class="list mt-s"><li>FlowFormer Method · Instructor Training Manual. Flowhouse.</li><li>flowbarre · Teacher Training Manual, v8. Flowhouse.</li></ul>
+  <h2 class="h3 mt-l">Flowhouse manuals</h2><ul class="list mt-s"><li>FlowFormer Method · Instructor Training Manual. Flowhouse.</li><li>flowbarre · Teacher Training Manual, revised edition, December 2026. Flowhouse.</li><li>Reformer Yin · Teacher Training Manual. Flowhouse.</li></ul>
   <h2 class="h3 mt-l">References from the flowbarre manual (11.2)</h2><dl class="kv mt-s">${refs.map(r=>`<dt>${esc(r.group)}</dt><dd>${esc(r.t)}</dd>`).join('')}</dl>
   <h2 class="h3 mt-l">Platform references</h2><ul class="list mt-s"><li><a class="mlink" href="https://openstax.org/details/books/anatomy-and-physiology-2e" target="_blank" rel="noopener">Betts, J. G. et al. Anatomy and Physiology 2e. OpenStax, 2022. CC BY 4.0.</a></li>${FH.anatomyChapters.flatMap(c=>c.ref).filter((r,i,a)=>a.findIndex(x=>x.u===r.u)===i).map(r=>`<li><a class="mlink" href="${r.u}" target="_blank" rel="noopener">${esc(r.t)}</a></li>`).join('')}</ul>
   <h2 class="h3 mt-l">Image credits</h2><p class="small mt-s">${esc(FH.anatCredit)}</p></div></section>`;
