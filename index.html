@@ -3,45 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>flowhouse education. Coming soon</title>
-<meta name="description" content="flowhouse education. FlowFormer, flowbarre and Reformer Yin instructor training from Flowhouse, Rehoboth Beach. Coming soon.">
+<title>flowhouse education.</title>
+<meta name="description" content="flowhouse education. The art, science &amp; practice of movement. Teacher training from Flowhouse, Rehoboth Beach.">
 <link rel="icon" href="brand/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="brand/favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
-body{font-family:'DM Sans',system-ui,sans-serif;color:#fff;background:#8f857b;-webkit-font-smoothing:antialiased}
-.cs{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
-.cs__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
-.cs::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,12,.38) 0%,rgba(20,16,12,.14) 45%,rgba(20,16,12,.42) 100%)}
-.cs>*:not(.cs__img){position:relative;z-index:1}
-.cs__top{display:flex;justify-content:space-between;align-items:center;padding:1.6rem clamp(1.25rem,4vw,3rem)}
-.cs__logo{font-size:1.35rem;font-weight:600;letter-spacing:-.03em}.cs__logo span{font-weight:400;opacity:.85}
-.cs__ig{color:#fff;text-decoration:none;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:2px}
-.cs__mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:clamp(1rem,6vh,4rem) 1.25rem 0}
-.cs__eb{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;opacity:.9}
-.cs h1{margin-top:1rem;font-weight:500;font-size:clamp(2.6rem,1.4rem + 5vw,5.6rem);letter-spacing:-.045em;line-height:1}
-.cs__l{margin-top:1.1rem;max-width:40ch;font-size:clamp(1rem,.95rem + .3vw,1.15rem);opacity:.92;line-height:1.55}
-.cs__bot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.4rem clamp(1.25rem,4vw,3rem);font-size:.8rem;opacity:.9}
-.cs__bot a{color:#fff}
-@media (min-width:900px){.cs__mid{align-items:flex-end;text-align:right;justify-content:center;padding:0 clamp(2rem,6vw,6rem) 8vh}.cs__l{max-width:30ch}}
-@media (max-width:899px){body{background:#e4dcd2}.cs{color:#2a2420;background:#e4dcd2}.cs::after{display:none}.cs__top{order:0}.cs__img{position:relative;order:1;height:auto;aspect-ratio:4/3.2;object-position:40% 50%}.cs__mid{order:2;justify-content:flex-start;padding:2.2rem 1.5rem 1rem}.cs__bot{order:3}.cs__bot a{color:#2a2420}.cs__top .cs__ig{display:none}.cs__eb{font-size:.64rem;letter-spacing:.2em}}
-.cs__l,.cs h1,.cs__eb{text-wrap:balance}
-.cs::after{background:linear-gradient(180deg,rgba(20,16,12,.34) 0%,rgba(20,16,12,.12) 45%,rgba(20,16,12,.40) 100%)}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/fe.css">
+<link rel="stylesheet" href="css/academy.css">
 </head>
 <body>
-<main class="cs">
-  <img class="cs__img" src="img/photo/hero-flowformer-weights.jpg" alt="A woman in a deep lunge on a FlowFormer">
-  <header class="cs__top"><div class="cs__logo">flowhouse <span>education.</span></div><a class="cs__ig" href="https://www.instagram.com/myflowhouse/" target="_blank" rel="noopener">@myflowhouse</a></header>
-  <section class="cs__mid">
-    <p class="cs__eb">FlowFormer · flowbarre · Reformer Yin</p>
-    <h1>Coming soon.</h1>
-    <p class="cs__l">Instructor training from Flowhouse, Rehoboth Beach. We’re putting the finishing touches on it.</p>
-  </section>
-  <footer class="cs__bot"><a href="https://www.instagram.com/myflowhouse/" target="_blank" rel="noopener">@myflowhouse</a><a href="https://flowhouserb.com">flowhouserb.com</a></footer>
-</main>
+<a href="#main" class="sr">Skip to content</a>
+<div id="app"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="modal" class="modal" data-open="false" role="dialog" aria-modal="true"><div class="modal__box"></div></div>
+<script src="js/data/site.js"></script>
+<script src="js/data/courses.js"></script>
+<script src="js/data/proposed.js"></script>
+<script src="js/data/manual-flowformer.js"></script>
+<script src="js/data/manual-flowbarre.js"></script>
+<script src="js/data/exercises-flowformer.js"></script>
+<script src="js/data/exercises-flowbarre.js"></script>
+<script src="js/data/manual-reformer-yin.js"></script>
+<script src="js/data/shapes-reformer-yin.js"></script>
+<script src="js/data/muscles-manual.js"></script>
+<script src="js/data/reference.js"></script>
+<script src="js/data/anatomy.js"></script>
+<script src="js/data/room.js"></script>
+<script src="js/data/academy.js"></script>
+<script src="js/data/media.js"></script>
+<script src="js/core.js"></script>
+<script src="js/views/public.js"></script>
+<script src="js/views/learn.js"></script>
+<script src="js/views/anatomy.js"></script>
+<script src="js/views/room.js"></script>
+<script src="js/views/portal.js"></script>
+<script src="js/views/admin.js"></script>
+<script src="js/views/academy.js"></script>
+<script src="js/views/teacher.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script>FH.start();</script>
 </body>
 </html>
