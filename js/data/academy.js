@@ -122,3 +122,6 @@ FH.reviews = [
   {q:'It felt like being let into the studio\u2019s inner circle. A small group, a lot of hands-on time and honest feedback every single time I taught.', name:'Name to come', t:'flowbarre instructor training', img:'img/training/photo-2.jpg'},
   {q:'The manual is beautiful, but the weekend is what made it. I still open the Movement Index before every class I plan.', name:'Name to come', t:'Reformer Yin teacher training', img:'img/training/clip-1.jpg'}
 ];
+
+/* FlowFormer purchase link (external store). Replace url when ready. */
+FH.flowformerShop = { url: '' }; // set to 'https://flowformers.com' once the store is live

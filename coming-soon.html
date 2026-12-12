@@ -30,6 +30,15 @@ body{font-family:'DM Sans',system-ui,sans-serif;color:#fff;background:#8f857b;-w
 @media (max-width:899px){body{background:#e4dcd2}.cs{color:#2a2420;background:#e4dcd2}.cs::after{display:none}.cs__top{order:0}.cs__img{position:relative;order:1;height:auto;aspect-ratio:4/3.2;object-position:40% 50%}.cs__mid{order:2;justify-content:flex-start;padding:2.2rem 1.5rem 1rem}.cs__bot{order:3}.cs__bot a{color:#2a2420}.cs__top .cs__ig{display:none}.cs__eb{font-size:.64rem;letter-spacing:.2em}}
 .cs__l,.cs h1,.cs__eb{text-wrap:balance}
 .cs::after{background:linear-gradient(180deg,rgba(20,16,12,.34) 0%,rgba(20,16,12,.12) 45%,rgba(20,16,12,.40) 100%)}
+.pw{margin-top:1.8rem;display:flex;flex-direction:column;align-items:inherit;gap:.6rem}
+.pw__t{background:none;border:0;color:inherit;font:inherit;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:2px;cursor:pointer;opacity:.9}
+.pw form{display:flex;gap:.5rem}
+.pw form[hidden]{display:none}
+.pw input{width:13rem;min-height:44px;padding:0 .9rem;border:1px solid rgba(255,255,255,.75);background:rgba(20,16,12,.25);color:#fff;font:inherit;border-radius:2px}
+.pw input::placeholder{color:rgba(255,255,255,.75)}
+.pw button[type=submit]{min-height:44px;padding:0 1.1rem;border:0;background:#fff;color:#2a2420;font:inherit;font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;border-radius:2px;cursor:pointer}
+.pw__m{font-size:.82rem;min-height:1.2em}
+@media (max-width:899px){.pw input{border-color:#2a2420;background:#fff;color:#2a2420}.pw input::placeholder{color:#7a7068}.pw button[type=submit]{background:#2a2420;color:#fff}}
 </style>
 </head>
 <body>
@@ -40,8 +49,21 @@ body{font-family:'DM Sans',system-ui,sans-serif;color:#fff;background:#8f857b;-w
     <p class="cs__eb">FlowFormer · flowbarre · Reformer Yin</p>
     <h1>Coming soon.</h1>
     <p class="cs__l">Instructor training from Flowhouse, Rehoboth Beach. We’re putting the finishing touches on it.</p>
+    <div class="pw">
+      <button class="pw__t" type="button" aria-expanded="false">Team access</button>
+      <form hidden><label for="pw" style="position:absolute;left:-9999px">Password</label><input id="pw" type="password" placeholder="Password" autocomplete="current-password"><button type="submit">Enter</button></form>
+      <p class="pw__m" role="status" aria-live="polite"></p>
+    </div>
   </section>
   <footer class="cs__bot"><a href="https://www.instagram.com/myflowhouse/" target="_blank" rel="noopener">@myflowhouse</a><a href="https://flowhouserb.com">flowhouserb.com</a></footer>
 </main>
+<script>
+(function(){var H="5350f7845746e90b9ecb5af73e944aad14d8cccb1bbf5924efeadc6a38e8df8d",t=document.querySelector(".pw__t"),f=document.querySelector(".pw form"),i=document.getElementById("pw"),m=document.querySelector(".pw__m");
+try{if(localStorage.getItem("fhe-access")==="ok"){location.replace("./")}}catch(e){}
+t.addEventListener("click",function(){f.hidden=!f.hidden;t.setAttribute("aria-expanded",!f.hidden);if(!f.hidden)i.focus();});
+f.addEventListener("submit",function(e){e.preventDefault();crypto.subtle.digest("SHA-256",new TextEncoder().encode(i.value.trim())).then(function(b){var x=[].map.call(new Uint8Array(b),function(v){return("0"+v.toString(16)).slice(-2)}).join("");
+if(x===H){try{localStorage.setItem("fhe-access","ok")}catch(e){}m.textContent="Welcome in.";location.replace("./");}else{m.textContent="That password didn\u2019t work.";i.select();}});});
+})();
+</script>
 </body>
 </html>

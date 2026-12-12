@@ -49,6 +49,28 @@ route('#/', () => {
     <p class="bb-outro">Dates, tuition and final hours will be announced. <a href="#/apply">Register your interest</a> and we\u2019ll write to you when the first cohorts open.</p>
   </div></section>
 
+  <section class="sec ffm" id="meet-flowformer"><div class="wrap">
+    <div class="ffm__head"><p class="eyebrow">The equipment</p><h2 class="bb-h2">Meet the FlowFormer.</h2></div>
+    <figure class="ffm__img"><img src="img/photo/flowformer-product.jpg" alt="The FlowFormer reformer in side profile, with the flowhouse wordmark on the side rail"></figure>
+    <div class="ffm__grid">
+      <p class="ffm__lede">Every FlowFormer and Reformer Yin training is taught on the FlowFormer, our custom reformer and the foundation of the Flowhouse Method. It was developed for the way we teach: slow, controlled work under tension, where every rep counts.</p>
+      <ul class="ffm__list">
+        <li><b>The frame</b><span>Matte black, with the flowhouse wordmark on the side rail.</span></li>
+        <li><b>Carriage &amp; platforms</b><span>A sliding carriage between a front and back platform, so you can lunge, plank, kneel and sit.</span></li>
+        <li><b>Springs</b><span>The resistance. More isn\u2019t always harder: a lighter load often asks more of your core.</span></li>
+        <li><b>Straps</b><span>Overhead cable straps for long-lever upper-body work.</span></li>
+      </ul>
+    </div>
+  </div></section>
+
+  <section class="ffb" id="buy-flowformer"><div class="wrap ffb__in">
+    <div class="ffb__txt"><p class="eyebrow">Bring it home</p><h2 class="bb-h2">Own a FlowFormer.</h2>
+      <p>For studios, instructors and home practice. The same machine we teach on in Rehoboth Beach.</p>
+      ${FH.flowformerShop && FH.flowformerShop.url ? `<a class="btn" href="${esc(FH.flowformerShop.url)}" target="_blank" rel="noopener">Shop the FlowFormer \u2197</a><p class="ffb__note">You\u2019ll be taken to the FlowFormer store to order.</p>` : `<span class="btn ffb__soon" aria-disabled="true">Shop at flowformers.com \u00b7 coming soon</span><p class="ffb__note">Ordering opens soon at flowformers.com.</p>`}
+    </div>
+    <div class="ffb__img"><img src="img/training/online-studio.jpg" alt="An instructor in a plank on a FlowFormer"></div>
+  </div></section>
+
   ${FH.sampleManuals()}
 
   ${FH.trainingRoom()}
