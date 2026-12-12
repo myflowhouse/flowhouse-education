@@ -12,7 +12,7 @@ route('#/', () => {
   const people = [['img/photo/team-hero-2026.jpg','The Flowhouse instructor team'],['img/photo/tezza-3712.jpg','A flowbarre class at the barre'],['img/photo/tezza-4228.jpg','A FlowFormer class at Flowhouse']];
   return `
   <section class="bb-hero">
-    <img src="img/photo/hero-barre-terracotta.jpg" alt="Two dancers stretching at a single wooden barre against a terracotta backdrop" class="bb-hero__img">
+    <img src="img/photo/hero-flowformer-weights.jpg" alt="A woman in a deep lunge on a FlowFormer" class="bb-hero__img">
     <div class="bb-hero__in">
       <h1>The art, science &amp; practice of movement.</h1>
       <p>FlowFormer, flowbarre and Reformer Yin instructor training from Flowhouse, Rehoboth Beach.</p>
