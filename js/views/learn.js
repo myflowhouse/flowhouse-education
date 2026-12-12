@@ -129,7 +129,7 @@ route('#/ex/:prog/:id', (p, path) => {
   let body='';
   if (m.prog==='ry') {
     const st=(v)=>v&&v.length?ul(v,'list--num'):'<p class="small muted">Not given in the manual.</p>';
-    body = `<div class="ex-photos ex-photos--1"><div class="ph ph--169 ph--type"><span>${esc(e.code)}</span><em>${esc(e.kind)} · step photos to be added</em></div></div><p class="xs muted mt-s">The manual\u2019s step photographs are licensed for the printed manual. They will be added here once web use is confirmed.</p>
+    body = `<div class="ry-photos ry-photos--${(e.photos||[]).length}">${(e.photos||[]).map(ph=>`<figure><img src="${esc(ph.src)}" alt="${esc(m.name+(ph.cap?': '+ph.cap:''))}" loading="lazy" decoding="async"><p class="cap">${esc(ph.cap)}</p></figure>`).join('')}</div><p class="xs muted mt-s">Photography: flowhouse, from the Reformer Yin manual.</p>
      <dl class="kv mt-l"><dt>Focus</dt><dd>${esc(e.focus||'—')}</dd><dt>Springs</dt><dd>${esc(e.springs||'—')}</dd><dt>Props</dt><dd>${esc(e.props||'—')}</dd><dt>Meridians</dt><dd>${esc(e.meridians||'—')}</dd><dt>Hold</dt><dd>${esc(e.hold||'—')}</dd><dt>Section</dt><dd>${esc(e.section)}</dd></dl>
      ${blk('Setup',st(e.setup))}${blk('Execution',st(e.execution))}${blk('Teaching cues',ul(e.cues,'list--cue'))}
      ${(e.variations||[]).length?blk('Variations &amp; modifications',ul(e.variations)):''}

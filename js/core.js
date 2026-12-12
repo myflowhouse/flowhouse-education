@@ -114,7 +114,7 @@ FH.moves = [];
   const props=(e.props&&!/^none$/i.test(e.props))?e.props.split(/,| and |·/).map(x=>x.trim()).filter(Boolean).map(x=>x[0].toUpperCase()+x.slice(1)):['None'];
   const pos='—';
   FH.moves.push({id:e.id, prog:'ry', progName:'Reformer Yin', name:e.name, difficulty:'All levels', position:pos, equipment:'FlowFormer', pattern:e.kind==='Release'?'Myofascial release':'Yin shape',
-    joints:JOINT(e.name+' '+(e.focus||'')), section:e.section, category:e.section, kind:e.kind, props, mods:(e.variations||[]).length>0, muscles:[], primary:[], photo:'', raw:e, code:e.code, spring:e.springs});
+    joints:JOINT(e.name+' '+(e.focus||'')), section:e.section, category:e.section, kind:e.kind, props, mods:(e.variations||[]).length>0, muscles:[], primary:[], photo:(e.photos&&e.photos[0]&&e.photos[0].src)||'', raw:e, code:e.code, spring:e.springs});
 });
 FH.moveById = {}; FH.moves.forEach(m => FH.moveById[m.prog+':'+m.id]=m);
 FH.movesForMuscle = (mid) => FH.moves.filter(m => m.muscles.includes(mid));
