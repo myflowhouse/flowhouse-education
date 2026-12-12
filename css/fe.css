@@ -640,3 +640,4 @@ h1 .it,h2 .it,h1 em,h2 em,.h1 em,.h2 em,.h-hero em,.h-hero .it{color:var(--muted
 .ex-photos .ph--type{aspect-ratio:auto;height:220px;width:100%;grid-column:1/-1}
 .ph--type span{font-family:var(--serif,Georgia,serif);font-size:2.2rem;line-height:1;color:#3b342c}
 .ph--type em{font-style:normal;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#7c7166;margin-top:.45rem}
+.side a .xs{margin-left:.45rem}
