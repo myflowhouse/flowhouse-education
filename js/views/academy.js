@@ -51,7 +51,7 @@ FH.header = (route) => {
   return `<div class="proto-bar">Working preview. Sign-in, payments and records are not connected to a backend yet. <a href="#/system">What works today</a></div>
   <header class="hdr hdr--ac"><div class="hdr__row">
     <div class="hdr__l"><a href="#/" class="lockup" aria-label="flowhouse education home">flowhouse <em>education</em><span class="dot">.</span></a>
-    <nav aria-label="Primary">${FH.SECTIONS.map(m=>`<button type="button" class="hdr__mb ${cur&&cur.id===m.id?'is-cur':''}" data-act="mega" data-m="${m.id}" aria-expanded="false" aria-controls="mega-${m.id}">${m.t}</button>`).join('')}</nav></div>
+    <nav aria-label="Primary">${FH.SECTIONS.map(m=>`<button type="button" class="hdr__mb ${cur&&cur.id===m.id?'is-cur':''}" data-act="mega" data-m="${m.id}" aria-expanded="false" aria-controls="mega-${m.id}">${m.t}</button>`).join('')}<a class="hdr__mb hdr__os ${route==='#/online-studio'?'is-cur':''}" href="#/online-studio">Online Studio</a></nav></div>
     <div class="hdr__r">
       <button class="hdr__ic" data-act="theme" aria-label="${FH.theme==='dark'?'Turn off study mode':'Turn on study mode (dark)'}" title="Study mode">${FH.theme==='dark'?FH.ic.sun:FH.ic.moon}</button>
       ${signed?`<a class="btn btn--sm btn--hdr-o" href="#/teacher-room">My Education</a>`:`<a class="btn btn--sm btn--hdr-o" href="#/login">Sign in</a>`}
@@ -65,7 +65,7 @@ FH.header = (route) => {
     </div></div>`).join('')}</header>
   <div class="drawer drawer--ac" id="drawer" data-open="false" aria-hidden="true"><div class="drawer__head"><span class="lockup">flowhouse <em>education</em><span class="dot">.</span></span><button class="burger" style="display:inline-flex" data-act="drawer" aria-label="Close menu">${FH.icon.close}</button></div>
     <nav>${FH.SECTIONS.map(m=>`<div class="drawer__grp"><p class="eyebrow">${m.t}</p>${m.links.map(([h,t])=>`<a href="${h}">${t}</a>`).join('')}</div>`).join('')}
-    <div class="drawer__grp"><p class="eyebrow">flowhouse education</p><a href="#/">Home</a><a href="#/apply">Apply &amp; Enroll</a><a href="#/faq">Questions</a><a href="${signed?'#/teacher-room':'#/login'}">${signed?'My Education':'Sign in'}</a><button class="tlink" data-act="theme" style="margin-top:.6rem">${FH.theme==='dark'?'Study mode: on':'Study mode: off'}</button></div></nav></div>`;
+    <div class="drawer__grp"><p class="eyebrow">flowhouse education</p><a href="#/">Home</a><a href="#/online-studio">Online Studio</a><a href="#/apply">Apply &amp; Enroll</a><a href="#/faq">Questions</a><a href="${signed?'#/teacher-room':'#/login'}">${signed?'My Education':'Sign in'}</a><button class="tlink" data-act="theme" style="margin-top:.6rem">${FH.theme==='dark'?'Study mode: on':'Study mode: off'}</button></div></nav></div>`;
 };
 FH.footer = () => `<footer class="ftr ftr--ac"><div class="wrap">
   <p class="ftr__big">The study of movement.<br><span>The art of teaching.</span></p>
@@ -389,3 +389,21 @@ FH.videoEmbed=(u,name)=>{const esc=FH.esc||(x=>x);let src=u;
   const box='position:relative;aspect-ratio:16/9;background:#0e1311;margin:1.5rem 0';
   return (yt||vm)?`<div style="${box}"><iframe src="${esc(src)}" title="${esc(name)}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>`
    :`<div style="${box}"><video src="${esc(u)}" controls playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover"></video></div>`;};
+
+/* ---------- Inside the training room: photos and clips from past trainings ---------- */
+FH.trainingRoom = (opts={}) => { const M=FH.trainingMedia; if(!M) return '';
+  const tile=(x,i)=>x.poster?`<figure class="trm__t trm__t--v bwh"><img src="${FH.esc(x.poster)}" alt=""><video src="${FH.esc(x.src)}" muted loop playsinline autoplay preload="metadata" style="opacity:0;transition:opacity .6s" onplaying="this.style.opacity=1" aria-label="A moment from a Flowhouse training"></video></figure>`
+    :`<figure class="trm__t bwh"><img src="${FH.esc(x.src)}" alt="${FH.esc(x.alt)}" decoding="async"></figure>`;
+  const mix=[M.clips[0],M.photos[2],M.clips[3],M.photos[3],M.clips[4],M.photos[0],M.clips[1],M.photos[5],M.clips[5],M.photos[4],M.clips[6],M.photos[6]];
+  return `<section class="trm ${opts.cls||''}"><div class="wrap"><div class="trm__h"><div><p class="eyebrow">Inside the training room</p><h2 class="bb-h2 mt-s">Real trainings, real FlowFormers.</h2></div><p class="small muted" style="max-width:38ch">Moments from past Flowhouse instructor trainings: anatomy on the machine, practice teaching and a lot of time at the barre.</p></div>
+   <div class="trm__g">${mix.filter(Boolean).map(tile).join('')}</div></div></section>`; };
+
+/* ---------- The Online Studio: coming soon ---------- */
+FH.route('#/online-studio', () => { FH._title='The Online Studio';
+  return `<section class="os"><img class="os__v" src="img/training/clip-6.jpg" alt=""><video class="os__v" style="opacity:0;transition:opacity .8s" onplaying="this.style.opacity=1" src="img/training/clip-6.mp4" muted loop playsinline autoplay aria-hidden="true"></video><div class="os__shade"></div>
+   <div class="os__in wrap"><p class="eyebrow os__e">flowhouse education \u00b7 The Online Studio</p>
+    <h1 class="os__t">The studio,<br><span>wherever you are.</span></h1>
+    <p class="os__l">FlowFormer, flowbarre and Reformer Yin from Flowhouse, on demand. We\u2019re filming now.</p>
+    <p class="os__soon">Coming soon</p>
+    <div class="os__cta"><a class="btn os__b" href="https://www.instagram.com/myflowhouse/" target="_blank" rel="noopener">Follow along @myflowhouse</a><a class="tlink os__k" href="#/">Back to flowhouse education</a></div></div>
+   <div class="os__strip">${(FH.trainingMedia?FH.trainingMedia.photos.slice(0,5):[]).map(p=>`<figure><img src="${FH.esc(p.src)}" alt="${FH.esc(p.alt)}" loading="lazy"></figure>`).join('')}</div></section>`; });

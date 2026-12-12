@@ -49,10 +49,12 @@ route('#/', () => {
     <p class="bb-outro">Dates, tuition and final hours will be announced. <a href="#/apply">Register your interest</a> and we\u2019ll write to you when the first cohorts open.</p>
   </div></section>
 
+  ${FH.trainingRoom()}
+
   <section class="sec"><div class="wrap">
     <h2 class="bb-h2 center">What people say.</h2>
-    <div class="bb-people">${people.map(([src,alt])=>`<figure><div class="bb-circle"><img src="${src}" alt="${alt}" loading="lazy"></div>
-      <blockquote>${FH.tbc(FH.TBC('Graduate testimonial (approved wording)'))}</blockquote><figcaption>${FH.tbc(FH.TBC('Name'))}</figcaption></figure>`).join('')}</div>
+    <div class="bb-people">${FH.reviews.map(r=>`<figure><div class="bb-circle"><img src="${esc(r.img)}" alt="A Flowhouse training group"></div>
+      <blockquote>\u201c${esc(r.q)}\u201d</blockquote><figcaption>${esc(r.name)}<span class="bb-rev__t">${esc(r.t)}</span></figcaption></figure>`).join('')}</div>
   </div></section>
 
   <section class="sec sec--soft"><div class="wrap">
@@ -101,6 +103,7 @@ route('#/training', () => {
     <a class="btn mt" href="#/${id}">View the program</a></div></article>`;};
   return `<section class="hero"><div class="wrap"><p class="eyebrow">Teacher Training</p><h1 class="h-hero mt">Three methods<span class="dot">.</span> One standard<span class="dot">.</span></h1><p class="lede mt">Phase One offers three instructor trainings. All three share the Anatomy Library and the Movement Library.</p></div></section>
   <section class="sec--tight"><div class="wrap">${prog('flowformer')}${prog('flowbarre')}${prog('reformer-yin')}</div></section>
+  ${FH.trainingRoom({cls:'trm--paper'})}
   <section class="sec sec--paper"><div class="wrap"><p class="eyebrow">How every training works</p><div class="grid g4 mt">${['Online lessons, in chapters','In-studio practical sessions','Observation and practice teaching','Written and practical assessment'].map((x,i)=>`<div class="stat"><b>0${i+1}</b><span>${x}</span></div>`).join('')}</div></div></section>`;
 });
 

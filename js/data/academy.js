@@ -101,3 +101,24 @@ FH.challenges = [
   'Plan a class with twelve exercises or fewer. Spend the time you gain on tempo and cueing.'
 ];
 })(window.FH);
+
+/* ---------- Training room media (photos and clips from past Flowhouse trainings) ---------- */
+FH.trainingMedia = {
+  photos: [
+    {src:'img/training/photo-1.jpg', alt:'A Flowhouse training group gathered at the barre'},
+    {src:'img/training/photo-2.jpg', alt:'Trainees together at the barre after a session'},
+    {src:'img/training/photo-3.jpg', alt:'An anatomy lecture on the FlowFormers'},
+    {src:'img/training/photo-4.jpg', alt:'Anatomy with the skeleton and a presentation screen'},
+    {src:'img/training/photo-5.jpg', alt:'The Flowhouse skeleton in a flowhouse cap'},
+    {src:'img/training/photo-6.jpg', alt:'Trainees listening during a lecture'},
+    {src:'img/training/photo-7.jpg', alt:'Trainees seated on the FlowFormers'}
+  ],
+  clips: [1,2,3,4,5,6,7,8].map(n=>({src:`img/training/clip-${n}.mp4`, poster:`img/training/clip-${n}.jpg`}))
+};
+
+/* ---------- Reviews: SAMPLE WORDING, replace with real graduate reviews (quote, name, training) ---------- */
+FH.reviews = [
+  {q:'I came in nervous about cueing and left knowing exactly what to say and when to say it. The anatomy finally clicked because we saw it on the machine, not just on a slide.', name:'Name to come', t:'FlowFormer instructor training', img:'img/training/photo-1.jpg'},
+  {q:'It felt like being let into the studio\u2019s inner circle. A small group, a lot of hands-on time and honest feedback every single time I taught.', name:'Name to come', t:'flowbarre instructor training', img:'img/training/photo-2.jpg'},
+  {q:'The manual is beautiful, but the weekend is what made it. I still open the Movement Index before every class I plan.', name:'Name to come', t:'Reformer Yin teacher training', img:'img/training/clip-1.jpg'}
+];

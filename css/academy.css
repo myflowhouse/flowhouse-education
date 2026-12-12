@@ -624,3 +624,44 @@ html[data-theme=dark] .bb-circle{background:#1b2220}
 /* Exercise library photos stay in full colour; editorial imagery stays black and white */
 :is(img[src^="img/ex/"],img[src^="img/ex-ed/"],img[src^="img/fb/"],img[src^="img/ry/"]){filter:none!important}
 .film__poster:is([src^="img/ex"],[src^="img/fb/"],[src^="img/ry/"]){filter:brightness(.55)!important}
+/* ---------- Inside the training room ---------- */
+.trm{padding:clamp(4rem,8vw,7rem) 0;border-top:1px solid var(--hair)}
+.trm--paper{background:var(--paper)}
+.trm__h{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:2.2rem}
+.trm__g{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.trm__t{margin:0;aspect-ratio:3/4;overflow:hidden;background:#1b1f1d}
+.trm__t:nth-child(6n+1),.trm__t:nth-child(6n+4){grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.trm__t img,.trm__t video{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.04);transition:filter .6s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.trm__t:hover img,.trm__t:hover video{filter:grayscale(0);transform:scale(1.02)}
+@media (max-width:900px){.trm__g{grid-template-columns:repeat(2,1fr)}.trm__t:nth-child(6n+1),.trm__t:nth-child(6n+4){grid-column:span 2;grid-row:auto;aspect-ratio:4/3}}
+.bb-people figcaption .bb-rev__t{display:block;font-weight:400;letter-spacing:.02em;text-transform:none;color:var(--muted);font-size:.8rem;margin-top:.25rem}
+/* header: Online Studio link */
+a.hdr__mb.hdr__os{text-decoration:none;position:relative;padding-left:1.1rem;margin-left:.4rem}
+a.hdr__mb.hdr__os::before{content:'';position:absolute;left:0;top:50%;width:1px;height:12px;background:currentColor;opacity:.35;transform:translateY(-50%)}
+/* ---------- The Online Studio (coming soon) ---------- */
+.os{position:relative;min-height:calc(100vh - 90px);background:#0d1210;color:#f7f6f2;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.os__v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08) brightness(.55)}
+.os__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,18,16,.35),rgba(13,18,16,.15) 40%,rgba(13,18,16,.85))}
+.os__in{position:relative;padding-top:clamp(5rem,12vh,9rem);padding-bottom:3rem}
+.os__e{color:#cfd6d2}
+.os__t{font-size:clamp(3.2rem,9vw,8.6rem);line-height:.92;letter-spacing:-.055em;font-weight:500;margin:1.2rem 0 1.4rem;color:#f7f6f2}
+.os__t span{color:#a9b8b1}
+.os__l{max-width:42ch;font-size:1.1rem;line-height:1.5;color:#e4e2dc}
+.os__soon{display:inline-block;margin-top:2rem;font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;border-top:1px solid rgba(247,246,242,.5);border-bottom:1px solid rgba(247,246,242,.5);padding:.7rem 0;color:#f7f6f2}
+.os__cta{display:flex;gap:1.6rem;align-items:center;flex-wrap:wrap;margin-top:2rem}
+.os .os__b{background:#f7f6f2;color:#121212;border-color:#f7f6f2}
+.os .os__k{color:#f7f6f2}
+.os__strip{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:0 4px 4px}
+.os__strip figure{margin:0;aspect-ratio:4/3;overflow:hidden}
+.os__strip img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.8);transition:filter .5s}
+.os__strip figure:hover img{filter:grayscale(0) brightness(1)}
+@media (max-width:700px){.os__strip{grid-template-columns:repeat(3,1fr)}.os__strip figure:nth-child(n+4){display:none}}
+@media (prefers-reduced-motion:reduce){.os__v{display:none}}
+.trm__g{grid-template-columns:repeat(4,1fr)}
+.trm__t:nth-child(6n+1),.trm__t:nth-child(6n+4){grid-column:auto;grid-row:auto;aspect-ratio:3/4}
+.trm__t{position:relative}
+.trm__t--v video{position:absolute;inset:0}
+@media (max-width:900px){.trm__g{grid-template-columns:repeat(2,1fr)}.trm__t:nth-child(6n+1),.trm__t:nth-child(6n+4){grid-column:auto;aspect-ratio:3/4}}
+a.hdr__mb.hdr__os::after{display:none!important;content:none!important}
+a.hdr__mb.hdr__os::before{display:none}
+a.hdr__mb.hdr__os{padding-left:0;margin-left:.2rem}
