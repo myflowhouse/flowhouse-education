@@ -49,6 +49,8 @@ route('#/', () => {
     <p class="bb-outro">Dates, tuition and final hours will be announced. <a href="#/apply">Register your interest</a> and we\u2019ll write to you when the first cohorts open.</p>
   </div></section>
 
+  ${FH.sampleManuals()}
+
   ${FH.trainingRoom()}
 
   <section class="sec"><div class="wrap">
@@ -103,6 +105,7 @@ route('#/training', () => {
     <a class="btn mt" href="#/${id}">View the program</a></div></article>`;};
   return `<section class="hero"><div class="wrap"><p class="eyebrow">Teacher Training</p><h1 class="h-hero mt">Three methods<span class="dot">.</span> One standard<span class="dot">.</span></h1><p class="lede mt">Phase One offers three instructor trainings. All three share the Anatomy Library and the Movement Library.</p></div></section>
   <section class="sec--tight"><div class="wrap">${prog('flowformer')}${prog('flowbarre')}${prog('reformer-yin')}</div></section>
+  ${FH.sampleManuals({cls:'smp--paper'})}
   ${FH.trainingRoom({cls:'trm--paper'})}
   <section class="sec sec--paper"><div class="wrap"><p class="eyebrow">How every training works</p><div class="grid g4 mt">${['Online lessons, in chapters','In-studio practical sessions','Observation and practice teaching','Written and practical assessment'].map((x,i)=>`<div class="stat"><b>0${i+1}</b><span>${x}</span></div>`).join('')}</div></div></section>`;
 });
@@ -122,13 +125,13 @@ function programPage(id){
     prerequisites:list(P.prereq), format:list(P.format), hours:kv(P.hours)+`<p class="xs muted mt-s">Final hours are not set. They will be confirmed before enrollment opens.</p>`, materials:list(P.materials), assessment:list(P.assessment), completion:list(P.completion),
     faculty:`<div class="grid g3">${S.faculty.map(f=>`<div class="card--flat card"><p class="eyebrow">${esc(f.role)}</p><p class="h4">${tbc(f.name)}</p><p class="small">${tbc(f.bio)}</p></div>`).join('')}</div>`,
     pricing:kv(P.pricing)+kv(P.dates).replace('class="kv"','class="kv mt"'),
-    enroll:`<p class="body">Enrollment is not open yet. Register your interest and you\u2019ll be the first to hear when dates and tuition are confirmed.</p><a class="btn mt" href="#/apply?program=${id}">Register interest</a>`,
+    enroll:`<p class="body">Enrollment is not open yet. Register your interest and you\u2019ll be the first to hear when dates and tuition are confirmed.</p><a class="btn mt" href="#/apply?program=${id}">Register interest</a> <a class="btn btn--ghost mt" href="downloads/flowhouse-${id}-sample-manual.pdf" download>Download a sample manual</a>`,
     faq:P.faq.map(q=>`<details class="mblock"><summary class="h4" style="cursor:pointer">${esc(q.q)}</summary><p class="mt-s">${esc(q.a)}</p></details>`).join('')
   };
   return `<section class="cover">${`<img src="${P.hero}" alt="${esc(P.heroAlt)}">`}<div class="cover__in"><div class="wrap"><p class="eyebrow" style="color:#e6ded2">Instructor training</p><h1 class="h-hero mt">${esc(P.name)}<span class="dot">.</span></h1><p class="lede mt" style="color:#efe8dd">${esc(P.strap)}</p></div></div></section>
   <nav class="tp-nav" aria-label="On this page"><div class="wrap">${secs.map(([k,t])=>`<a href="#/${id}" data-act="jump" data-to="tp-${k}">${t}</a>`).join('')}</div></nav>
   <div class="wrap">${secs.map(([k,t],i)=>sec(i,k,t,body[k])).join('')}</div>
-  <section class="sec sec--paper"><div class="wrap row row--between row--wrap"><h2 class="h2">Begin with Part One<span class="dot">.</span></h2><div class="row"><a class="btn" href="#/apply?program=${id}">Apply &amp; Enroll</a><a class="btn btn--ghost" href="#/course/${id}">Preview the course</a></div></div></section>`;
+  <section class="sec sec--paper"><div class="wrap row row--between row--wrap"><h2 class="h2">Begin with Part One<span class="dot">.</span></h2><div class="row"><a class="btn" href="#/apply?program=${id}">Apply &amp; Enroll</a><a class="btn btn--ghost" href="downloads/flowhouse-${id}-sample-manual.pdf" download>Download a sample manual</a><a class="btn btn--ghost" href="#/course/${id}">Preview the course</a></div></div></section>`;
 }
 FH.acts.jump = (el) => { const t=document.getElementById(el.dataset.to); if(t) t.scrollIntoView({behavior:'smooth'}); };
 route('#/flowformer', () => programPage('flowformer'));

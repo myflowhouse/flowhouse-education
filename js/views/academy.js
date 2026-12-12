@@ -400,10 +400,18 @@ FH.trainingRoom = (opts={}) => { const M=FH.trainingMedia; if(!M) return '';
 
 /* ---------- The Online Studio: coming soon ---------- */
 FH.route('#/online-studio', () => { FH._title='The Online Studio';
-  return `<section class="os"><img class="os__v" src="img/training/clip-6.jpg" alt=""><video class="os__v" style="opacity:0;transition:opacity .8s" onplaying="this.style.opacity=1" src="img/training/clip-6.mp4" muted loop playsinline autoplay aria-hidden="true"></video><div class="os__shade"></div>
-   <div class="os__in wrap"><p class="eyebrow os__e">flowhouse education \u00b7 The Online Studio</p>
-    <h1 class="os__t">The studio,<br><span>wherever you are.</span></h1>
-    <p class="os__l">FlowFormer, flowbarre and Reformer Yin from Flowhouse, on demand. We\u2019re filming now.</p>
-    <p class="os__soon">Coming soon</p>
-    <div class="os__cta"><a class="btn os__b" href="https://www.instagram.com/myflowhouse/" target="_blank" rel="noopener">Follow along @myflowhouse</a><a class="tlink os__k" href="#/">Back to flowhouse education</a></div></div>
-   <div class="os__strip">${(FH.trainingMedia?FH.trainingMedia.photos.slice(0,5):[]).map(p=>`<figure><img src="${FH.esc(p.src)}" alt="${FH.esc(p.alt)}" loading="lazy"></figure>`).join('')}</div></section>`; });
+  return `<section class="os2"><div class="os2__txt"><p class="eyebrow">flowhouse education \u00b7 The Online Studio</p>
+    <h1 class="os2__t">The studio,<br><span>wherever you are.</span></h1>
+    <p class="os2__l">FlowFormer, flowbarre and Reformer Yin from Flowhouse, on demand. We\u2019re filming now.</p>
+    <p class="os2__soon">Coming soon</p>
+    <div class="os2__cta"><a class="btn" href="https://www.instagram.com/myflowhouse/" target="_blank" rel="noopener">Follow along @myflowhouse</a><a class="tlink" href="#/">Back to flowhouse education</a></div></div>
+   <figure class="os2__img"><img src="img/training/online-studio.jpg" alt="A Flowhouse instructor on the FlowFormer"></figure></section>`; });
+
+/* ---------- Sample manuals: free preview PDFs in /downloads ---------- */
+FH.sampleManualList = [
+  {id:'flowformer', t:'FlowFormer Method', d:'Welcome, the six principles, the muscular system, meet the FlowFormer and a full exercise: High Plank.', n:15},
+  {id:'flowbarre', t:'flowbarre', d:'Welcome, the six principles, the four pillars, the language of barre and a full exercise: Grounding.', n:12},
+  {id:'reformer-yin', t:'Reformer Yin', d:'What Reformer Yin is, yin and yang, benefits, anatomy, a full shape and an example class.', n:13}
+];
+FH.sampleManuals = (opts={}) => `<section class="smp ${opts.cls||''}"><div class="wrap"><div class="smp__h"><div><p class="eyebrow">Before you apply</p><h2 class="bb-h2 mt-s">Read a sample manual.</h2></div><p class="small muted" style="max-width:40ch">A few real pages from each training manual, free to download. See how we teach before you decide.</p></div>
+  <div class="smp__g">${FH.sampleManualList.map(m=>`<a class="smp__c" href="downloads/flowhouse-${m.id}-sample-manual.pdf" download><figure><img src="img/training/sample-${m.id}.jpg" alt="Cover of the ${FH.esc(m.t)} manual" loading="lazy"></figure><div><p class="eyebrow">Sample edition \u00b7 ${m.n} pages \u00b7 PDF</p><h3 class="smp__t">${FH.esc(m.t)}</h3><p class="small muted">${FH.esc(m.d)}</p><span class="tlink smp__dl">Download the sample \u2193</span></div></a>`).join('')}</div></div></section>`;
