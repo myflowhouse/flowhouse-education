@@ -621,3 +621,6 @@ html[data-theme=dark] .bb-steps,html[data-theme=dark] .bb-steps li,html[data-the
 html[data-theme=dark] .bb-steps li::before,html[data-theme=dark] .oh-list span,html[data-theme=dark] .oh-list em{color:var(--muted)}
 html[data-theme=dark] .bb-circle{background:#1b2220}
 .hrsf{grid-template-columns:1fr 1fr}.hrsf select{grid-column:1/-1}
+/* Exercise library photos stay in full colour; editorial imagery stays black and white */
+:is(img[src^="img/ex/"],img[src^="img/ex-ed/"],img[src^="img/fb/"],img[src^="img/ry/"]){filter:none!important}
+.film__poster:is([src^="img/ex"],[src^="img/fb/"],[src^="img/ry/"]){filter:brightness(.55)!important}
