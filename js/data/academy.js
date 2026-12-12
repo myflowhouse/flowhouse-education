@@ -124,4 +124,4 @@ FH.reviews = [
 ];
 
 /* FlowFormer purchase link (external store). Replace url when ready. */
-FH.flowformerShop = { url: '' }; // set to 'https://flowformers.com' once the store is live
+FH.flowformerShop = { url: 'https://flowformers.com' };
