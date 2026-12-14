@@ -27,36 +27,38 @@ C.cats = [
 ];
 C.logKinds = {obs:'Observation', pp:'Personal practice', pt:'Practice teaching', mt:'Mentorship'}; // mt counts toward pt
 
-/* ---------- BFA alignment (from BFA public materials; confirm against the 2026 Education Partner application) ---------- */
+/* ---------- BFA alignment: checked against the official 2026 BFA Education Partner guideline requirements and application (received December 14, 2026; kept off the public site). Exam details come from BFA public pages. ---------- */
 C.bfaSources = [
+  ['BFA Education Partner guideline requirements and application, 2026 (received December 14, 2026)',''],
   ['BFA Premier exam: exercise bank, written and practical criteria','https://www.barrealliance.com/premier'],
   ['BFA membership: Education Partner, about 100 hours, discretionary review','https://www.barrealliance.com/membership'],
   ['BFA: choosing a barre certification (training checklist, practical exam)','https://www.barrealliance.com/blog-1/choosing-a-barre-certification-what-every-future-instructor-should-know'],
   ['The Barre Blog: BFA FAQ (100 hours, 25 of 28 exercises)','https://thebarreblog.com/barre-fitness-alliance-faq/']
 ];
 C.bfaReqs = [
-  {id:'r-hist', t:'History of barre', m:['02'], man:['1.2 p12','1.8 p30','1.9 p34']},
+  {id:'r-hist', bfa:true, t:'History of Barre', m:['02'], man:['1.2 p12','1.8 p30','1.9 p34']},
   {id:'r-phil', t:'Method and philosophy', m:['01','02'], man:['1.1 p10','1.3 p14–16','1.4 p20–22','1.10 p36']},
-  {id:'r-ana', t:'Anatomy and physiology', m:['03'], man:['4.1–4.9 pp78–114','10.5 p409']},
-  {id:'r-sci', t:'Exercise science and biomechanics', m:['04'], man:['4.1 p78','4.10 p115','5.5 p131','5.8 p137']},
-  {id:'r-mus', t:'Musicality', m:['06'], man:['2.5 p46','5.3 p126','5.6 p133','6.6 p155','9.2 p385']},
-  {id:'r-tech', t:'Barre technique and alignment', m:['02','05'], man:['Part 3 pp54–75','Part 7 pp170–348']},
-  {id:'r-class', t:'Class structure and sequencing (how to put a class together)', m:['06'], man:['6.1–6.15 pp144–167','9.9 p395']},
-  {id:'r-mod', t:'Modifications, variations and progressions', m:['05','08'], man:['Part 7 (each exercise)','8.1–8.19 pp352–375','11.5 p432']},
-  {id:'r-hands', t:'Hands-on adjustments and consent', m:['07'], man:['2.8 p50','9.3 p386']},
+  {id:'r-ana', bfa:true, t:'Anatomy & Physiology', m:['03'], man:['4.1–4.9 pp78–114','10.5 p409']},
+  {id:'r-sci', bfa:true, t:'Exercise Science', m:['04'], man:['4.1 p78','4.10 p115','5.5 p131','5.8 p137']},
+  {id:'r-mus', bfa:true, t:'Musicality', m:['06'], man:['2.5 p46','5.3 p126','5.6 p133','6.6 p155','9.2 p385']},
+  {id:'r-tech', bfa:true, t:'The Exercises (at least 24/28 plus the stretches)', m:['02','05'], man:['Part 3 pp54–75','Part 7 pp170–348']},
+  {id:'r-class', bfa:true, t:'How to Put a Class Together', m:['06'], man:['6.1–6.15 pp144–167','9.9 p395']},
+  {id:'r-mod', bfa:true, t:'Modifications/Variations', m:['05','08'], man:['Part 7 (each exercise)','8.1–8.19 pp352–375','11.5 p432']},
+  {id:'r-hands', bfa:true, t:'Hands-on/Tactile Adjustments', m:['07'], man:['2.8 p50','9.3 p386']},
   {id:'r-cue', t:'Verbal cueing (P.E.A.C.E. R&R)', m:['07'], man:['Part 9 pp380–396']},
   {id:'r-safe', t:'Safety and contraindications', m:['08'], man:['Part 8 pp352–377']},
   {id:'r-ethics', t:'Ethics and professional conduct', m:['09'], man:['10.2 p405','8.19 p375']},
-  {id:'r-pract', t:'Practice teaching', m:['10','11'], man:['10.4 p407','10.7–10.8 pp411–414']},
+  {id:'r-pract', bfa:true, t:'Practice Teaching Hours', m:['10','11'], man:['10.4 p407','10.7–10.8 pp411–414']},
   {id:'r-exp', t:'The class experience', m:['09'], man:['2.1–2.7 pp40–49','10.3 p406']},
   {id:'r-pres', t:'Teaching presence and professionalism', m:['07','09'], man:['2.4 p44','9.5 p390','10.1 p404']},
-  {id:'r-written', t:'Written exam', m:['12'], man:['10.6 p410']},
-  {id:'r-practical', t:'Practical exam: full class, live participant, music', m:['12'], man:['10.7 pp411–414']},
-  {id:'r-hours', t:'About 100 training hours', m:['all'], man:['Syllabus']}
+  {id:'r-written', bfa:true, t:'Written Exam', m:['12'], man:['10.6 p410']},
+  {id:'r-practical', bfa:true, t:'Practical Exam (Full Class)', m:['12'], man:['10.7 pp411–414']},
+  {id:'r-hours', bfa:true, t:'100-hour (approximate) teacher training program', m:['all'], man:['Syllabus']}
 ];
 /* Exercise bank: BFA name → flowbarre library exercise(s). Lessons in Module 05 are built from these. */
+C.bankMin = 24; // official: at least 24 of the 28 listed exercises, plus the stretches
 C.bank = [
-  {g:'warm', bfa:'Dynamic warm-up (all planes of motion)', ex:['dynamic-warm-up','marching','grounding'], req:true},
+  {g:'warm', bfa:'Dynamic warmup', ex:['dynamic-warm-up','marching','grounding'], req:true},
   {g:'upper', bfa:'Biceps', ex:['biceps-curl-and-hammer-curl']},
   {g:'upper', bfa:'Triceps', ex:['triceps-kickback','overhead-triceps-extensions','prone-triceps']},
   {g:'upper', bfa:'Shoulders', ex:['overhead-press','front-and-lateral-raise']},
@@ -66,26 +68,26 @@ C.bank = [
   {g:'upper', bfa:'Reverse push-ups / triceps dips', ex:['reverse-push-ups-triceps-dips']},
   {g:'upper', bfa:'Planks', ex:['forearm-plank','side-plank']},
   {g:'thigh', bfa:'Parallel thigh', ex:['parallel-thigh']},
-  {g:'thigh', bfa:'V thigh', ex:['athletic-v','high-v']},
+  {g:'thigh', bfa:'V thigh (low/high heels)', ex:['athletic-v','high-v']},
   {g:'thigh', bfa:'Chair', ex:['flat-back-chair','c-curve-chair','hot-tub']},
   {g:'thigh', bfa:'Waterski', ex:['water-ski']},
-  {g:'thigh', bfa:'Single leg lifts', ex:['leg-lifts']},
+  {g:'thigh', bfa:'Leg lifts', ex:['leg-lifts']},
   {g:'thigh', bfa:'Knee / thigh dancing', ex:['knee-dancing']},
   {g:'thigh', bfa:'Wide second', ex:['wide-second']},
   {g:'thigh', bfa:'Lunge', ex:['lunge-series','lunge-series-facing-the-barre']},
-  {g:'thigh', bfa:'Curtsy', ex:[], gap:'Not in the flowbarre manual. A draft lesson is written below for your review; it needs a manual page and photos.'},
+  {g:'thigh', bfa:'Curtsy', ex:[], gap:'Not in the flowbarre manual. BFA asks for at least 24 of the 28, and flowbarre already covers 27, so this is optional. A draft lesson is written for your review; it needs a manual page and photos.'},
   {g:'seat', bfa:'Standing glutes', ex:['standing-seat-facing-the-barre','standing-seat-in-profile','reverse-standing-seat']},
   {g:'seat', bfa:'Foldover', ex:['standing-fold-over']},
-  {g:'seat', bfa:'Kneeling / all fours', ex:['quadruped-kneeling-seat','kneeling-seat']},
+  {g:'seat', bfa:'Kneeling / all-4s', ex:['quadruped-kneeling-seat','kneeling-seat']},
   {g:'seat', bfa:'Standing pretzel', ex:['standing-pretzel']},
   {g:'seat', bfa:'Pretzel', ex:['pretzel']},
-  {g:'seat', bfa:'Side-lying', ex:['mermaid-seat'], note:'Mermaid Seat is the manual’s side-lying seat exercise. Confirm the BFA accepts it as the side-lying glute exercise.'},
+  {g:'seat', bfa:'Side lying', ex:['mermaid-seat'], note:'Mermaid Seat is the manual’s side-lying seat exercise. Confirm the BFA accepts it as the side-lying glute exercise.'},
   {g:'seat', bfa:'Back dancing', ex:['backdancing']},
   {g:'seat', bfa:'Prone', ex:['prone-seat']},
   {g:'core', bfa:'Curl / C-curve', ex:['c-curve-finale','c-curve-feet-on-the-baseboard','c-curve-feet-under-the-barre','c-curve-curl-with-ball'], req:true},
   {g:'core', bfa:'Round back', ex:['roundback'], req:true},
   {g:'core', bfa:'Flat back', ex:['flat-back-core']},
-  {g:'cool', bfa:'Full-body stretch (cool-down)', ex:['seated-straddle','happy-baby','savasana'], req:true}
+  {g:'cool', bfa:'Cool-down / final stretch', ex:['seated-straddle','happy-baby','savasana'], req:true}
 ];
 /* Stretches after each section */
 C.stretches = [
