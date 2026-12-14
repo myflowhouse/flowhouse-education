@@ -1,0 +1,93 @@
+/* flowbarre 100-hour certification — uses the existing flowhouse education tokens. */
+.cnav{display:flex;gap:.2rem;overflow-x:auto;border-bottom:1px solid var(--rule);margin:0 0 1.6rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cnav::-webkit-scrollbar{display:none}
+.cnav a{font-family:var(--label);font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:.8rem .75rem;white-space:nowrap;border-bottom:1.5px solid transparent;margin-bottom:-1px}
+.cnav a:hover{color:var(--ink)}
+.cnav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--ink)}
+.cban{margin-bottom:1.4rem}
+.hbar{display:flex;height:10px;background:var(--rule-2);overflow:hidden}
+.hbar i{display:block;height:100%;background:var(--ink)}
+.hbar i:nth-child(2n){background:var(--accent)}
+.hbar i:nth-child(3n){background:var(--sage)}
+.ccheck,.pcheck{list-style:none;padding:0;margin:0}
+.ccheck li{display:grid;grid-template-columns:1.1rem 1fr auto;gap:.8rem;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--rule-2);font-size:.92rem}
+.ccheck__b{width:14px;height:14px;border:1px solid var(--ink-2);display:inline-block}
+.ccheck li[data-on="1"] .ccheck__b{background:var(--ink);box-shadow:inset 0 0 0 3px var(--paper)}
+.ccheck li[data-on="1"]{color:var(--muted)}
+.chap--l{display:grid;grid-template-columns:2.6rem 1fr auto;gap:1rem;align-items:center}
+.cl-top{align-items:start}
+.cvid{position:relative;aspect-ratio:16/9;background:var(--bone);overflow:hidden;border:1px solid var(--rule-2)}
+.cvid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.cvid__in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:1rem 1.1rem;background:linear-gradient(180deg,rgba(28,25,21,0) 35%,rgba(28,25,21,.72));color:var(--paper)}
+.cvid__in .vid__status{align-self:flex-start;font-family:var(--label);font-size:.6rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;background:var(--paper);color:var(--ink);padding:.3rem .5rem}
+.cvid__t{font-family:var(--serif);font-size:1.35rem;line-height:1.15}
+.cvid--on{background:#000}
+.cvid--on iframe,.cvid--on video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cph{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem}
+.cph figure{margin:0}
+.cph img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--bone)}
+.cph figcaption{margin-top:.35rem;color:var(--muted)}
+.clist{margin:.5rem 0 0;padding-left:1.1rem}
+.clist li{margin:.3rem 0;line-height:1.55}
+.clist--n{list-style:decimal}
+.peace{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--rule-2);border:1px solid var(--rule-2)}
+.peace>div{background:var(--paper);padding:.9rem 1rem}
+.peace p{font-family:var(--serif);font-size:1.08rem;line-height:1.35;margin-top:.35rem}
+.kcq{border:0;border-top:1px solid var(--rule-2);padding:1.1rem 0;margin:0}
+.kcq legend,.kcq>p{padding:0;margin-bottom:.6rem;font-size:.95rem}
+.kcq .quiz-opt{margin:.25rem .35rem .25rem 0}
+.qrad{display:flex;gap:.55rem;align-items:flex-start;padding:.35rem 0;font-size:.9rem;cursor:pointer}
+.qrad input{margin-top:.28rem;accent-color:var(--ink)}
+/* filming rows */
+.fd{border-top:1px solid var(--rule-2)}
+.fd:last-child{border-bottom:1px solid var(--rule-2)}
+.fd summary{display:grid;grid-template-columns:2.4rem 1fr auto auto;gap:.9rem;align-items:center;padding:.85rem 0;cursor:pointer;list-style:none}
+.fd summary::-webkit-details-marker{display:none}
+.fd summary .num{color:var(--muted)}
+.fd__t{font-size:.95rem}
+.fd[open] summary .fd__t{font-weight:600}
+.fd__b{padding:.4rem 0 1.4rem 3.3rem}
+/* certificate */
+.certf{max-width:820px;margin:1.5rem auto;background:var(--paper);border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:-14px;padding:clamp(2.2rem,6vw,4.5rem) clamp(1.4rem,6vw,4.5rem);text-align:center}
+.certf .lockup{font-size:1.25rem}
+.certf__n{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,6vw,3.8rem);line-height:1.05;margin-top:1rem}
+.certf__t{margin-top:1.2rem;line-height:1.7;color:var(--ink-2)}
+.certf__t b{font-family:var(--serif);font-weight:400;font-size:1.5rem;color:var(--ink)}
+.certf__row{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.6rem}
+.certf__row div{border-top:1px solid var(--ink);padding-top:.5rem;display:flex;flex-direction:column;gap:.2rem}
+.certf__row span{font-size:.92rem}
+.certf__row small{font-family:var(--label);font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+/* printable documents */
+.pdoc{background:var(--paper);border:1px solid var(--rule-2);padding:clamp(1.3rem,4vw,3rem);max-width:980px}
+.phead{border-bottom:1px solid var(--ink);padding-bottom:1rem;margin-bottom:1rem}
+.phead .lockup{font-size:.95rem}
+.phead .eyebrow{margin-top:.9rem}
+.pdoc h3{margin-top:1.4rem}
+.pdoc p{max-width:72ch}
+.plines{margin-top:.8rem}
+.plines i{display:block;height:1.9rem;border-bottom:1px solid var(--rule)}
+.ptbl{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.82rem}
+.ptbl th{font-family:var(--label);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--muted);text-align:left;padding:.5rem;border-bottom:1px solid var(--ink)}
+.ptbl td{border-bottom:1px solid var(--rule);padding:.55rem .5rem;vertical-align:top;height:2.2rem}
+.pbox{display:inline-block;width:12px;height:12px;border:1px solid var(--ink);vertical-align:-1px;margin-right:.4rem}
+.pcheck li{padding:.4rem 0;font-size:.9rem}
+.pcheck--2{columns:2;column-gap:2rem}
+@media (max-width:700px){
+  .fd summary{grid-template-columns:2rem 1fr;row-gap:.3rem}
+  .fd summary>.xs,.fd summary>.tag{grid-column:2;justify-self:start}
+  .fd__b{padding-left:0}
+  .certf__row{grid-template-columns:1fr}
+  .pcheck--2{columns:1}
+  .ptbl{display:block;overflow-x:auto}
+  .chap--l{grid-template-columns:2rem 1fr}
+  .chap--l>.xs{display:none}
+}
+@media print{
+  .noprint,.cnav,.toast{display:none!important}
+  .pdoc{border:0;padding:0;max-width:none;background:#fff}
+  .certf{border:1px solid #999;outline-color:#999;margin:0 auto;page-break-inside:avoid}
+  .ptbl tr,.mblock{break-inside:avoid}
+  a{color:inherit}
+}
+.tbl td .input,.tbl td .select{width:100%;min-width:180px}
+@media (max-width:700px){.cnav ~ .grid.g4{grid-template-columns:1fr 1fr;gap:1rem}}
