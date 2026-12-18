@@ -170,7 +170,7 @@ route('#/cert/l/:id', (p, path) => { const g=G(path); if(g!==null) return g;
    (l.grad?S('Graduation', checklist(FH.cert.reqStatus(r))+`<p class="mt"><a class="btn btn--sm btn--ghost" href="#/cert/certificate">Certificate</a></p>`):'')+
    (l.src&&l.src.length?S('Sources', `<ul class="clist small">${srcList(l.src)}</ul>`):'')+
    S('Your notes', `<textarea class="input" rows="4" data-change="certNote" data-id="${l.id}" placeholder="Questions, cues that worked, things to try">${esc((r.notes||{})[l.id]||'')}</textarea><p class="xs muted mt-s">${esc(FH.saveNote)}.</p>`)+
-   `<div class="row row--between mt-l">${prev?`<a class="tlink" href="#/cert/l/${prev.id}">← ${esc(prev.t)}</a>`:'<span></span>'}${next?`<a class="tlink" href="#/cert/l/${next.id}">${esc(next.t)} →</a>`:''}</div>`);
+   `<div class="row row--between mt-l cert-pn">${prev?`<a class="tlink" href="#/cert/l/${prev.id}">← ${esc(prev.t)}</a>`:'<span></span>'}${next?`<a class="tlink" href="#/cert/l/${next.id}">${esc(next.t)} →</a>`:''}</div>`);
 });
 const asgForm = (l, asg, sk, sv, r) => {
   if (asg.kind==='log') return `<p class="mt"><a class="btn btn--sm" href="#/cert/logs?kind=${asg.log||'pt'}">Open your logs</a></p>`;

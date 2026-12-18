@@ -91,3 +91,8 @@
 }
 .tbl td .input,.tbl td .select{width:100%;min-width:180px}
 @media (max-width:700px){.cnav ~ .grid.g4{grid-template-columns:1fr 1fr;gap:1rem}}
+/* Prev / next lesson links: wrap long titles instead of pushing past the screen edge */
+.cert-pn { gap: 1rem; flex-wrap: nowrap; }
+.cert-pn .tlink { min-width: 0; max-width: 48%; white-space: normal !important; overflow-wrap: anywhere; line-height: 1.5; }
+.cert-pn .tlink:last-child { text-align: right; }
+textarea.input, textarea { border-radius: 14px !important; }
