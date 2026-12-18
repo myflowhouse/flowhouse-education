@@ -12,7 +12,7 @@ route('#/', () => {
   const people = [['img/photo/team-hero-2026.jpg','The Flowhouse instructor team'],['img/photo/tezza-3712.jpg','A flowbarre class at the barre'],['img/photo/tezza-4228.jpg','A FlowFormer class at Flowhouse']];
   return `
   <section class="edu-banner" aria-label="flowhouse education">
-    <img src="img/photo/edu-banner-bw.jpg" alt="flowhouse education" class="edu-banner__img">
+    <img src="img/photo/edu-banner-clean.jpg" alt="" class="edu-banner__img"><p class="edu-banner__logo lockup">flowhouse <em>education</em><span class="dot">.</span></p>
   </section>
   <section class="sec sec--soft"><div class="wrap">
     <div class="oh-head"><div><p class="eyebrow">Our educational philosophy</p><h1 class="bb-h2 mt-s">${esc(S.philosophy.lede)}</h1></div><a class="btn btn--ghost" href="#/philosophy">Our Philosophy</a></div>

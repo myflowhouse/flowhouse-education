@@ -42,3 +42,13 @@
   .rbn__r .rbn__pill{height:36px;padding:0 14px;font-size:.66rem}
 }
 .drawer--rb .rbd__links a,.drawer--rb .rbd__meta a{border:0!important;box-shadow:none!important}
+/* homepage banner: clean photo, menu logo on top, fills the screen under the header */
+.edu-banner{position:relative;line-height:1}
+.edu-banner__img{width:100%;height:calc(100svh - 100px)!important;min-height:440px;max-height:900px!important;object-fit:cover;object-position:50% 45%}
+.edu-banner__logo{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:block;text-align:center;line-height:1;white-space:nowrap;margin:0;color:#fff!important;font-size:clamp(2.6rem,7.4vw,7.2rem)!important;text-shadow:0 2px 30px rgba(0,0,0,.25);pointer-events:none}
+.edu-banner__logo em{color:rgba(255,255,255,.82)}
+.edu-banner__logo .dot{color:#fff}
+@media (max-width:700px){
+  .edu-banner__img{height:auto!important;aspect-ratio:4/5;min-height:0;object-position:36% 50%}
+  .edu-banner__logo{font-size:8.2vw!important}
+}
