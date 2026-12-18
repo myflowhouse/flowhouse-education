@@ -665,3 +665,11 @@ h1 .it,h2 .it,h1 em,h2 em,.h1 em,.h2 em,.h-hero em,.h-hero .it{color:var(--muted
 @media (max-width:900px){.edu-tr__links .btn{flex:0 0 auto}}
 .edu-tr__cert{font-weight:600;color:var(--ink);line-height:1.5;margin-bottom:.55rem}
 @media (max-width:480px){.hdr .btn--hdr-o{display:none}}
+.edu-method__in{max-width:780px;text-align:center}
+.edu-method .bb-h2{margin:.7rem 0 1.1rem}
+.edu-method p{color:var(--ink-2);line-height:1.7;margin:0 auto .9rem;max-width:62ch}
+.edu-method .edu-method__lede{font-size:clamp(1.1rem,1rem + .4vw,1.3rem);color:var(--ink)}
+html body .edu-tr--blue{background:#abbcd3;color:#1e1509}
+html body .edu-tr--blue :is(h2,h3,.bb-h2,.edu-tr__t,.edu-tr__cert){color:#1e1509}
+html body .edu-tr--blue :is(p,.eyebrow,.edu-tr__d,.edu-tr__meta,.small,.muted){color:rgba(30,21,9,.78)}
+html body .edu-tr--blue .tlink{color:#1e1509;border-color:#1e1509}

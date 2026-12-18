@@ -14,51 +14,27 @@ route('#/', () => {
   <section class="edu-banner" aria-label="flowhouse education">
     <img src="img/photo/edu-banner-bw.jpg" alt="flowhouse education" class="edu-banner__img">
   </section>
-  <section class="sec edu-tr" id="trainings"><div class="wrap">
-    <div class="edu-tr__head">
-      <h1 class="bb-h2">The art, science &amp; practice of movement.</h1>
-      <p>FlowFormer, flowbarre and Reformer Yin instructor training from Flowhouse, Rehoboth Beach. Every training mixes online lessons with practical sessions in the studio.</p>
-    </div>
+  <section class="sec edu-method"><div class="wrap edu-method__in">
+    <p class="eyebrow">Our philosophy</p>
+    <h1 class="bb-h2">The art, science &amp; practice of movement.</h1>
+    <p class="edu-method__lede">${esc(S.philosophy.lede)}</p>
+    <p>${esc(S.philosophy.paras[1])}</p>
+    <a href="#/philosophy" class="tlink">Read our philosophy \u2192</a>
+  </div></section>
+  <section class="sec edu-tr edu-tr--blue" id="trainings"><div class="wrap">
+    <div class="edu-tr__head"><h2 class="bb-h2">Find your training.</h2><p>Three instructor trainings, one standard. Each combines online lessons with in-studio practical sessions.</p></div>
     <div class="edu-tr__g">${D.filter(d=>FH.courses[d.id]).map(d=>{ const m=(FH.sampleManualList||[]).find(x=>x.id===d.id); const n=FH.courses[d.id].lessons.length; return `<article class="edu-tr__c">
       <a href="${d.route}" class="edu-tr__img"><img src="${esc(d.img)}" alt="${esc(d.imgAlt)}" loading="lazy"></a>
       <p class="eyebrow">${d.n} \u00b7 ${d.id==='flowbarre'?'100-hour certification':esc(d.kicker)}</p>
       <h3 class="edu-tr__t">${esc(d.name)}</h3>
       ${d.id==='flowbarre'?'<p class="edu-tr__cert">Become a certified barre instructor. Complete the 100-hour flowbarre certification and graduate as a certified flowbarre instructor.</p>':''}<p class="edu-tr__d">${esc(d.d)}</p>
       <p class="edu-tr__meta">${n} online lessons</p>
-      <div class="edu-tr__links"><a class="btn" href="${d.route}">Explore the training</a>${m?`<a class="tlink edu-tr__dl" href="downloads/flowhouse-${m.id}-sample-manual.pdf" download>Download the sample manual \u2193</a>`:''}</div>
-      ${m?`<p class="small muted edu-tr__note">Sample edition \u00b7 ${m.n} pages \u00b7 PDF</p>`:''}
+      <div class="edu-tr__links"><a class="btn" href="${d.route}">Explore the training</a></div>
     </article>`;}).join('')}</div>
     <div class="edu-tr__cta"><a href="#/training" class="tlink">Compare the trainings \u2192</a><a href="#/apply" class="btn">Apply &amp; Enroll</a></div>
-  </div></section><!--/edu-top-->
-
-  <section class="bb-band bb-band--teal"><div class="wrap bb-stats">
-    <p class="bb-label">Phase One</p>
-    <div><b>${String(D.length).padStart(2,'0')}</b><span>divisions</span></div>
-    <div><b>${ffN+fbN+ryN}</b><span>lessons across three trainings</span></div>
-    <div><b>${FH.moves.length}</b><span>exercises in one library</span></div>
-    <div><b>15</b><span>anatomy chapters</span></div>
   </div></section>
 
-  <section class="sec"><div class="wrap bb-two">
-    <h2 class="bb-h2">Become a FlowFormer, flowbarre or Reformer Yin instructor with Flowhouse.</h2>
-    <div class="bb-copy">
-      <p>${esc(S.about.paras[0])}</p>
-      <p>Training with us is four steps:</p>
-      <ol class="bb-steps">${steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
-    </div>
-  </div></section>
-
-  <section class="bb-band bb-band--forest"><div class="wrap">
-    <h2 class="bb-h2">Find your training.</h2>
-    <p class="bb-intro">Three instructor trainings, one standard. Each combines online lessons with in-studio practical sessions, and all three share the Movement Library and the Anatomy Library.</p>
-    <div class="bb-cards">
-      <div class="bb-card"><h3>Instructor trainings</h3><p>Online lessons in chapters, plus practical sessions in the studio.</p>
-        ${row('#/flowformer','FlowFormer Instructor Training')}${row('#/flowbarre','flowbarre Instructor Training')}${row('#/reformer-yin','Reformer Yin Teacher Training')}${row('#/training','Compare the trainings')}</div>
-      <div class="bb-card"><h3>Libraries &amp; reference</h3><p>Shared by every Flowhouse student and graduate.</p>
-        ${row('#/library','The Movement Library')}${row('#/anatomy','The Anatomy Library')}${row('#/philosophy','Our Philosophy')}</div>
-    </div>
-    <p class="bb-outro">Dates, tuition and final hours will be announced. <a href="#/apply">Register your interest</a> and we\u2019ll write to you when the first cohorts open.</p>
-  </div></section>
+  ${FH.sampleManuals()}
 
   <section class="sec ffm" id="meet-flowformer"><div class="wrap">
     <div class="ffm__head"><p class="eyebrow">The equipment</p><h2 class="bb-h2">Meet the FlowFormer.</h2></div>
@@ -72,7 +48,7 @@ route('#/', () => {
         <li><b>Straps</b><span>Overhead cable straps for long-lever upper-body work.</span></li>
       </ul>
     </div>
-  </div></section>
+  </div></section><!--/edu-top-->
 
   <section class="ffb" id="buy-flowformer"><div class="wrap ffb__in">
     <div class="ffb__txt"><p class="eyebrow">Bring it home</p><h2 class="bb-h2">Own a FlowFormer.</h2>
@@ -82,7 +58,7 @@ route('#/', () => {
     <div class="ffb__img"><img src="img/training/online-studio.jpg" alt="An instructor in a plank on a FlowFormer"></div>
   </div></section>
 
-  ${FH.sampleManuals()}
+  
 
   ${FH.trainingRoom()}
 
