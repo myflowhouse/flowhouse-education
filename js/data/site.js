@@ -80,8 +80,8 @@ FH.site = {
       materials:['FlowFormer Method Instructor Training Manual (digital)','The Anatomy Library and Movement Library','Class planner and observation-log templates', TBC('Printed manual or kit, if included')],
       assessment:['Knowledge checks at the end of each part','Written assessment covering the method, anatomy and safety','Observation log and practice-teaching log, reviewed by a trainer','Practical assessment: teaching a FlowFormer class to the standard in Part 12'],
       completion:['All parts and knowledge checks complete','Required observation and practice-teaching hours logged and signed off', 'Written and practical assessments passed', 'Certificate of completion issued by Flowhouse'],
-      pricing:[{k:'Tuition', v:TBC('price')},{k:'Payment plan', v:TBC('options')},{k:'Flowhouse instructor rate', v:TBC('if offered')}],
-      dates:[{k:'Next cohort', v:TBC('dates')},{k:'Application deadline', v:TBC('date')}],
+      pricing:[{k:'Full tuition', v:'$2,295'},{k:'Early bird', v:'$1,895'},{k:'Enrollment deposit', v:'$300, applied toward total tuition'},{k:'Payment plan', v:'$300 deposit, then 3 payments of $665'},{k:'Flowhouse instructors & studio partners', v:'Preferred tuition available'}],
+      dates:[{k:'Next cohort', v:'Coming soon'},{k:'Application deadline', v:'To be announced'}],
       faq:[{q:'Do I need my own FlowFormer?',a:'No. Practical sessions take place in the studio. A machine is not required for the online lessons.'},{q:'How long do I have to complete the training?',a:'The completion window will be confirmed when enrollment opens.'},{q:'Is FlowFormer the same as classical reformer Pilates?',a:'It grows out of the Pilates tradition (Part 1 covers the lineage), but it is its own method with its own class architecture, springs and repertoire.'}]
     },
     flowbarre: {
@@ -98,8 +98,8 @@ FH.site = {
       materials:['flowbarre Teacher Training Manual (digital)','The Anatomy Library and Movement Library','Class-plan templates and music guidance', TBC('Printed manual or kit, if included')],
       assessment:['Knowledge checks at the end of each part','Anatomy review and knowledge assessment (manual 10.5–10.6)','Practical assessment and observation (manual 10.7)','Self-reflection (manual 10.9)'],
       completion:['Graduation requirements as set out in manual 10.4', 'Required observation and practice-teaching hours logged', 'Assessments passed and signed off', 'Certificate of completion issued by Flowhouse'],
-      pricing:[{k:'Tuition', v:TBC('price')},{k:'Payment plan', v:TBC('options')},{k:'Flowhouse instructor rate', v:TBC('if offered')}],
-      dates:[{k:'Next cohort', v:TBC('dates')},{k:'Application deadline', v:TBC('date')}],
+      pricing:[{k:'Full tuition', v:'$995'},{k:'Early bird', v:'$795'},{k:'Enrollment deposit', v:'$250, applied toward total tuition'},{k:'Payment plan', v:'$250 deposit, then 3 payments of $248.33'},{k:'Flowhouse instructors & studio partners', v:'Preferred tuition available'}],
+      dates:[{k:'Next cohort', v:'Coming soon'},{k:'Application deadline', v:'To be announced'}],
       faq:[{q:'Do I need a dance background?',a:'No. flowbarre is ballet-informed, and Part 1 teaches the language of barre from the beginning.'},{q:'Is music licensing covered?',a:'Part 2 covers music in class. Licensing arrangements for your own studio are your responsibility, and guidance will be confirmed.'},{q:'How many exercises will I learn?',a:'The manual\u2019s library has 77 exercises, each with setup, execution, breath, cues, regressions, progressions and safety notes.'}]
     },
     'reformer-yin': {

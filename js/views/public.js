@@ -122,8 +122,8 @@ function programPage(id){
     curriculum:C.allParts.map(p=>`<a class="chap" href="#/course/${id}/part/${p.n}"><span class="chap__n">${typeof p.n==='number'?String(p.n).padStart(2,'0'):p.n}</span><div><div class="chap__t">${esc(p.title)}</div><p class="chap__d">${esc(p.intro)}</p></div><span class="xs muted">${p.lessons.length} lessons</span></a>`).join(''),
     prerequisites:list(P.prereq),
     faculty:`<div class="grid g3">${S.faculty.map(f=>`<div class="card--flat card"><p class="eyebrow">${esc(f.role)}</p><p class="h4">${tbc(f.name)}</p><p class="small">${tbc(f.bio)}</p></div>`).join('')}</div>`,
-    pricing:kv(P.pricing)+kv(P.dates).replace('class="kv"','class="kv mt"'),
-    enroll:`<p class="body">Enrollment is not open yet. Register your interest and you\u2019ll be the first to hear when dates and tuition are confirmed.</p><a class="btn mt" href="#/apply?program=${id}">Register interest</a> <a class="btn btn--ghost mt" href="downloads/flowhouse-${id}-sample-manual.pdf" download>Download a sample manual</a>`,
+    pricing:kv(P.pricing)+`<p class="small muted mt-s">Deposits are applied toward total tuition. Payment plans are available. Preferred tuition is available for Flowhouse instructors and studio partners.</p>`+kv(P.dates).replace('class="kv"','class="kv mt"')+`<a class="btn mt" href="#/apply?program=${id}">Join the interest list</a>`,
+    enroll:`<p class="body">Enrollment for the next cohort opens soon. Join the interest list and you\u2019ll be the first to hear when dates are set.</p><a class="btn mt" href="#/apply?program=${id}">Join the interest list</a> <a class="btn btn--ghost mt" href="downloads/flowhouse-${id}-sample-manual.pdf" download>Download a sample manual</a>`,
     faq:P.faq.map(q=>`<details class="mblock"><summary class="h4" style="cursor:pointer">${esc(q.q)}</summary><p class="mt-s">${esc(q.a)}</p></details>`).join('')
   };
   const more=['curriculum','prerequisites','faculty','pricing','enroll','faq'];
