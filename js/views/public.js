@@ -11,14 +11,25 @@ route('#/', () => {
   const row = (h,t) => `<a class="bb-row" href="${h}"><span>${t}</span><span class="bb-arr" aria-hidden="true">\u2192</span></a>`;
   const people = [['img/photo/team-hero-2026.jpg','The Flowhouse instructor team'],['img/photo/tezza-3712.jpg','A flowbarre class at the barre'],['img/photo/tezza-4228.jpg','A FlowFormer class at Flowhouse']];
   return `
-  <section class="bb-hero">
-    <img src="img/photo/hero-flowformer-weights.jpg" alt="A woman in a deep lunge on a FlowFormer" class="bb-hero__img">
-    <div class="bb-hero__in">
-      <h1>The art, science &amp; practice of movement.</h1>
-      <p>FlowFormer, flowbarre and Reformer Yin instructor training from Flowhouse, Rehoboth Beach.</p>
-      <div class="bb-hero__cta"><a href="#/training" class="btn">View the trainings</a><a href="#/apply" class="btn btn--line">Apply &amp; Enroll</a></div>
-    </div>
+  <section class="edu-banner" aria-label="flowhouse education">
+    <img src="img/photo/edu-banner-bw.jpg" alt="flowhouse education" class="edu-banner__img">
   </section>
+  <section class="sec edu-tr" id="trainings"><div class="wrap">
+    <div class="edu-tr__head">
+      <h1 class="bb-h2">The art, science &amp; practice of movement.</h1>
+      <p>FlowFormer, flowbarre and Reformer Yin instructor training from Flowhouse, Rehoboth Beach. Every training mixes online lessons with practical sessions in the studio.</p>
+    </div>
+    <div class="edu-tr__g">${D.filter(d=>FH.courses[d.id]).map(d=>{ const m=(FH.sampleManualList||[]).find(x=>x.id===d.id); const n=FH.courses[d.id].lessons.length; return `<article class="edu-tr__c">
+      <a href="${d.route}" class="edu-tr__img"><img src="${esc(d.img)}" alt="${esc(d.imgAlt)}" loading="lazy"></a>
+      <p class="eyebrow">${d.n} \u00b7 ${esc(d.kicker)}</p>
+      <h3 class="edu-tr__t">${esc(d.name)}</h3>
+      <p class="edu-tr__d">${esc(d.d)}</p>
+      <p class="edu-tr__meta">${n} online lessons</p>
+      <div class="edu-tr__links"><a class="btn" href="${d.route}">Explore the training</a>${m?`<a class="tlink edu-tr__dl" href="downloads/flowhouse-${m.id}-sample-manual.pdf" download>Download the sample manual \u2193</a>`:''}</div>
+      ${m?`<p class="small muted edu-tr__note">Sample edition \u00b7 ${m.n} pages \u00b7 PDF</p>`:''}
+    </article>`;}).join('')}</div>
+    <div class="edu-tr__cta"><a href="#/training" class="tlink">Compare the trainings \u2192</a><a href="#/apply" class="btn">Apply &amp; Enroll</a></div>
+  </div></section><!--/edu-top-->
 
   <section class="bb-band bb-band--teal"><div class="wrap bb-stats">
     <p class="bb-label">Phase One</p>
