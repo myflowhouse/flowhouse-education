@@ -62,3 +62,15 @@
   .edu-banner:has(.edu-banner__img[src*="edu-banner-barre"])::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(to top,rgba(20,14,8,.6),rgba(20,14,8,0));pointer-events:none}
   .edu-banner__img[src*="edu-banner-barre"]+.edu-banner__logo{z-index:1}
 }
+/* Find your training: blend with the warm dark page */
+html body #trainings.bb-band--forest{background:#3d2e29;color:#f2e7d4}
+html body #trainings .bb-h2,html body #trainings>.wrap>p{color:#f2e7d4!important}
+html body #trainings .bb-intro{color:rgba(242,231,212,.78)!important;max-width:58ch}
+html body #trainings .bb-cards{gap:1.5rem}
+html body #trainings .bb-card{background:rgba(30,21,9,.35);border:1px solid rgba(242,231,212,.14);border-radius:10px;padding:clamp(1.6rem,3vw,2.4rem)}
+html body #trainings .bb-card h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:1.9rem;letter-spacing:-.01em;color:#f2e7d4!important}
+html body #trainings .bb-card>p{color:rgba(242,231,212,.65)!important}
+html body #trainings .bb-card a{color:#f2e7d4!important;border-color:rgba(242,231,212,.14)!important}
+html body #trainings .bb-card a:hover{color:#fff!important}
+html body #trainings>.wrap>p a{color:#f2e7d4!important;border-color:#f2e7d4!important}
+html body #trainings>.wrap>p.bb-outro{color:rgba(242,231,212,.7)!important}
