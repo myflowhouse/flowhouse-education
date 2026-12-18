@@ -116,8 +116,8 @@ FH.site = {
       materials:['Reformer Yin Teacher Training Manual (digital)','The Anatomy Library and Movement Library','Five class-plan templates (manual 9.11)', TBC('Printed manual or kit, if included')],
       assessment:['Check-your-understanding questions at the end of most sections','Part Four knowledge check (manual 4.20)','Your own class plans (manual 9.11)', TBC('Practical assessment format')],
       completion:[TBC('Completion requirements'), 'Certificate of completion issued by Flowhouse'],
-      pricing:[{k:'Tuition', v:TBC('price')},{k:'Payment plan', v:TBC('options')},{k:'Flowhouse instructor rate', v:TBC('if offered')}],
-      dates:[{k:'Next cohort', v:TBC('dates')},{k:'Application deadline', v:TBC('date')}],
+      pricing:[{k:'Full tuition', v:'$895'},{k:'Early bird', v:'$695'},{k:'Enrollment deposit', v:'$250, applied toward total tuition'},{k:'Payment plan', v:'$250 deposit, then 3 payments of $215'},{k:'Flowhouse instructors & studio partners', v:'Preferred tuition available'}],
+      dates:[{k:'Next cohort', v:'Coming soon'},{k:'Application deadline', v:'To be announced'}],
       faq:[{q:'Do I need a yoga background?',a:'No. Part One covers yin and yang, what yin yoga is and its history before you teach a single shape.'},{q:'Is it taught on the FlowFormer?',a:'Yes. Every shape and release in the manual is set up on the FlowFormer, with its spring setting and the props to have ready.'},{q:'Is Reformer Yin a medical treatment?',a:'No. It is a movement practice. The manual covers contraindications, scope of practice and when to refer a client to a qualified healthcare provider.'}]
     }
   },
