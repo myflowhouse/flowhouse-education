@@ -23,17 +23,16 @@ route('#/', () => {
     <div class="bb-people">${FH.reviews.map(r=>`<figure><div class="bb-circle"><img src="${esc(r.img)}" alt="A Flowhouse training group"></div>
       <blockquote>\u201c${esc(r.q)}\u201d</blockquote><figcaption>${esc(r.name)}<span class="bb-rev__t">${esc(r.t)}</span></figcaption></figure>`).join('')}</div>
   </div></section>
-  <section class="sec edu-tr edu-tr--blue" id="trainings"><div class="wrap">
-    <div class="edu-tr__head"><h2 class="bb-h2">Find your training.</h2><p>Three instructor trainings, one standard. Each combines online lessons with in-studio practical sessions.</p></div>
-    <div class="edu-tr__g">${D.filter(d=>FH.courses[d.id]).map(d=>{ const m=(FH.sampleManualList||[]).find(x=>x.id===d.id); const n=FH.courses[d.id].lessons.length; return `<article class="edu-tr__c">
-      <a href="${d.route}" class="edu-tr__img"><img src="${esc(d.img)}" alt="${esc(d.imgAlt)}" loading="lazy"></a>
-      <p class="eyebrow">${d.n} \u00b7 ${d.id==='flowbarre'?'100-hour certification':esc(d.kicker)}</p>
-      <h3 class="edu-tr__t">${esc(d.name)}</h3>
-      ${d.id==='flowbarre'?'<p class="edu-tr__cert">Become a certified barre instructor. Complete the 100-hour flowbarre certification and graduate as a certified flowbarre instructor.</p>':''}<p class="edu-tr__d">${esc(d.d)}</p>
-      <p class="edu-tr__meta">${n} online lessons</p>
-      <div class="edu-tr__links"><a class="btn" href="${d.route}">Explore the training</a></div>
-    </article>`;}).join('')}</div>
-    <div class="edu-tr__cta"><a href="#/training" class="tlink">Compare the trainings \u2192</a><a href="#/apply" class="btn">Apply &amp; Enroll</a></div>
+  <section class="bb-band bb-band--forest" id="trainings"><div class="wrap">
+    <h2 class="bb-h2">Find your training.</h2>
+    <p class="bb-intro">Three instructor trainings, one standard. Each combines online lessons with in-studio practical sessions, and all three share the Movement Library and the Anatomy Library.</p>
+    <div class="bb-cards">
+      <div class="bb-card"><h3>Instructor trainings</h3><p>Online lessons in chapters, plus practical sessions in the studio.</p>
+        ${row('#/flowformer','FlowFormer Instructor Training')}${row('#/flowbarre','flowbarre Instructor Training')}${row('#/reformer-yin','Reformer Yin Teacher Training')}${row('#/training','Compare the trainings')}</div>
+      <div class="bb-card"><h3>Libraries &amp; reference</h3><p>Shared by every Flowhouse student and graduate.</p>
+        ${row('#/library','The Movement Library')}${row('#/anatomy','The Anatomy Library')}${row('#/philosophy','Our Philosophy')}</div>
+    </div>
+    <p class="bb-outro">Dates, tuition and final hours will be announced. <a href="#/apply">Register your interest</a> and we\u2019ll write to you when the first cohorts open.</p>
   </div></section>
   ${FH.sampleManuals()}
   ${FH.trainingRoom()}
@@ -50,13 +49,6 @@ route('#/', () => {
       </ul>
     </div>
   </div></section>
-  <section class="ffb" id="buy-flowformer"><div class="wrap ffb__in">
-    <div class="ffb__txt"><p class="eyebrow">Bring it home</p><h2 class="bb-h2">Own a FlowFormer.</h2>
-      <p>For studios, instructors and home practice. The same machine we teach on in Rehoboth Beach.</p>
-      ${FH.flowformerShop && FH.flowformerShop.url ? `<a class="btn" href="${esc(FH.flowformerShop.url)}" target="_blank" rel="noopener">Shop the FlowFormer \u2197</a><p class="ffb__note">You\u2019ll be taken to the FlowFormer store to order.</p>` : `<span class="btn ffb__soon" aria-disabled="true">Shop at flowformers.com \u00b7 coming soon</span><p class="ffb__note">Ordering opens soon at flowformers.com.</p>`}
-    </div>
-    <div class="ffb__img"><img src="img/training/online-studio.jpg" alt="An instructor in a plank on a FlowFormer"></div>
-  </div></section><!--/edu-top-->
   <section class="bb-band bb-band--teal edu-strip"><div class="wrap">
     <p class="bb-label">How every training works</p>
     <ol class="edu-strip__g">${['Online lessons, in chapters','In-studio practical sessions','Observation and practice teaching','Written and practical assessment'].map((x,i)=>`<li><b>0${i+1}</b><span>${x}</span></li>`).join('')}</ol>
