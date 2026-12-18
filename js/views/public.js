@@ -21,9 +21,9 @@ route('#/', () => {
     </div>
     <div class="edu-tr__g">${D.filter(d=>FH.courses[d.id]).map(d=>{ const m=(FH.sampleManualList||[]).find(x=>x.id===d.id); const n=FH.courses[d.id].lessons.length; return `<article class="edu-tr__c">
       <a href="${d.route}" class="edu-tr__img"><img src="${esc(d.img)}" alt="${esc(d.imgAlt)}" loading="lazy"></a>
-      <p class="eyebrow">${d.n} \u00b7 ${esc(d.kicker)}</p>
+      <p class="eyebrow">${d.n} \u00b7 ${d.id==='flowbarre'?'100-hour certification':esc(d.kicker)}</p>
       <h3 class="edu-tr__t">${esc(d.name)}</h3>
-      <p class="edu-tr__d">${esc(d.d)}</p>
+      ${d.id==='flowbarre'?'<p class="edu-tr__cert">Become a certified barre instructor. Complete the 100-hour flowbarre certification and graduate as a certified flowbarre instructor.</p>':''}<p class="edu-tr__d">${esc(d.d)}</p>
       <p class="edu-tr__meta">${n} online lessons</p>
       <div class="edu-tr__links"><a class="btn" href="${d.route}">Explore the training</a>${m?`<a class="tlink edu-tr__dl" href="downloads/flowhouse-${m.id}-sample-manual.pdf" download>Download the sample manual \u2193</a>`:''}</div>
       ${m?`<p class="small muted edu-tr__note">Sample edition \u00b7 ${m.n} pages \u00b7 PDF</p>`:''}
