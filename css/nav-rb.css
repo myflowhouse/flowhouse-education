@@ -52,3 +52,6 @@
   .edu-banner__img{height:auto!important;aspect-ratio:4/5;min-height:0;object-position:36% 50%}
   .edu-banner__logo{font-size:8.2vw!important}
 }
+.edu-banner__img[src*="edu-banner-barre"]{object-position:50% 52%}
+.edu-banner__img[src*="edu-banner-barre"]+.edu-banner__logo{text-shadow:0 2px 40px rgba(0,0,0,.45)}
+@media (max-width:700px){.edu-banner__img[src*="edu-banner-barre"]{object-position:40% 50%}}
