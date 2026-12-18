@@ -46,25 +46,30 @@ FH.SECTIONS = [
   {id:'collective', t:'The Collective', line:'Never stop being a student.', img:'img/bw/team-hero-2026.jpg', links:[['#/collective','Community','Discussions and challenges'],['#/collective/mentorship','Mentorship','Learn alongside a mentor'],['#/collective/events','Events','Workshops and retreats'],['#/collective/directory','Instructor Directory','Flowhouse-trained instructors']]}
 ];
 const secOf=(path)=>FH.SECTIONS.find(s=>s.links.some(([h])=>path===h||(h!=='#/collective'&&path.startsWith(h+'/'))))||(/^#\/movement\//.test(path)?FH.SECTIONS[1]:/^#\/collective/.test(path)?FH.SECTIONS[3]:null);
+FH.NAV_TT = [
+  {h:'Instructor Trainings', l:[['#/flowformer','FlowFormer'],['#/flowbarre','flowbarre \u00b7 100-hour certification'],['#/reformer-yin','Reformer Yin'],['#/training','Compare trainings \u2192']]},
+  {h:'Sample Manuals', l:[['downloads/flowhouse-flowformer-sample-manual.pdf','FlowFormer sample','dl'],['downloads/flowhouse-flowbarre-sample-manual.pdf','flowbarre sample','dl'],['downloads/flowhouse-reformer-yin-sample-manual.pdf','Reformer Yin sample','dl']]},
+  {h:'Continuing Education', l:[['#/masterclasses','Masterclasses']]},
+  {h:'About the Training', l:[['#/educators','Our Educators'],['#/faq','Questions']]}
+];
 FH.header = (route) => {
   const signed = FH.state.role!=='visitor'; const cur=secOf(route);
   return `<div class="proto-bar">Working preview. Sign-in, payments and records are not connected to a backend yet. <a href="#/system">What works today</a></div>
   <header class="hdr hdr--ac"><div class="hdr__row">
     <div class="hdr__l"><a href="#/" class="lockup" aria-label="flowhouse education home">flowhouse <em>education</em><span class="dot">.</span></a>
-    <nav aria-label="Primary">${FH.SECTIONS.map(m=>`<button type="button" class="hdr__mb ${cur&&cur.id===m.id?'is-cur':''}" data-act="mega" data-m="${m.id}" aria-expanded="false" aria-controls="mega-${m.id}">${m.t}</button>`).join('')}<a class="hdr__mb hdr__os ${route==='#/online-studio'?'is-cur':''}" href="#/online-studio">Online Studio</a></nav></div>
+    <nav aria-label="Primary"><button type="button" class="hdr__mb ${/^#\/(training|flowformer|flowbarre|reformer-yin|masterclasses)/.test(route)?'is-cur':''}" data-act="mega" data-m="training" aria-expanded="false" aria-controls="mega-training">Teacher Training</button><a class="hdr__mb hdr__os ${route==='#/philosophy'?'is-cur':''}" href="#/philosophy">Our Philosophy</a><a class="hdr__mb hdr__os ${route==='#/online-studio'?'is-cur':''}" href="#/online-studio">Online Studio</a></nav></div>
     <div class="hdr__r">
       <button class="hdr__ic" data-act="theme" aria-label="${FH.theme==='dark'?'Turn off study mode':'Turn on study mode (dark)'}" title="Study mode">${FH.theme==='dark'?FH.ic.sun:FH.ic.moon}</button>
       ${signed?`<a class="btn btn--sm btn--hdr-o" href="#/teacher-room">My Education</a>`:`<a class="btn btn--sm btn--hdr-o" href="#/login">Sign in</a>`}
       <a class="btn btn--sm btn--hdr hdr__apply" href="#/apply">Apply</a>
       <button class="burger" data-act="drawer" aria-label="Open menu">${FH.icon.menu}</button>
     </div></div>
-    ${FH.SECTIONS.map(m=>`<div class="mega mega--ac" id="mega-${m.id}" data-open="false"><div class="mega__in">
-      <div class="mega__intro"><p class="eyebrow">${m.t}</p><p class="mega__line">${m.line}</p></div>
-      <ul class="mega__links">${m.links.map(([u,t,d])=>`<li><a href="${u}"><span>${t}</span><small>${d}</small></a></li>`).join('')}</ul>
-      <figure class="mega__img"><img src="${m.img}" alt="" loading="lazy"></figure>
-    </div></div>`).join('')}</header>
+    <div class="mega mega--tt" id="mega-training" data-open="false"><div class="mega__in">
+      <div class="mega__cols">${FH.NAV_TT.map(c=>`<div><h4>${c.h}</h4><ul>${c.l.map(([u,t,x])=>`<li><a href="${u}"${x==='dl'?' download':''}>${t}</a></li>`).join('')}</ul></div>`).join('')}</div>
+      <div class="mega__foot"><span>New to teaching? <a href="#/training" style="text-transform:none;letter-spacing:0;font-weight:400;text-decoration:underline">Start here</a></span><a href="#/apply">Apply &amp; Enroll</a></div>
+    </div></div></header>
   <div class="drawer drawer--ac" id="drawer" data-open="false" aria-hidden="true"><div class="drawer__head"><span class="lockup">flowhouse <em>education</em><span class="dot">.</span></span><button class="burger" style="display:inline-flex" data-act="drawer" aria-label="Close menu">${FH.icon.close}</button></div>
-    <nav>${FH.SECTIONS.map(m=>`<div class="drawer__grp"><p class="eyebrow">${m.t}</p>${m.links.map(([h,t])=>`<a href="${h}">${t}</a>`).join('')}</div>`).join('')}
+    <nav>${FH.NAV_TT.map(c=>`<div class="drawer__grp"><p class="eyebrow">${c.h}</p>${c.l.map(([u,t,x])=>`<a href="${u}"${x==='dl'?' download':''}>${t}</a>`).join('')}</div>`).join('')}<div class="drawer__grp"><p class="eyebrow">More</p><a href="#/philosophy">Our Philosophy</a></div>
     <div class="drawer__grp"><p class="eyebrow">flowhouse education</p><a href="#/">Home</a><a href="#/online-studio">Online Studio</a><a href="#/apply">Apply &amp; Enroll</a><a href="#/faq">Questions</a><a href="${signed?'#/teacher-room':'#/login'}">${signed?'My Education':'Sign in'}</a><button class="tlink" data-act="theme" style="margin-top:.6rem">${FH.theme==='dark'?'Study mode: on':'Study mode: off'}</button></div></nav></div>`;
 };
 FH.footer = () => `<footer class="ftr ftr--ac"><div class="wrap">
