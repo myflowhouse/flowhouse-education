@@ -11,7 +11,7 @@ FH.site = {
   title: 'The art, science & practice of movement.',
   studio: 'Flowhouse · Rehoboth Beach, Delaware',
   studioUrl: 'https://flowhouserb.com',
-  contactEmail: TBC('Education contact email'),
+  contactEmail: 'info@flowhouserb.com',
   values: [
     {k:'Intelligence', d:'Every exercise has a reason. We teach the why: the anatomy, the mechanics and the intention behind each choice.'},
     {k:'Intention', d:'Nothing in a class is filler. Every block, spring change and cue is placed on purpose.'},
@@ -48,12 +48,11 @@ FH.site = {
       'The studio teaches FlowFormer and flowbarre classes in a calm, intentional room. flowhouse education is how we train the teachers who lead them, and how we keep developing them once they do.',
       'Phase One brings together our two instructor trainings, and an Anatomy Library. Further specialty programs will follow in later phases.'
     ],
-    founder: {name:'Samantha Ghabra', role:'Founder, Flowhouse', img:'img/photo/hero-sam-portrait.jpg', bio: TBC('Founder biography (approved wording)')}
+    founder: {name:'Samantha Ghabra', role:'Founder, Flowhouse', img:'img/photo/hero-sam-portrait.jpg', bio: 'My relationship with movement began long before Flowhouse. I became a certified yoga instructor, and what started as a love for movement quickly evolved into a deeper curiosity about the human body, holistic wellness and the connection between how we move and how we feel. Over the years, I immersed myself in the world of Pilates, barre, anatomy and nutrition, falling in love not only with the practice of movement but with the art of teaching it.'}
   },
   faculty: [
-    {name: TBC('Lead trainer name'), role:'Lead Trainer, FlowFormer', bio: TBC('Biography and credentials (as approved)')},
-    {name: TBC('Lead trainer name'), role:'Lead Trainer, flowbarre', bio: TBC('Biography and credentials (as approved)')},
-    {name: TBC('Mentor name'), role:'Mentor & Assessor', bio: TBC('Biography and credentials (as approved)')}
+    {name:'Samantha Ghabra', role:'Founder & Lead Educator', bio:'Sam wrote the FlowFormer, flowbarre and Reformer Yin manuals, leads our trainings and oversees every trainee\u2019s assessments.'},
+    {name:'Kayla Burkentine', role:'Guest Educator, flowbarre', bio:'Kayla teaches barre, Fusion and Reformer Yin at Flowhouse. She was guest educator for our founding flowbarre cohort, teaching a masterclass and the music and sequencing workshop.'}
   ],
   faq: [
     {q:'Do I need to be a Flowhouse instructor to train?', a:'No. Both trainings are open to movement professionals and committed students. Each program page lists its own prerequisites, and some will be confirmed before enrollment opens.'},
@@ -93,9 +92,9 @@ FH.site = {
       philosophy:'flowbarre is ballet-informed strength work set to music. The four pillars describe what every class delivers (Ballerina posture and line, Flow between movements, Beat that drives the room, and a Holistic approach to the whole person), and six principles keep the work precise.',
       who:['Instructors who want to teach flowbarre at Flowhouse','Barre, Pilates and group-fitness teachers adding a ballet-informed format','Experienced flowbarre clients ready to begin teaching (see prerequisites)'],
       outcomes:['Teach the 45-minute flowbarre class with confident transitions and musicality','Explain and demonstrate the four pillars and six principles','Cue posture, alignment and anatomically appropriate turnout','Use the 77-exercise library with its regressions and progressions','Modify for knees, hips, back, wrists, shoulders, pregnancy and more, and know when to refer','Design classes and themes using intentional selection and sequencing'],
-      prereq:[TBC('Minimum flowbarre classes taken'), TBC('Prior teaching or movement experience required'), 'Current CPR/AED certification is recommended before practical assessment', TBC('Other eligibility requirements')],
-      format:[TBC('Delivery format'), 'Online lessons in this platform', 'In-studio practical sessions with a Flowhouse trainer', 'Observation and practice teaching, logged in the portal'],
-      hours:[{k:'Online study', v:TBC('hours')},{k:'In-studio contact', v:TBC('hours')},{k:'Observation', v:TBC('hours')},{k:'Practice teaching', v:TBC('hours')},{k:'Total', v:TBC('hours')}],
+      prereq:['Open to current and aspiring instructors: Pilates, yoga and barre teachers, dancers and fitness professionals', 'Prior teaching experience is helpful but not required', 'Current CPR/AED certification is recommended before practical assessment'],
+      format:['An in-studio training weekend at Flowhouse, Rehoboth Beach, with Sam and a guest educator', 'Online lessons in this platform', 'In-studio practical sessions with a Flowhouse trainer', 'Observation and practice teaching, logged in the portal'],
+      hours:[{k:'Online study', v:'46 hours'},{k:'In-studio contact', v:'9 hours'},{k:'Observation', v:'10 hours'},{k:'Personal practice', v:'15 hours'},{k:'Practice teaching', v:'15 hours'},{k:'Assessments', v:'5 hours'},{k:'Total', v:'100 hours (proposed, pending confirmation from the Barre Fitness Alliance)'}],
       materials:['flowbarre Teacher Training Manual (digital)','The Anatomy Library and Movement Library','Class-plan templates and music guidance', TBC('Printed manual or kit, if included')],
       assessment:['Knowledge checks at the end of each part','Anatomy review and knowledge assessment (manual 10.5–10.6)','Practical assessment and observation (manual 10.7)','Self-reflection (manual 10.9)'],
       completion:['Graduation requirements as set out in manual 10.4', 'Required observation and practice-teaching hours logged', 'Assessments passed and signed off', 'Certificate of completion issued by Flowhouse'],

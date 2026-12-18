@@ -76,9 +76,8 @@ FH.masterclasses = [
   {id:'mc-3', t:'Masterclass', d:'In-studio intensives at Flowhouse, Rehoboth Beach.', fmt:'In studio', status:P}
 ];
 FH.educators = [
-  {id:'founder', name:'Samantha Ghabra', role:'Founder, Flowhouse', img:'img/bw/founder-sam-bw.jpg', bio:null},
-  {id:'ed-2', name:'Educator', role:'To be announced', img:null, bio:null, status:P},
-  {id:'ed-3', name:'Guest educator', role:'To be announced', img:null, bio:null, status:P}
+  {id:'founder', name:'Samantha Ghabra', role:'Founder & Lead Educator', img:'img/bw/founder-sam-bw.jpg', bio:'My relationship with movement began long before Flowhouse. I became a certified yoga instructor, and what started as a love for movement quickly evolved into a deeper curiosity about the human body, holistic wellness and the connection between how we move and how we feel. Over the years, I immersed myself in the world of Pilates, barre, anatomy and nutrition, falling in love not only with the practice of movement but with the art of teaching it.'},
+  {id:'ed-2', name:'Kayla Burkentine', role:'Guest Educator, flowbarre', img:null, bio:'Kayla teaches barre, Fusion and Reformer Yin at Flowhouse. She was guest educator for our founding flowbarre cohort, teaching a masterclass and the music and sequencing workshop.'}
 ];
 
 /* ---------- The Collective ---------- */
