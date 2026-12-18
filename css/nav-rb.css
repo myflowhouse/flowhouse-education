@@ -102,3 +102,4 @@ html body #trainings>.wrap>p.bb-outro{color:rgba(242,231,212,.7)!important}
 .cp-col .cp-ul li::before{top:.75rem}
 .cp-col .ph-field{color:#1e1509;border-color:rgba(30,21,9,.4)}
 @media (max-width:860px){.cp-2,.cp-3{grid-template-columns:1fr}.cp-2--rev .cp-img{order:0}.cp-img{aspect-ratio:4/3}}
+.cover .h-hero{color:#f2e7d4!important;text-shadow:0 2px 24px rgba(0,0,0,.35)}
