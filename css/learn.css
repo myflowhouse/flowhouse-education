@@ -1,0 +1,59 @@
+/* ============================================================
+   LEARNING AREA — cream background, black text for easier reading (Dec 2026).
+   Applies to portal, courses, lessons, libraries, anatomy, admin and certification
+   (core.js sets <html data-area="learn"> on those routes). Public pages stay dark.
+   ============================================================ */
+html[data-area=learn]{
+  --ivory:#f2e7d4; --paper:#f8f1e4; --bone:#e9dcc3; --stone:#dccdb2;
+  --rule:rgba(26,20,16,.16); --rule-2:rgba(26,20,16,.08);
+  --ink:#1a1410; --ink-2:rgba(26,20,16,.84); --muted:rgba(26,20,16,.6); --faint:rgba(26,20,16,.42);
+  --accent:#ba221e; --accent-2:#9e1b18; --accent-soft:rgba(186,34,30,.1);
+  --sage:#6c7272; --sage-soft:rgba(108,114,114,.14); --ok:#4f6b2f; --warn:#9a6a12; --warn-soft:rgba(154,106,18,.1); --info-soft:rgba(26,20,16,.04);
+  --hair:rgba(26,20,16,.14); --hair-2:rgba(26,20,16,.07); --card:#f8f1e4; --soft:#ebdfc8;
+  color-scheme:light;
+  background:#f2e7d4;
+}
+html[data-area=learn] body{background:#f2e7d4;color:#1a1410}
+html[data-area=learn] ::selection{background:rgba(186,34,30,.18)}
+
+/* header, top bar, menus */
+html[data-area=learn] .proto-bar{background:#e9dcc3;color:var(--muted);border-bottom-color:var(--rule)}
+html[data-area=learn] body .hdr{background:rgba(242,231,212,.94);border-bottom-color:var(--rule)}
+html[data-area=learn] body :is(.mega,.drawer,.modal__box){background:#f8f1e4;color:var(--ink);box-shadow:0 24px 50px rgba(26,20,16,.12)}
+html[data-area=learn] body .subnav,html[data-area=learn] body .hubnav{background:#f2e7d4}
+html[data-area=learn] body .hdr .btn--hdr-o,html[data-area=learn] body .hdr .btn--ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+
+/* sidebar */
+html[data-area=learn] body .side{background:#ebdfc8;color:var(--ink)}
+html[data-area=learn] body .side a{color:var(--ink-2)}
+html[data-area=learn] body .side a[aria-current]{background:#1a1410;color:#f2e7d4}
+
+/* buttons */
+html[data-area=learn] body :is(.btn--ghost,.btn--ghost-light,.btn--frost,.btn--light){background:transparent;color:var(--ink);border-color:rgba(26,20,16,.28)}
+html[data-area=learn] body :is(.btn--ghost,.btn--ghost-light,.btn--frost,.btn--light):hover{background:rgba(26,20,16,.06);color:var(--ink)}
+html[data-area=learn] .chip{background:transparent;border-color:rgba(26,20,16,.24);color:var(--ink-2)}
+html[data-area=learn] .chip--on,html[data-area=learn] body .chip--on{background:#1a1410;color:#f2e7d4;border-color:#1a1410}
+html[data-area=learn] .tlink{border-bottom-color:rgba(26,20,16,.4)}
+html[data-area=learn] .tag,html[data-area=learn] :is(.tag--draft,.tag--proposed,.tag--science,.tag--cue,.tag--ok,.tag--proto,.tag--src,.tag--fact){background:rgba(26,20,16,.04);border-color:rgba(26,20,16,.2);color:var(--ink-2)}
+html[data-area=learn] .tag--proposed{color:#ba221e;border-color:rgba(186,34,30,.4)}
+html[data-area=learn] body .toast{background:#1a1410;color:#f2e7d4}
+
+/* cards, notes, sections, tables */
+html[data-area=learn] body :is(.sec--bone,.sec--soft,.sec--paper,.ta-split,.bb-sec--soft){background:#ebdfc8}
+html[data-area=learn] body .note{background:#f8f1e4;border-left-color:#ba221e;color:var(--ink-2)}
+html[data-area=learn] body .note--draft{background:rgba(154,106,18,.08);border-left-color:var(--warn)}
+html[data-area=learn] body .note--proto{background:#f8f1e4;border-left-color:var(--rule)}
+html[data-area=learn] body .bb-card{background:#f8f1e4;color:var(--ink);border-color:var(--rule);backdrop-filter:none}
+html[data-area=learn] body :is(.ph,.ex-photos,.excard .ph,.ta-split__img,.mv__img,.ph--type,.mvp__strip img,.smp__c figure,.ffm__img){background:#e9dcc3}
+html[data-area=learn] body .bodymap,html[data-area=learn] body .quiz-opt[data-r=ok]{background:#e9dcc3}
+html[data-area=learn] .bar{background:rgba(26,20,16,.1)}
+html[data-area=learn] .bar i{background:#ba221e}
+html[data-area=learn] body .vid,html[data-area=learn] body .film{background:#1a1410;color:#f2e7d4}
+html[data-area=learn] body .vid *{color:#f2e7d4}
+html[data-area=learn] body .mv__fav{background:rgba(242,231,212,.9);color:var(--ink)}
+html[data-area=learn] body .mv__fav.is-on svg{fill:var(--ink)}
+html[data-area=learn] .rule--ink{border-top-color:rgba(26,20,16,.5)}
+
+/* forms */
+html[data-area=learn] body :is(input,select,textarea){background:#fbf7ef;color:var(--ink);border-color:rgba(26,20,16,.22)}
+html[data-area=learn] body :is(input,textarea)::placeholder{color:var(--faint)}
