@@ -53,24 +53,34 @@ FH.NAV_TT = [
   {h:'About the Training', l:[['#/educators','Our Educators'],['#/faq','Questions']]}
 ];
 FH.header = (route) => {
-  const signed = FH.state.role!=='visitor'; const cur=secOf(route);
+  const signed = FH.state.role!=='visitor';
+  const acc = signed?['#/portal','My Courses']:['#/login','Sign in'];
+  const ttCur = /^#\/(training|flowformer|flowbarre|reformer-yin|masterclasses)/.test(route);
+  const big = [['#/flowformer','FlowFormer'],['#/flowbarre','flowbarre'],['#/reformer-yin','Reformer Yin'],['#/training','Compare trainings'],['#/masterclasses','Masterclasses'],['#/philosophy','Our Philosophy'],['#/online-studio','Online Studio'],['#/educators','Our Educators'],['#/faq','Questions']];
   return `<div class="proto-bar">Working preview. Sign-in, payments and records are not connected to a backend yet. <a href="#/system">What works today</a></div>
-  <header class="hdr hdr--ac"><div class="hdr__row">
-    <div class="hdr__l"><a href="#/" class="lockup" aria-label="flowhouse education home">flowhouse <em>education</em><span class="dot">.</span></a>
-    <nav aria-label="Primary"><button type="button" class="hdr__mb ${/^#\/(training|flowformer|flowbarre|reformer-yin|masterclasses)/.test(route)?'is-cur':''}" data-act="mega" data-m="training" aria-expanded="false" aria-controls="mega-training">Teacher Training</button><a class="hdr__mb hdr__os ${route==='#/philosophy'?'is-cur':''}" href="#/philosophy">Our Philosophy</a><a class="hdr__mb hdr__os ${route==='#/online-studio'?'is-cur':''}" href="#/online-studio">Online Studio</a></nav></div>
-    <div class="hdr__r">
-      <button class="hdr__ic" data-act="theme" aria-label="${FH.theme==='dark'?'Turn off study mode':'Turn on study mode (dark)'}" title="Study mode">${FH.theme==='dark'?FH.ic.sun:FH.ic.moon}</button>
-      ${signed?`<a class="btn btn--sm btn--hdr-o" href="#/portal">My Courses</a>`:`<a class="btn btn--sm btn--hdr-o" href="#/login">Sign in</a>`}
-      <a class="btn btn--sm btn--hdr hdr__apply" href="#/apply">Apply</a>
-      <button class="burger" data-act="drawer" aria-label="Open menu">${FH.icon.menu}</button>
+  <header class="hdr hdr--ac hdr--rb"><div class="hdr__row rbn">
+    <nav class="rbn__l" aria-label="Primary"><button type="button" class="rbn__a hdr__mb ${ttCur?'is-cur':''}" data-act="mega" data-m="training" aria-expanded="false" aria-controls="mega-training">Teacher Training</button><a class="rbn__a ${route==='#/philosophy'?'is-cur':''}" href="#/philosophy">Our Philosophy</a><a class="rbn__a ${route==='#/online-studio'?'is-cur':''}" href="#/online-studio">Online Studio</a><a class="rbn__a ${route==='#/faq'?'is-cur':''}" href="#/faq">Questions</a></nav>
+    <a href="#/" class="lockup rbn__logo" aria-label="flowhouse education home">flowhouse <em>education</em><span class="dot">.</span></a>
+    <div class="rbn__r">
+      <button class="hdr__ic rbn__ic" data-act="theme" aria-label="${FH.theme==='dark'?'Turn off study mode':'Turn on study mode (dark)'}" title="Study mode">${FH.theme==='dark'?FH.ic.sun:FH.ic.moon}</button>
+      <a class="rbn__a rbn__in" href="${acc[0]}">${acc[1]}</a>
+      <a class="rbn__pill" href="#/apply">Apply <span aria-hidden="true">+</span></a>
+      <button class="rbn__menu" data-act="drawer" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
     </div></div>
     <div class="mega mega--tt" id="mega-training" data-open="false"><div class="mega__in">
       <div class="mega__cols">${FH.NAV_TT.map(c=>`<div><h4>${c.h}</h4><ul>${c.l.map(([u,t,x])=>`<li><a href="${u}"${x==='dl'?' download':''}>${t}</a></li>`).join('')}</ul></div>`).join('')}</div>
       <div class="mega__foot"><span>New to teaching? <a href="#/training" style="text-transform:none;letter-spacing:0;font-weight:400;text-decoration:underline">Start here</a></span><a href="#/apply">Apply &amp; Enroll</a></div>
     </div></div></header>
-  <div class="drawer drawer--ac" id="drawer" data-open="false" aria-hidden="true"><div class="drawer__head"><span class="lockup">flowhouse <em>education</em><span class="dot">.</span></span><button class="burger" style="display:inline-flex" data-act="drawer" aria-label="Close menu">${FH.icon.close}</button></div>
-    <nav>${FH.NAV_TT.map(c=>`<div class="drawer__grp"><p class="eyebrow">${c.h}</p>${c.l.map(([u,t,x])=>`<a href="${u}"${x==='dl'?' download':''}>${t}</a>`).join('')}</div>`).join('')}<div class="drawer__grp"><p class="eyebrow">More</p><a href="#/philosophy">Our Philosophy</a></div>
-    <div class="drawer__grp"><p class="eyebrow">flowhouse education</p><a href="#/">Home</a><a href="#/online-studio">Online Studio</a><a href="#/apply">Apply &amp; Enroll</a><a href="#/faq">Questions</a><a href="${signed?'#/portal':'#/login'}">${signed?'My Courses':'Sign in'}</a><button class="tlink" data-act="theme" style="margin-top:.6rem">${FH.theme==='dark'?'Study mode: on':'Study mode: off'}</button></div></nav></div>`;
+  <div class="drawer drawer--rb" id="drawer" data-open="false" aria-hidden="true">
+    <div class="rbd__head"><a href="#/" class="lockup">flowhouse <em>education</em><span class="dot">.</span></a><div class="rbd__hr"><a class="rbn__pill" href="#/apply">Apply <span aria-hidden="true">+</span></a><button class="rbd__close" data-act="drawer" aria-label="Close menu">Close</button></div></div>
+    <nav class="rbd__links" aria-label="Mobile">${big.map(([u,t])=>`<a href="${u}">${t}</a>`).join('')}</nav>
+    <div class="rbd__meta">
+      <a class="rbn__pill rbn__pill--lg" href="#/apply">Apply &amp; Enroll <span aria-hidden="true">+</span></a>
+      <a href="${acc[0]}">${acc[1]}</a>
+      <p class="rbd__k">Sample manuals</p>
+      ${FH.NAV_TT[1].l.map(([u,t])=>`<a href="${u}" download>${t} \u2193</a>`).join('')}
+      <button class="rbd__study" data-act="theme">${FH.theme==='dark'?'Study mode: on':'Study mode: off'}</button>
+    </div></div>`;
 };
 FH.footer = () => `<footer class="ftr ftr--ac"><div class="wrap">
   <p class="ftr__big">The study of movement.<br><span>The art of teaching.</span></p>
