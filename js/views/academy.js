@@ -60,7 +60,7 @@ FH.header = (route) => {
     <nav aria-label="Primary"><button type="button" class="hdr__mb ${/^#\/(training|flowformer|flowbarre|reformer-yin|masterclasses)/.test(route)?'is-cur':''}" data-act="mega" data-m="training" aria-expanded="false" aria-controls="mega-training">Teacher Training</button><a class="hdr__mb hdr__os ${route==='#/philosophy'?'is-cur':''}" href="#/philosophy">Our Philosophy</a><a class="hdr__mb hdr__os ${route==='#/online-studio'?'is-cur':''}" href="#/online-studio">Online Studio</a></nav></div>
     <div class="hdr__r">
       <button class="hdr__ic" data-act="theme" aria-label="${FH.theme==='dark'?'Turn off study mode':'Turn on study mode (dark)'}" title="Study mode">${FH.theme==='dark'?FH.ic.sun:FH.ic.moon}</button>
-      ${signed?`<a class="btn btn--sm btn--hdr-o" href="#/teacher-room">My Education</a>`:`<a class="btn btn--sm btn--hdr-o" href="#/login">Sign in</a>`}
+      ${signed?`<a class="btn btn--sm btn--hdr-o" href="#/portal">My Courses</a>`:`<a class="btn btn--sm btn--hdr-o" href="#/login">Sign in</a>`}
       <a class="btn btn--sm btn--hdr hdr__apply" href="#/apply">Apply</a>
       <button class="burger" data-act="drawer" aria-label="Open menu">${FH.icon.menu}</button>
     </div></div>
@@ -70,7 +70,7 @@ FH.header = (route) => {
     </div></div></header>
   <div class="drawer drawer--ac" id="drawer" data-open="false" aria-hidden="true"><div class="drawer__head"><span class="lockup">flowhouse <em>education</em><span class="dot">.</span></span><button class="burger" style="display:inline-flex" data-act="drawer" aria-label="Close menu">${FH.icon.close}</button></div>
     <nav>${FH.NAV_TT.map(c=>`<div class="drawer__grp"><p class="eyebrow">${c.h}</p>${c.l.map(([u,t,x])=>`<a href="${u}"${x==='dl'?' download':''}>${t}</a>`).join('')}</div>`).join('')}<div class="drawer__grp"><p class="eyebrow">More</p><a href="#/philosophy">Our Philosophy</a></div>
-    <div class="drawer__grp"><p class="eyebrow">flowhouse education</p><a href="#/">Home</a><a href="#/online-studio">Online Studio</a><a href="#/apply">Apply &amp; Enroll</a><a href="#/faq">Questions</a><a href="${signed?'#/teacher-room':'#/login'}">${signed?'My Education':'Sign in'}</a><button class="tlink" data-act="theme" style="margin-top:.6rem">${FH.theme==='dark'?'Study mode: on':'Study mode: off'}</button></div></nav></div>`;
+    <div class="drawer__grp"><p class="eyebrow">flowhouse education</p><a href="#/">Home</a><a href="#/online-studio">Online Studio</a><a href="#/apply">Apply &amp; Enroll</a><a href="#/faq">Questions</a><a href="${signed?'#/portal':'#/login'}">${signed?'My Courses':'Sign in'}</a><button class="tlink" data-act="theme" style="margin-top:.6rem">${FH.theme==='dark'?'Study mode: on':'Study mode: off'}</button></div></nav></div>`;
 };
 FH.footer = () => `<footer class="ftr ftr--ac"><div class="wrap">
   <p class="ftr__big">The study of movement.<br><span>The art of teaching.</span></p>
@@ -131,7 +131,7 @@ wrapRoute('#/', (orig,p,path) => { const h=orig(p,path); const k=h.indexOf('<!--
   return h; });
 
 /* ---------- sign in ---------- */
-wrapRoute('#/login', () => { FH._title='Sign in'; const next=FH.query().next||'#/teacher-room';
+wrapRoute('#/login', () => { FH._title='Sign in'; const next=FH.query().next||'#/portal';
   return `<section class="login"><figure class="login__img"><img src="img/bw/tezza-0754.jpg" alt="An instructor at the barre in the Flowhouse studio"><figcaption><p class="login__q">Never stop<br>being a student.</p></figcaption></figure>
    <div class="login__f"><div class="login__in"><p class="eyebrow">The Teacher Room</p><h1 class="login__t">Welcome back<span class="dot">.</span></h1><p class="muted mt-s">Sign in to your private instructor portal.</p>
     <form id="loginForm" class="mt-l stack" data-next="${esc(next)}" autocomplete="off">
@@ -144,7 +144,7 @@ wrapRoute('#/login', () => { FH._title='Sign in'; const next=FH.query().next||'#
     ${FH.protoNote('Secure accounts are not connected yet, so there is no password. Your name personalises the preview, and everything you save stays in this browser tab until you reload.')}
    </div></div></section>`; });
 document.addEventListener('submit', (e) => { if(e.target.id!=='loginForm') return; e.preventDefault(); const f=Object.fromEntries(new FormData(e.target));
-  FH.setRole(f.role||'student', (f.name||'').trim()||FH.roles[f.role||'student'].label); location.hash=e.target.dataset.next||'#/teacher-room'; FH.toast('Welcome, '+FH.state.name); });
+  FH.setRole(f.role||'student', (f.name||'').trim()||FH.roles[f.role||'student'].label); location.hash=e.target.dataset.next||'#/portal'; FH.toast('Welcome, '+FH.state.name); });
 
 /* ---------- method helpers ---------- */
 FH.methodName = (p) => ({ff:'FlowFormer', fb:'flowbarre', ry:'FlowFormer Yin'})[p]||p;
