@@ -65,7 +65,7 @@ over('#/portal', (p, path) => { const g=G(path); if(g!==null) return g; FH._titl
       const nx = L.find(l => !(r.done[l.id] || ((r.credits||{}).mods||{})[l.mod.n]));
       cards.push(courseCard({img:'img/photo/tezza-3712.jpg', alt:'A flowbarre class at the barre', title:'flowbarre 100-hour certification', sub:'Certification · '+FH.cert.modules.length+' modules', d:done, n:L.length, href:'#/cert', nextHref: done ? (nx?'#/cert/l/'+nx.id:'#/cert') : '#/cert'}));
     }
-    [['flowformer','FlowFormer Instructor Training'],['flowbarre','flowbarre manual lessons'],['reformer-yin','Reformer Yin Teacher Training']].forEach(([id,title]) => {
+    [['flowformer','FlowFormer Instructor Training'],['reformer-yin','Reformer Yin Teacher Training']].forEach(([id,title]) => {
       const C = FH.courses[id]; if (!C) return; const pr = FH.prog.pct(id);
       cards.push(courseCard({img:D(id).img||'', alt:D(id).imgAlt||'', title, sub:'Instructor training · '+C.lessons.length+' lessons', d:pr.d, n:pr.n, href:'#/course/'+id}));
     });
