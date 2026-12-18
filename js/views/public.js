@@ -99,27 +99,46 @@ route('#/training', () => {
   <section class="sec sec--paper"><div class="wrap"><p class="eyebrow">How every training works</p><div class="grid g4 mt">${['Online lessons, in chapters','In-studio practical sessions','Observation and practice teaching','Written and practical assessment'].map((x,i)=>`<div class="stat"><b>0${i+1}</b><span>${x}</span></div>`).join('')}</div></div></section>`;
 });
 
+const CP_X = {
+  flowformer:{img1:'img/photo/tezza-4228.jpg', alt1:'A FlowFormer class in the Flowhouse studio', img2:'img/photo/tezza-1149.jpg', alt2:'Clients working on FlowFormers at Flowhouse',
+    band:'Learn the method behind every FlowFormer class, and the reason behind every choice.'},
+  flowbarre:{img1:'img/training/photo-2.jpg', alt1:'flowbarre trainees at the barre at Flowhouse', img2:'img/training/clip-5.jpg', alt2:'A flowbarre training session in the studio',
+    band:'Learn to lead a 45-minute flowbarre class that feels athletic yet graceful, challenging yet accessible.'},
+  'reformer-yin':{img1:'img/photo/tezza-7995.jpg', alt1:'A slow, supported shape on the FlowFormer', img2:'img/photo/workout-hero.jpg', alt2:'A long hold on the FlowFormer',
+    band:'Learn to teach slow, supported movement on the FlowFormer, with breath, long holds and room to recover.'}
+};
 function programPage(id){
-  const P=S.programs[id], C=FH.courses[id];
+  const P=S.programs[id], C=FH.courses[id], X=CP_X[id]||{};
   FH._title=P.full;
-  const secs=[['overview','Overview'],['philosophy','Philosophy'],['who','Who it\u2019s for'],['outcomes','Outcomes'],['curriculum','Curriculum'],['prerequisites','Prerequisites'],['format','Format'],['hours','Hours'],['materials','Materials'],['assessment','Assessment'],['completion','Completion'],['faculty','Faculty'],['pricing','Pricing'],['enroll','Enrollment'],['faq','FAQ']];
+  const secs=[['why','Why '+P.name],['skills','What you\u2019ll learn'],['for-you','Is it for you?'],['structure','Course structure'],['curriculum','Curriculum'],['prerequisites','Prerequisites'],['faculty','Faculty'],['pricing','Pricing & dates'],['enroll','Enrollment'],['faq','FAQ']];
   const list=(a)=>`<ul class="list">${a.map(x=>`<li>${tbc(x)}</li>`).join('')}</ul>`;
+  const ul=(a)=>`<ul class="cp-ul">${a.map(x=>`<li>${tbc(x)}</li>`).join('')}</ul>`;
   const kv=(a)=>`<dl class="kv">${a.map(x=>`<dt>${esc(x.k)}</dt><dd>${tbc(x.v)}</dd>`).join('')}</dl>`;
   const sec=(i,k,t,body)=>`<section class="tp-sec" id="tp-${k}"><header><p class="num">${String(i+1).padStart(2,'0')}</p><h2 class="h3 mt-s">${t}</h2></header><div>${body}</div></section>`;
+  const ov=P.overview, cut=ov.indexOf(': ')>0?ov.indexOf(': '):ov.indexOf('. ');
+  const lead=cut>0?ov.slice(0,cut+1):ov, rest=cut>0?ov.slice(cut+1):'';
+  const hrs=P.hours.map(h=>h.v&&h.v.tbc?{tbc:1,label:h.k+' hours'}:(h.k==='Total'?'Total: '+h.v:h.v+' '+h.k.toLowerCase()));
   const body = {
-    overview:`<p class="lead">${esc(P.overview)}</p><p class="mt small muted">Source: ${esc(C.manualName)}. The manual is the source of truth for every lesson.</p>`,
-    philosophy:`<p class="body">${esc(P.philosophy)}</p>`+(id==='flowbarre'?`<div class="pillars mt">${['Ballerina','Flow','Beat','Holistic'].map(k=>`<div><h5>${k}</h5></div>`).join('')}</div>`:''),
-    who:list(P.who), outcomes:`<ol class="objs">${P.outcomes.map(x=>`<li><span>${esc(x)}</span></li>`).join('')}</ol>`,
     curriculum:C.allParts.map(p=>`<a class="chap" href="#/course/${id}/part/${p.n}"><span class="chap__n">${typeof p.n==='number'?String(p.n).padStart(2,'0'):p.n}</span><div><div class="chap__t">${esc(p.title)}</div><p class="chap__d">${esc(p.intro)}</p></div><span class="xs muted">${p.lessons.length} lessons</span></a>`).join(''),
-    prerequisites:list(P.prereq), format:list(P.format), hours:kv(P.hours)+`<p class="xs muted mt-s">Final hours are not set. They will be confirmed before enrollment opens.</p>`, materials:list(P.materials), assessment:list(P.assessment), completion:list(P.completion),
+    prerequisites:list(P.prereq),
     faculty:`<div class="grid g3">${S.faculty.map(f=>`<div class="card--flat card"><p class="eyebrow">${esc(f.role)}</p><p class="h4">${tbc(f.name)}</p><p class="small">${tbc(f.bio)}</p></div>`).join('')}</div>`,
     pricing:kv(P.pricing)+kv(P.dates).replace('class="kv"','class="kv mt"'),
     enroll:`<p class="body">Enrollment is not open yet. Register your interest and you\u2019ll be the first to hear when dates and tuition are confirmed.</p><a class="btn mt" href="#/apply?program=${id}">Register interest</a> <a class="btn btn--ghost mt" href="downloads/flowhouse-${id}-sample-manual.pdf" download>Download a sample manual</a>`,
     faq:P.faq.map(q=>`<details class="mblock"><summary class="h4" style="cursor:pointer">${esc(q.q)}</summary><p class="mt-s">${esc(q.a)}</p></details>`).join('')
   };
+  const more=['curriculum','prerequisites','faculty','pricing','enroll','faq'];
   return `<section class="cover">${`<img src="${P.hero}" alt="${esc(P.heroAlt)}">`}<div class="cover__in"><div class="wrap"><p class="eyebrow" style="color:#e6ded2">Instructor training</p><h1 class="h-hero mt">${esc(P.name)}<span class="dot">.</span></h1><p class="lede mt" style="color:#efe8dd">${esc(P.strap)}</p></div></div></section>
-  <nav class="tp-nav" aria-label="On this page"><div class="wrap">${secs.map(([k,t])=>`<a href="#/${id}" data-act="jump" data-to="tp-${k}">${t}</a>`).join('')}</div></nav>
-  <div class="wrap">${secs.map(([k,t],i)=>sec(i,k,t,body[k])).join('')}</div>
+  <nav class="tp-nav" aria-label="On this page"><div class="wrap">${secs.map(([k,t])=>`<a href="#/${id}" data-act="jump" data-to="tp-${k}">${esc(t)}</a>`).join('')}</div></nav>
+  <section class="cp-why" id="tp-why"><div class="wrap cp-2"><h2 class="cp-h">Why ${esc(P.name)}?</h2><div class="cp-copy"><p><b>${esc(lead)}</b>${esc(rest)}</p><p>${esc(P.philosophy)}</p><p class="small muted">Every lesson follows the ${esc(C.manualName)}.</p></div></div></section>
+  <section class="cp-band"><div class="wrap"><p class="cp-band__h">${esc(X.band||P.strap)}</p><p class="cp-band__s">Taught in the studio at Flowhouse, Rehoboth Beach, with online lessons you can work through at your own pace.</p></div></section>
+  <section class="cp-split" id="tp-skills"><div class="wrap cp-2 cp-2--img"><figure class="cp-img"><img src="${X.img1||P.hero}" alt="${esc(X.alt1||P.heroAlt)}" loading="lazy"></figure><div class="cp-copy"><h2 class="cp-h cp-h--s">Graduate ready to teach</h2><p><b>You\u2019ll leave with more than a certificate. By the end of the training you\u2019ll be able to:</b></p>${ul(P.outcomes)}<p>Most of all, we\u2019ll help you find your own voice in the room. That\u2019s what brings clients back.</p></div></div></section>
+  <section class="cp-split cp-split--rule" id="tp-for-you"><div class="wrap cp-2 cp-2--img cp-2--rev"><div class="cp-copy"><h2 class="cp-h cp-h--s">Is this training for you?</h2><p><b>This training is a good fit if you\u2019re:</b></p>${ul(P.who)}</div><figure class="cp-img"><img src="${X.img2||P.hero}" alt="${esc(X.alt2||P.heroAlt)}" loading="lazy"></figure></div></section>
+  <section class="cp-cols" id="tp-structure"><div class="wrap cp-3">
+    <div class="cp-col"><h3>What you\u2019ll learn</h3><p><b>${C.allParts.length} parts, in the order of the manual:</b></p>${ul(C.allParts.map(p=>p.title))}</div>
+    <div class="cp-col"><h3>Course structure</h3><p><b>How the training runs:</b></p>${ul(P.format)}<p class="mt-s"><b>Hours:</b></p>${ul(hrs)}<p class="mt-s"><b>Assessment:</b></p>${ul(P.assessment.concat(P.completion))}</div>
+    <div class="cp-col"><h3>What\u2019s included</h3>${ul(P.materials)}</div>
+  </div></section>
+  <div class="wrap">${more.map((k,i)=>sec(i,k,secs.find(x=>x[0]===k)[1],body[k])).join('')}</div>
   <section class="sec sec--paper"><div class="wrap row row--between row--wrap"><h2 class="h2">Begin with Part One<span class="dot">.</span></h2><div class="row"><a class="btn" href="#/apply?program=${id}">Apply &amp; Enroll</a><a class="btn btn--ghost" href="downloads/flowhouse-${id}-sample-manual.pdf" download>Download a sample manual</a><a class="btn btn--ghost" href="#/course/${id}">Preview the course</a></div></div></section>`;
 }
 FH.acts.jump = (el) => { const t=document.getElementById(el.dataset.to); if(t) t.scrollIntoView({behavior:'smooth'}); };

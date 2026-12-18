@@ -74,3 +74,31 @@ html body #trainings .bb-card a{color:#f2e7d4!important;border-color:rgba(242,23
 html body #trainings .bb-card a:hover{color:#fff!important}
 html body #trainings>.wrap>p a{color:#f2e7d4!important;border-color:#f2e7d4!important}
 html body #trainings>.wrap>p.bb-outro{color:rgba(242,231,212,.7)!important}
+
+/* ---- Course page, Barre Body-style layout (Dec 2026) ---- */
+.cp-2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.cp-2--img{align-items:center}
+.cp-why,.cp-split{padding:clamp(3.5rem,8vw,7rem) 0}
+.cp-split--rule{border-top:1px solid var(--rule)}
+.cp-h{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.08;letter-spacing:-.01em;color:var(--ink);margin:0}
+.cp-h--s{font-size:clamp(1.8rem,3vw,2.5rem);margin-bottom:1.4rem}
+.cp-copy p{font-size:1.02rem;line-height:1.7;color:var(--ink-2);margin:0 0 1.1rem;max-width:62ch}
+.cp-copy p b{color:var(--ink);font-weight:600}
+.cp-ul{list-style:none;padding:0;margin:0 0 1.3rem}
+.cp-ul li{position:relative;padding:.38rem 0 .38rem 1.3rem;line-height:1.55;color:var(--ink-2);font-size:.98rem}
+.cp-ul li::before{content:"";position:absolute;left:.2rem;top:.95rem;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.7}
+.cp-img{margin:0;border-radius:10px;overflow:hidden;aspect-ratio:4/5;max-height:620px}
+.cp-img img{width:100%;height:100%;object-fit:cover;display:block}
+.cp-2--rev .cp-img{order:2}
+.cp-band{background:#9a4a35;color:#f2e7d4;padding:clamp(3.5rem,8vw,6.5rem) 0;text-align:center}
+.cp-band__h{font-family:var(--serif);font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.15;max-width:26ch;margin:0 auto}
+.cp-band__s{max-width:60ch;margin:1.4rem auto 0;color:rgba(242,231,212,.86);font-size:1rem;line-height:1.65}
+.cp-cols{background:#abbcd3;color:#1e1509;padding:clamp(3.5rem,8vw,6.5rem) 0;margin-bottom:clamp(2rem,4vw,3rem)}
+.cp-3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,4vw,4rem)}
+.cp-col{border-top:1px solid rgba(30,21,9,.55);border-bottom:1px solid rgba(30,21,9,.55);padding:1.3rem 0 1.4rem}
+.cp-col h3{font-family:var(--label);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin:0 0 1rem;color:#1e1509}
+.cp-col p{margin:0 0 .5rem;font-size:.95rem;line-height:1.55;color:#1e1509}
+.cp-col .cp-ul li{color:#1e1509;font-size:.92rem;padding:.22rem 0 .22rem 1.2rem}
+.cp-col .cp-ul li::before{top:.75rem}
+.cp-col .ph-field{color:#1e1509;border-color:rgba(30,21,9,.4)}
+@media (max-width:860px){.cp-2,.cp-3{grid-template-columns:1fr}.cp-2--rev .cp-img{order:0}.cp-img{aspect-ratio:4/3}}
