@@ -55,3 +55,10 @@
 .edu-banner__img[src*="edu-banner-barre"]{object-position:50% 52%}
 .edu-banner__img[src*="edu-banner-barre"]+.edu-banner__logo{text-shadow:0 2px 40px rgba(0,0,0,.45)}
 @media (max-width:700px){.edu-banner__img[src*="edu-banner-barre"]{object-position:40% 50%}}
+@media (min-width:701px){
+  .edu-banner__img[src*="edu-banner-barre"]+.edu-banner__logo{top:auto;bottom:7%;transform:none;left:clamp(1.5rem,4vw,4rem);right:auto;text-align:left;font-size:clamp(2.6rem,5.4vw,5.6rem)!important;text-shadow:0 2px 36px rgba(0,0,0,.55)}
+}
+@media (min-width:701px){
+  .edu-banner:has(.edu-banner__img[src*="edu-banner-barre"])::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(to top,rgba(20,14,8,.6),rgba(20,14,8,0));pointer-events:none}
+  .edu-banner__img[src*="edu-banner-barre"]+.edu-banner__logo{z-index:1}
+}
