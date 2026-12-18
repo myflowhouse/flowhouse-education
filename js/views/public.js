@@ -35,6 +35,10 @@ route('#/', () => {
     <p class="bb-outro">Dates, tuition and final hours will be announced. <a href="#/apply">Register your interest</a> and we\u2019ll write to you when the first cohorts open.</p>
   </div></section>
   ${FH.sampleManuals()}
+  <section class="bb-band bb-band--teal edu-strip"><div class="wrap">
+    <p class="bb-label">How every training works</p>
+    <ol class="edu-strip__g">${['Online lessons, in chapters','In-studio practical sessions','Observation and practice teaching','Written and practical assessment'].map((x,i)=>`<li><b>0${i+1}</b><span>${x}</span></li>`).join('')}</ol>
+  </div></section>
   ${FH.trainingRoom()}
   <section class="sec ffm" id="meet-flowformer"><div class="wrap">
     <div class="ffm__head"><p class="eyebrow">The equipment</p><h2 class="bb-h2">Meet the FlowFormer.</h2></div>
@@ -49,11 +53,6 @@ route('#/', () => {
       </ul>
     </div>
   </div></section>
-  <section class="bb-band bb-band--teal edu-strip"><div class="wrap">
-    <p class="bb-label">How every training works</p>
-    <ol class="edu-strip__g">${['Online lessons, in chapters','In-studio practical sessions','Observation and practice teaching','Written and practical assessment'].map((x,i)=>`<li><b>0${i+1}</b><span>${x}</span></li>`).join('')}</ol>
-  </div></section>
-
   <section class="bb-cta">
     <div class="bb-cta__t"><div>
       <h2 class="bb-h2">Your teaching career starts here.</h2>
