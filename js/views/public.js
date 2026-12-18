@@ -60,7 +60,7 @@ route('#/', () => {
       <p>Tell us about your practice and we\u2019ll be in touch when enrollment opens.</p>
       <div class="bb-cta__btns"><a class="btn btn--light" href="#/apply">Apply &amp; Enroll</a><a class="btn btn--light" href="#/faq">Questions</a><a class="btn btn--light" href="#/login">Student Login</a></div>
     </div></div>
-    <div class="bb-cta__img"><img src="img/photo/tezza-7995.jpg" alt="A client on the FlowFormer at Flowhouse" loading="lazy"></div>
+    <div class="bb-cta__img"><img src="img/photo/experience-hero-community.jpg" alt="Two Flowhouse instructors high-fiving in the studio" loading="lazy"></div>
   </section>`;
 });
 
