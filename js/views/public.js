@@ -14,12 +14,14 @@ route('#/', () => {
   <section class="edu-banner" aria-label="flowhouse education">
     <img src="img/photo/edu-banner-bw.jpg" alt="flowhouse education" class="edu-banner__img">
   </section>
-  <section class="sec edu-method"><div class="wrap edu-method__in">
-    <p class="eyebrow">Our philosophy</p>
-    <h1 class="bb-h2">The art, science &amp; practice of movement.</h1>
-    <p class="edu-method__lede">${esc(S.philosophy.lede)}</p>
-    <p>${esc(S.philosophy.paras[1])}</p>
-    <a href="#/philosophy" class="tlink">Read our philosophy \u2192</a>
+  <section class="sec sec--soft"><div class="wrap">
+    <div class="oh-head"><div><p class="eyebrow">Our educational philosophy</p><h1 class="bb-h2 mt-s">${esc(S.philosophy.lede)}</h1></div><a class="btn btn--ghost" href="#/philosophy">Our Philosophy</a></div>
+    <div class="values mt-l">${S.values.map(v=>`<div><h3>${v.k}</h3><p>${esc(v.d)}</p></div>`).join('')}</div>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <h2 class="bb-h2 center">What people say.</h2>
+    <div class="bb-people">${FH.reviews.map(r=>`<figure><div class="bb-circle"><img src="${esc(r.img)}" alt="A Flowhouse training group"></div>
+      <blockquote>\u201c${esc(r.q)}\u201d</blockquote><figcaption>${esc(r.name)}<span class="bb-rev__t">${esc(r.t)}</span></figcaption></figure>`).join('')}</div>
   </div></section>
   <section class="sec edu-tr edu-tr--blue" id="trainings"><div class="wrap">
     <div class="edu-tr__head"><h2 class="bb-h2">Find your training.</h2><p>Three instructor trainings, one standard. Each combines online lessons with in-studio practical sessions.</p></div>
@@ -33,9 +35,8 @@ route('#/', () => {
     </article>`;}).join('')}</div>
     <div class="edu-tr__cta"><a href="#/training" class="tlink">Compare the trainings \u2192</a><a href="#/apply" class="btn">Apply &amp; Enroll</a></div>
   </div></section>
-
   ${FH.sampleManuals()}
-
+  ${FH.trainingRoom()}
   <section class="sec ffm" id="meet-flowformer"><div class="wrap">
     <div class="ffm__head"><p class="eyebrow">The equipment</p><h2 class="bb-h2">Meet the FlowFormer.</h2></div>
     <figure class="ffm__img"><img src="img/photo/flowformer-product.jpg" alt="The FlowFormer reformer in side profile, with the flowhouse wordmark on the side rail"></figure>
@@ -48,29 +49,17 @@ route('#/', () => {
         <li><b>Straps</b><span>Overhead cable straps for long-lever upper-body work.</span></li>
       </ul>
     </div>
-  </div></section><!--/edu-top-->
-
+  </div></section>
   <section class="ffb" id="buy-flowformer"><div class="wrap ffb__in">
     <div class="ffb__txt"><p class="eyebrow">Bring it home</p><h2 class="bb-h2">Own a FlowFormer.</h2>
       <p>For studios, instructors and home practice. The same machine we teach on in Rehoboth Beach.</p>
       ${FH.flowformerShop && FH.flowformerShop.url ? `<a class="btn" href="${esc(FH.flowformerShop.url)}" target="_blank" rel="noopener">Shop the FlowFormer \u2197</a><p class="ffb__note">You\u2019ll be taken to the FlowFormer store to order.</p>` : `<span class="btn ffb__soon" aria-disabled="true">Shop at flowformers.com \u00b7 coming soon</span><p class="ffb__note">Ordering opens soon at flowformers.com.</p>`}
     </div>
     <div class="ffb__img"><img src="img/training/online-studio.jpg" alt="An instructor in a plank on a FlowFormer"></div>
-  </div></section>
-
-  
-
-  ${FH.trainingRoom()}
-
-  <section class="sec"><div class="wrap">
-    <h2 class="bb-h2 center">What people say.</h2>
-    <div class="bb-people">${FH.reviews.map(r=>`<figure><div class="bb-circle"><img src="${esc(r.img)}" alt="A Flowhouse training group"></div>
-      <blockquote>\u201c${esc(r.q)}\u201d</blockquote><figcaption>${esc(r.name)}<span class="bb-rev__t">${esc(r.t)}</span></figcaption></figure>`).join('')}</div>
-  </div></section>
-
-  <section class="sec sec--soft"><div class="wrap">
-    <div class="oh-head"><div><p class="eyebrow">Our educational philosophy</p><h2 class="bb-h2 mt-s">${esc(S.philosophy.lede)}</h2></div><a class="btn btn--ghost" href="#/philosophy">Our Philosophy</a></div>
-    <div class="values mt-l">${S.values.map(v=>`<div><h3>${v.k}</h3><p>${esc(v.d)}</p></div>`).join('')}</div>
+  </div></section><!--/edu-top-->
+  <section class="bb-band bb-band--teal edu-strip"><div class="wrap">
+    <p class="bb-label">How every training works</p>
+    <ol class="edu-strip__g">${['Online lessons, in chapters','In-studio practical sessions','Observation and practice teaching','Written and practical assessment'].map((x,i)=>`<li><b>0${i+1}</b><span>${x}</span></li>`).join('')}</ol>
   </div></section>
 
   <section class="bb-cta">

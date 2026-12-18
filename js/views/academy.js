@@ -128,7 +128,7 @@ const wrapRoute=(pat, fn)=>{ const r=FH.routes.find(x=>x.rx.test(pat)); if(r){ c
 wrapRoute('#/', (orig,p,path) => { const h=orig(p,path); const k=h.indexOf('<!--/edu-top-->'); const i=k>-1?k+15:h.indexOf('</section>')+10;
   const pillars=`<section class="pillars4"><div class="wrap"><p class="manifesto">An exclusive, modern movement academy. <span>Built for the whole of a teaching career, not a single weekend.</span></p>
    <div class="p4">${FH.SECTIONS.map((s,k)=>`<a class="p4__i" href="${s.links[0][0]}"><figure class="bwh"><img src="${s.img}" alt="" loading="lazy"></figure><span class="p4__n">${pad(k+1)}</span><p class="p4__t">${s.t}</p><p class="small muted">${s.line}</p><ul>${s.links.map(([,t])=>`<li>${t}</li>`).join('')}</ul></a>`).join('')}</div></div></section>`;
-  return h.slice(0,i)+pillars+FH.todayStrip()+h.slice(i); });
+  return h.slice(0,i)+FH.todayStrip()+h.slice(i); });
 
 /* ---------- sign in ---------- */
 wrapRoute('#/login', () => { FH._title='Sign in'; const next=FH.query().next||'#/teacher-room';
