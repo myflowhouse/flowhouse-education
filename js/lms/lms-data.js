@@ -139,16 +139,16 @@ A.seedPrograms = () => {
       {id:'q-pr', kind:'practical', note:'Practical exam: a full 45-minute class with live participants and music'},
       {id:'q-ap', kind:'approval', note:'Lead trainer sign-off'}],
     modules:[
-      mod(fb,'orientation','img/modules/fb-orientation.jpg?v=1', certMod([1]), {intro:certIntro(1)}),
-      mod(fb,'m01','img/modules/fb-m01.jpg?v=1', [...certMod([2]).filter(l=>!/neutral/i.test(l.title)), A.fbRyDraft()], {intro:certIntro(2)}),
-      mod(fb,'m02','img/modules/fb-m02.jpg?v=1', certMod([3]), {intro:certIntro(3)}),
-      mod(fb,'m03','img/modules/fb-m03.jpg?v=1', [...certMod([2]).filter(l=>/neutral/i.test(l.title)), ...certMod([4])], {intro:certIntro(4)}),
-      mod(fb,'m04','img/modules/fb-m04.jpg?v=1', certMod([5]), {intro:certIntro(5)}),
-      mod(fb,'m05','img/modules/fb-m05.jpg?v=1', certMod([6]), {intro:certIntro(6)}),
-      mod(fb,'m06','img/modules/fb-m06.jpg?v=1', certMod([7]), {intro:certIntro(7)}),
-      mod(fb,'m07','img/modules/fb-m07.jpg?v=1', certMod([8]), {intro:certIntro(8)}),
-      mod(fb,'m08','img/modules/fb-m08.jpg?v=1', certMod([9]), {intro:certIntro(9)}),
-      mod(fb,'m09','img/modules/fb-m09.jpg?v=1', certMod([10,11,12]), {intro:[certIntro(10),certIntro(11),certIntro(12)].filter(Boolean).join(' ')})
+      mod(fb,'orientation','img/modules/fb-orientation.jpg?v=2', certMod([1]), {intro:certIntro(1)}),
+      mod(fb,'m01','img/modules/fb-m01.jpg?v=2', [...certMod([2]).filter(l=>!/neutral/i.test(l.title)), A.fbRyDraft()], {intro:certIntro(2)}),
+      mod(fb,'m02','img/modules/fb-m02.jpg?v=2', certMod([3]), {intro:certIntro(3)}),
+      mod(fb,'m03','img/modules/fb-m03.jpg?v=2', [...certMod([2]).filter(l=>/neutral/i.test(l.title)), ...certMod([4])], {intro:certIntro(4)}),
+      mod(fb,'m04','img/modules/fb-m04.jpg?v=2', certMod([5]), {intro:certIntro(5)}),
+      mod(fb,'m05','img/modules/fb-m05.jpg?v=2', certMod([6]), {intro:certIntro(6)}),
+      mod(fb,'m06','img/modules/fb-m06.jpg?v=2', certMod([7]), {intro:certIntro(7)}),
+      mod(fb,'m07','img/modules/fb-m07.jpg?v=2', certMod([8]), {intro:certIntro(8)}),
+      mod(fb,'m08','img/modules/fb-m08.jpg?v=2', certMod([9]), {intro:certIntro(9)}),
+      mod(fb,'m09','img/modules/fb-m09.jpg?v=2', certMod([10,11,12]), {intro:[certIntro(10),certIntro(11),certIntro(12)].filter(Boolean).join(' ')})
     ]};
   const yAsg = (id, title, prompt) => ({id:'L-'+id, title, type:'assignment', min:30, src:{kind:'custom'}, status:'published', body:'', assignment:{title, prompt, required:true}});
   const RY = {id:ry, name:'Reformer Yin', full:'Reformer Yin Teacher Training', kind:'training', status:'published',
@@ -205,7 +205,7 @@ A.init = () => {
       if (A.get('seed',0) < 5) { /* v5: new flowbarre module covers + Reformer Yin draft lesson in Module 01 */
         const fbp = old.find(p=>p.id==='flowbarre');
         if (fbp) (fbp.modules||[]).forEach(m => {
-          if (A.FB_OLD_COVERS[m.key] && m.cover === A.FB_OLD_COVERS[m.key]) m.cover = 'img/modules/fb-'+m.key+'.jpg?v=1';
+          if (A.FB_OLD_COVERS[m.key] && m.cover === A.FB_OLD_COVERS[m.key]) m.cover = 'img/modules/fb-'+m.key+'.jpg?v=2';
           if (m.key==='m01' && !(m.lessons||[]).some(l=>l.id==='L-fb-ry-1.1')) (m.lessons = m.lessons||[]).push(A.fbRyDraft());
         });
       }
