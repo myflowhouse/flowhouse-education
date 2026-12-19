@@ -62,18 +62,6 @@
   .edu-banner:has(.edu-banner__img[src*="edu-banner-barre"])::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(to top,rgba(20,14,8,.6),rgba(20,14,8,0));pointer-events:none}
   .edu-banner__img[src*="edu-banner-barre"]+.edu-banner__logo{z-index:1}
 }
-/* Find your training: blend with the warm dark page */
-html body #trainings.bb-band--forest{background:#3d2e29;color:#f2e7d4}
-html body #trainings .bb-h2,html body #trainings>.wrap>p{color:#f2e7d4!important}
-html body #trainings .bb-intro{color:rgba(242,231,212,.78)!important;max-width:58ch}
-html body #trainings .bb-cards{gap:1.5rem}
-html body #trainings .bb-card{background:rgba(30,21,9,.35);border:1px solid rgba(242,231,212,.14);border-radius:10px;padding:clamp(1.6rem,3vw,2.4rem)}
-html body #trainings .bb-card h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:1.9rem;letter-spacing:-.01em;color:#f2e7d4!important}
-html body #trainings .bb-card>p{color:rgba(242,231,212,.65)!important}
-html body #trainings .bb-card a{color:#f2e7d4!important;border-color:rgba(242,231,212,.14)!important}
-html body #trainings .bb-card a:hover{color:#fff!important}
-html body #trainings>.wrap>p a{color:#f2e7d4!important;border-color:#f2e7d4!important}
-html body #trainings>.wrap>p.bb-outro{color:rgba(242,231,212,.7)!important}
 
 /* ---- Course page, Barre Body-style layout (Dec 2026) ---- */
 .cp-2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:start}
@@ -103,3 +91,36 @@ html body #trainings>.wrap>p.bb-outro{color:rgba(242,231,212,.7)!important}
 .cp-col .ph-field{color:#1e1509;border-color:rgba(30,21,9,.4)}
 @media (max-width:860px){.cp-2,.cp-3{grid-template-columns:1fr}.cp-2--rev .cp-img{order:0}.cp-img{aspect-ratio:4/3}}
 .cover .h-hero{color:#f2e7d4!important;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+
+/* Dec 19: sliding line under the logo + flowhouserb.com style floating menu */
+.rbm{overflow:hidden;height:34px;display:flex;align-items:center;border-top:1px solid rgba(242,231,212,.08)}
+.rbm__t{display:flex;width:max-content;animation:rbmMarq 42s linear infinite}
+.rbm__s{display:flex;align-items:center;flex:none}
+.rbm span{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:1.06rem;line-height:1;color:rgba(242,231,212,.86);padding:0 1.1em;white-space:nowrap}
+.rbm i{font-style:normal;color:rgba(242,231,212,.45);font-size:.9rem}
+@keyframes rbmMarq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.rbm__t{animation:none}}
+@media (min-width:1101px){
+  .hdr--rb .rbn__l{gap:4px}
+  .hdr--rb .rbn__l .rbn__a,.hdr--rb .rbn__in{background:rgba(242,231,212,.07);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .hdr--rb .rbn__l .rbn__a:hover,.hdr--rb .rbn__l .rbn__a.is-cur,.hdr--rb .rbn__l .rbn__a[aria-expanded=true],.hdr--rb .rbn__in:hover{background:rgba(242,231,212,.16)}
+}
+/* homepage: transparent over the photo */
+html body .hdr--rb.hdr--float{background:transparent!important;border-bottom-color:transparent!important;transition:background .35s ease,border-color .35s ease}
+html body .hdr--rb.hdr--float.is-solid{background:rgba(30,21,9,.88)!important;-webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important;border-bottom-color:rgba(242,231,212,.08)!important}
+.hdr--float .rbm{border-top-color:transparent}
+.hdr--float.is-solid .rbm{border-top-color:rgba(242,231,212,.08)}
+@media (min-width:1101px){
+  .hdr--float:not(.is-solid) .rbn__l .rbn__a,.hdr--float:not(.is-solid) .rbn__in{background:rgba(30,21,9,.5)}
+  .hdr--float:not(.is-solid) .rbn__l .rbn__a:hover,.hdr--float:not(.is-solid) .rbn__in:hover{background:rgba(30,21,9,.7)}
+  .hdr--float:not(.is-solid) .rbn__pill{background:rgba(30,21,9,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .hdr--float:not(.is-solid) .rbn__ic{background:rgba(30,21,9,.5)}
+}
+.hdr--float ~ .edu-banner{margin-top:-106px}
+.hdr--float ~ .edu-banner .edu-banner__img{height:calc(100svh - 34px)!important;max-height:none!important}
+.hdr--float ~ .edu-banner::before{content:"";position:absolute;inset:0 0 auto;height:170px;background:linear-gradient(180deg,rgba(20,13,5,.55),transparent);z-index:1;pointer-events:none}
+@media (max-width:1100px){
+  .hdr--float ~ .edu-banner{margin-top:-96px}
+  .rbm{height:30px}.rbm span{font-size:.95rem}
+}
+@media (max-width:700px){.hdr--float ~ .edu-banner .edu-banner__img{height:auto!important}}

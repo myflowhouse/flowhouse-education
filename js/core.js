@@ -253,7 +253,7 @@ FH.gate = (perm, route) => {
 FH.routes = [];
 FH.route = (pattern, fn) => { const keys=[]; const rx=new RegExp('^'+pattern.replace(/:(\w+)/g,(_,k)=>{keys.push(k);return '([^/?]+)';})+'(?:\\?.*)?$'); FH.routes.push({rx,keys,fn}); };
 FH.query = () => { const q=(location.hash.split('?')[1]||''); return Object.fromEntries(new URLSearchParams(q)); };
-FH.flags = FH.flags || {room:false}; // The Teacher's Room is hidden for now. Set room:true to bring it back.
+FH.flags = FH.flags || {room:false, masterclasses:false}; /* masterclasses: hidden for now, set true to bring the page back */ // The Teacher's Room is hidden for now. Set room:true to bring it back.
 FH.render = () => {
   if (!FH.flags.room && /^#\/(room|teachers-room)(\/|\?|$)/.test(location.hash)) { location.replace('#/'); return; }
   const hash = location.hash || '#/';

@@ -40,7 +40,7 @@ FH.render = () => { const re=FH._keepScroll; _render(); const a=FH.$('#app'); if
 
 /* ---------- navigation ---------- */
 FH.SECTIONS = [
-  {id:'academy', t:'The Academy', line:'The study of movement. The art of teaching.', img:'img/bw/tezza-3712.jpg', links:[['#/training','Teacher Trainings','FlowFormer, flowbarre and Reformer Yin'],['#/masterclasses','Masterclasses','Single-subject study'],['#/philosophy','Our Method','How Flowhouse teaches'],['#/educators','Our Educators','The people behind the method']]},
+  {id:'academy', t:'The Academy', line:'The study of movement. The art of teaching.', img:'img/bw/tezza-3712.jpg', links:[['#/training','Teacher Trainings','FlowFormer, flowbarre and Reformer Yin'],['#/philosophy','Our Method','How Flowhouse teaches'],['#/educators','Our Educators','The people behind the method']]},
   {id:'library', t:'The Library', line:'For the endlessly curious instructor.', img:'img/bw/tezza-7619.jpg', links:[['#/index','Movement Index','Every exercise, searchable'],['#/anatomy-lab','Anatomy Lab','Explore the body, muscle by muscle'],['#/sound-room','The Sound Room','Music, tempo and musicality'],['#/reading-room','The Reading Room','Books, research and letters']]},
   {id:'teacher', t:'The Teacher Room', line:'Beyond the choreography.', img:'img/bw/tezza-4228.jpg', links:[['#/teacher-room','My Education','Your dashboard'],['#/build','Build Your Flow','The class sequencing studio'],['#/sequences','The Sequence Library','Saved and sample classes'],['#/notebook','The Notebook','Your private journal'],['#/study','The Study Room','Flashcards, quizzes and exams'],['#/passport','Instructor Passport','Your educational record']]},
   {id:'collective', t:'The Collective', line:'Never stop being a student.', img:'img/bw/team-hero-2026.jpg', links:[['#/collective','Community','Discussions and challenges'],['#/collective/mentorship','Mentorship','Learn alongside a mentor'],['#/collective/events','Events','Workshops and retreats'],['#/collective/directory','Instructor Directory','Flowhouse-trained instructors']]}
@@ -49,16 +49,15 @@ const secOf=(path)=>FH.SECTIONS.find(s=>s.links.some(([h])=>path===h||(h!=='#/co
 FH.NAV_TT = [
   {h:'Instructor Trainings', l:[['#/flowformer','FlowFormer'],['#/flowbarre','flowbarre \u00b7 100-hour certification'],['#/reformer-yin','Reformer Yin'],['#/training','Compare trainings \u2192']]},
   {h:'Sample Manuals', l:[['downloads/flowhouse-flowformer-sample-manual.pdf','FlowFormer sample','dl'],['downloads/flowhouse-flowbarre-sample-manual.pdf','flowbarre sample','dl'],['downloads/flowhouse-reformer-yin-sample-manual.pdf','Reformer Yin sample','dl']]},
-  {h:'Continuing Education', l:[['#/masterclasses','Masterclasses']]},
   {h:'About the Training', l:[['#/educators','Our Educators'],['#/faq','Questions']]}
 ];
 FH.header = (route) => {
   const signed = FH.state.role!=='visitor';
   const acc = signed?['#/portal','My Courses']:['#/login','Sign in'];
   const ttCur = /^#\/(training|flowformer|flowbarre|reformer-yin|masterclasses)/.test(route);
-  const big = [['#/flowformer','FlowFormer'],['#/flowbarre','flowbarre'],['#/reformer-yin','Reformer Yin'],['#/training','Compare trainings'],['#/masterclasses','Masterclasses'],['#/philosophy','Our Philosophy'],['#/online-studio','Online Studio'],['#/educators','Our Educators'],['#/faq','Questions']];
+  const big = [['#/flowformer','FlowFormer'],['#/flowbarre','flowbarre'],['#/reformer-yin','Reformer Yin'],['#/training','Compare trainings'],['#/philosophy','Our Philosophy'],['#/online-studio','Online Studio'],['#/educators','Our Educators'],['#/faq','Questions']];
   return `<div class="proto-bar">Working preview. Sign-in, payments and records are not connected to a backend yet. <a href="#/system">What works today</a></div>
-  <header class="hdr hdr--ac hdr--rb"><div class="hdr__row rbn">
+  <header class="hdr hdr--ac hdr--rb${(route==='#/'||route==='')?' hdr--float':''}"><div class="hdr__row rbn">
     <nav class="rbn__l" aria-label="Primary"><button type="button" class="rbn__a hdr__mb ${ttCur?'is-cur':''}" data-act="mega" data-m="training" aria-expanded="false" aria-controls="mega-training">Teacher Training</button><a class="rbn__a ${route==='#/philosophy'?'is-cur':''}" href="#/philosophy">Our Philosophy</a><a class="rbn__a ${route==='#/online-studio'?'is-cur':''}" href="#/online-studio">Online Studio</a><a class="rbn__a ${route==='#/faq'?'is-cur':''}" href="#/faq">Questions</a></nav>
     <a href="#/" class="lockup rbn__logo" aria-label="flowhouse education home">flowhouse <em>education</em><span class="dot">.</span></a>
     <div class="rbn__r">
@@ -67,6 +66,7 @@ FH.header = (route) => {
       <a class="rbn__pill" href="#/apply">Apply <span aria-hidden="true">+</span></a>
       <button class="rbn__menu" data-act="drawer" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
     </div></div>
+    <div class="rbm" aria-label="The art and science of movement"><div class="rbm__t" aria-hidden="true">${(()=>{const set='<div class="rbm__s">'+Array(6).fill('<span>The art and science of movement</span><i>&middot;</i>').join('')+'</div>';return set+set;})()}</div></div>
     <div class="mega mega--tt" id="mega-training" data-open="false"><div class="mega__in">
       <div class="mega__cols">${FH.NAV_TT.map(c=>`<div><h4>${c.h}</h4><ul>${c.l.map(([u,t,x])=>`<li><a href="${u}"${x==='dl'?' download':''}>${t}</a></li>`).join('')}</ul></div>`).join('')}</div>
       <div class="mega__foot"><span>New to teaching? <a href="#/training" style="text-transform:none;letter-spacing:0;font-weight:400;text-decoration:underline">Start here</a></span><a href="#/apply">Apply &amp; Enroll</a></div>
@@ -351,7 +351,7 @@ route('#/reading-room', (p, path) => { FH._title='The Reading Room'; const R=FH.
 });
 
 /* ---------- THE ACADEMY ---------- */
-route('#/masterclasses', (p, path) => { FH._title='Masterclasses';
+route('#/masterclasses', (p, path) => { if (!FH.flags.masterclasses) { location.replace('#/training'); return ''; } FH._title='Masterclasses';
   return FH.hub(path,'academy', FH.mast('The Academy · 02','Master<span class="it">classes</span><span class="dot">.</span>','Continuing study for qualified instructors. Single subjects, taught in depth.')+
    `<div class="wrap"><div class="mcl">${FH.masterclasses.map((m,i)=>`<article class="mcl__i"><span class="mcl__n">${pad(i+1)}</span><div><p class="eyebrow">${esc(m.fmt)}</p><p class="mcl__t">${esc(m.t)}</p><p class="muted mt-s">${esc(m.d)}</p></div>${tag('proposed','Topic, dates and tuition to be confirmed')}</article>`).join('')}</div>
    <p class="small muted mt">Add masterclasses to FH.masterclasses in js/data/academy.js.</p></div>`);
@@ -430,3 +430,6 @@ FH.sampleManualList = [
 ];
 FH.sampleManuals = (opts={}) => `<section class="smp ${opts.cls||''}"><div class="wrap"><div class="smp__h"><div><p class="eyebrow">Before you apply</p><h2 class="bb-h2 mt-s">Read a sample manual.</h2></div><p class="small muted" style="max-width:40ch">A few real pages from each training manual, free to download. See how we teach before you decide.</p></div>
   <div class="smp__g">${FH.sampleManualList.map(m=>`<a class="smp__c" href="downloads/flowhouse-${m.id}-sample-manual.pdf" download><figure><img src="img/training/sample-${m.id}.jpg" alt="Cover of the ${FH.esc(m.t)} manual" loading="lazy"></figure><div><p class="eyebrow">Sample edition \u00b7 ${m.n} pages \u00b7 PDF</p><h3 class="smp__t">${FH.esc(m.t)}</h3><p class="small muted">${FH.esc(m.d)}</p><span class="tlink smp__dl">Download the sample \u2193</span></div></a>`).join('')}</div></div></section>`;
+
+/* header floats over the homepage banner, turns solid on scroll */
+if (!FH._rbmScroll) { FH._rbmScroll = true; const f = () => { const h = document.querySelector('.hdr--float'); if (h) h.classList.toggle('is-solid', window.scrollY > 40); }; window.addEventListener('scroll', f, {passive:true}); }

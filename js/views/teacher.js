@@ -339,7 +339,7 @@ route('#/passport', (p, path) => { const g=need(path); if(g!==null) return g; FH
     <section class="pps"><h2 class="pps__t">Trainings</h2>${COURSES.map(id=>`<div class="ppr"><span>${esc(FH.courses[id].name)}</span><small>${st(id)}</small></div>`).join('')}</section>
     <section class="pps"><h2 class="pps__t">Certificates</h2><p class="dempty">None issued yet.</p><p class="xs muted">Certificates are issued by Flowhouse after your final assessment. No accreditation or continuing-education credit is claimed.</p></section>
     <section class="pps"><h2 class="pps__t">Specialty qualifications</h2>${FH.phBox('Specialties will be defined by Flowhouse')}</section>
-    <section class="pps"><h2 class="pps__t">Continuing education</h2><p class="dempty">No masterclasses yet.</p><a class="xs tlink" href="#/masterclasses">Masterclasses</a></section>
+    <section class="pps"><h2 class="pps__t">Continuing education</h2><p class="dempty">Nothing yet.</p></section>
     <section class="pps"><h2 class="pps__t">Practice teaching hours</h2><div class="hrs">${KINDS.map(k=>`<div><b class="tnum">${hoursBy(k)}</b><span>${k}</span></div>`).join('')}</div><p class="xs muted mt-s">Logged by you. Trainer sign-off needs student records.</p></section>
     <section class="pps pps--wide"><h2 class="pps__t">Milestones</h2><ol class="marks">${marks.map(([t,ok],i)=>`<li class="${ok?'is-on':''}"><span class="tnum">${pad(i+1)}</span><p>${t}</p><small>${ok?'Reached':'—'}</small></li>`).join('')}</ol></section>
    </div>
