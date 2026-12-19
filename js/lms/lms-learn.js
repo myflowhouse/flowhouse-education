@@ -128,10 +128,10 @@ const paras = (blocks) => (blocks||[]).map(b => `<section class="ac-read__b">${b
 const custom = (t) => { if (!t) return ''; return String(t).split(/\n{2,}/).map(b => { b = b.trim(); if (/^#{1,3}\s/.test(b)) return `<h2>${esc(b.replace(/^#+\s/,''))}</h2>`; if (/^[-*]\s/m.test(b)) return `<ul>${b.split(/\n/).map(x=>`<li>${esc(x.replace(/^[-*]\s/,''))}</li>`).join('')}</ul>`; return `<p>${esc(b).replace(/\n/g,'<br>')}</p>`; }).join(''); };
 A.renderBody = (p, l) => {
   const s = l.src || {}; let h = '', obj = [], checks = [], quiz = null;
-  if (s.kind==='topic') { const t = FH.topics[s.ref] || {}; obj = t.obj||[]; checks = t.checks||[]; if (t.lede) h += `<p class="ac-read__lede">${esc(t.lede)}</p>`; h += paras(t.blocks);
+  if (s.kind==='topic') { const t = FH.topics[s.ref] || {}; obj = t.obj||[]; checks = t.checks||[]; if (t.lede) h += `<p class="ac-read__lede">${esc(t.lede)}</p>`; h += (A.editorial && A.editorialFor(t.src)) ? A.editorial(t.blocks) : paras(t.blocks);
     if (t.page) h += `<p class="ac-src">From the ${esc(((FH.courses[t.src==='ff'?'flowformer':t.src==='ry'?'reformer-yin':'flowbarre'])||{}).manualName||'manual')}, ${esc(t.code||'')} p. ${t.page}</p>`; }
   else if (s.kind==='proposed') { const t = (FH.proposedLessons||{})[s.ref] || {}; obj = t.obj||[]; h += `<p class="ac-flag">Proposed draft written for this platform. Not yet approved by Flowhouse.</p>` + paras(t.blocks); }
-  else if (s.kind==='cert') { const t = (FH.cert.byId||{})[s.ref] || {}; obj = t.obj||[]; h += (t.b||[]).map(b => `<section class="ac-read__b"><h2>${esc(b[0])}</h2>${b.slice(1).map(x=>`<p>${esc(x)}</p>`).join('')}</section>`).join('');
+  else if (s.kind==='cert') { const t = (FH.cert.byId||{})[s.ref] || {}; obj = t.obj||[]; h += A.editorial ? A.editorial((t.b||[]).map((b,bi) => ({h:b[0], p:b.slice(1).map((x,xi)=>({k:bi===0&&xi===0?'lead':'p', t:x}))})), {clean:true}) : (t.b||[]).map(b => `<section class="ac-read__b"><h2>${esc(b[0])}</h2>${b.slice(1).map(x=>`<p>${esc(x)}</p>`).join('')}</section>`).join('');
     if (t.take && t.take.length) h += `<aside class="ac-take"><h3>Key takeaways</h3><ul>${t.take.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></aside>`;
     if (t.refs && t.refs.length) h += `<p class="ac-src">Manual references: ${esc(t.refs.join(', '))}</p>`;
     if (t.kc && t.kc.length) quiz = t.kc; }
