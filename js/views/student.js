@@ -63,11 +63,11 @@ over('#/portal', (p, path) => { const g=G(path); if(g!==null) return g; FH._titl
       const r = FH.cs.get(); const L = FH.cert.lessons || [];
       const done = L.filter(l => r.done[l.id] || ((r.credits||{}).mods||{})[l.mod.n]).length;
       const nx = L.find(l => !(r.done[l.id] || ((r.credits||{}).mods||{})[l.mod.n]));
-      cards.push(courseCard({img:'img/training/photo-2.jpg', alt:'The founding flowbarre cohort at the barre', title:'flowbarre 100-hour certification', sub:'Certification · '+FH.cert.modules.length+' modules', d:done, n:L.length, href:'#/cert', nextHref: done ? (nx?'#/cert/l/'+nx.id:'#/cert') : '#/cert'}));
+      cards.push(courseCard({img:'img/covers/flowbarre.jpg', alt:'Legs in a turned-out plié at the barre', title:'flowbarre 100-hour certification', sub:'Certification · '+FH.cert.modules.length+' modules', d:done, n:L.length, href:'#/cert', nextHref: done ? (nx?'#/cert/l/'+nx.id:'#/cert') : '#/cert'}));
     }
     [['flowformer','FlowFormer Instructor Training'],['reformer-yin','Reformer Yin Teacher Training']].forEach(([id,title]) => {
       const C = FH.courses[id]; if (!C) return; const pr = FH.prog.pct(id);
-      const CI={flowformer:['img/photo/tezza-4228.jpg','A class working on the FlowFormers at Flowhouse'],'reformer-yin':['img/photo/workout-hero.jpg','A slow, supported stretch on the FlowFormer']}[id]||[D(id).img||'',D(id).imgAlt||''];
+      const CI={flowformer:['img/covers/flowformer.jpg','Legs extended in a strap on the FlowFormer'],'reformer-yin':['img/covers/reformer-yin.jpg','A slow forward fold on the FlowFormer carriage']}[id]||[D(id).img||'',D(id).imgAlt||''];
       cards.push(courseCard({img:CI[0], alt:CI[1], title, sub:'Instructor training · '+C.lessons.length+' lessons', d:pr.d, n:pr.n, href:'#/course/'+id}));
     });
   }
