@@ -11,7 +11,7 @@ window.FH = window.FH || {};
 (function(FH){
 'use strict';
 const A = FH.A = {};
-const SEED = 4;
+const SEED = 5;
 const LS = (() => { try { const t='__fha'; localStorage.setItem(t,'1'); localStorage.removeItem(t); return localStorage; } catch(e){ return null; } })();
 const mem = {};
 A.get = (k, d) => { try { if (LS) { const v = LS.getItem('fhe:lms.'+k); return v==null ? d : JSON.parse(v); } } catch(e){} return k in mem ? JSON.parse(JSON.stringify(mem[k])) : d; };
@@ -139,16 +139,16 @@ A.seedPrograms = () => {
       {id:'q-pr', kind:'practical', note:'Practical exam: a full 45-minute class with live participants and music'},
       {id:'q-ap', kind:'approval', note:'Lead trainer sign-off'}],
     modules:[
-      mod(fb,'orientation','img/photo/studio-real-pendants.jpg', certMod([1]), {intro:certIntro(1)}),
-      mod(fb,'m01','img/photo/tezza-1149.jpg', certMod([2]).filter(l=>!/neutral/i.test(l.title)), {intro:certIntro(2)}),
-      mod(fb,'m02','img/training/photo-5.jpg', certMod([3]), {intro:certIntro(3)}),
-      mod(fb,'m03','img/photo/tezza-5511.jpg', [...certMod([2]).filter(l=>/neutral/i.test(l.title)), ...certMod([4])], {intro:certIntro(4)}),
-      mod(fb,'m04','img/photo/tezza-3712.jpg', certMod([5]), {intro:certIntro(5)}),
-      mod(fb,'m05','img/training/clip-4.jpg', certMod([6]), {intro:certIntro(6)}),
-      mod(fb,'m06','img/training/clip-5.jpg', certMod([7]), {intro:certIntro(7)}),
-      mod(fb,'m07','img/photo/class-menu-hero.jpg', certMod([8]), {intro:certIntro(8)}),
-      mod(fb,'m08','img/photo/popup-community.jpg', certMod([9]), {intro:certIntro(9)}),
-      mod(fb,'m09','img/training/photo-2.jpg', certMod([10,11,12]), {intro:[certIntro(10),certIntro(11),certIntro(12)].filter(Boolean).join(' ')})
+      mod(fb,'orientation','img/modules/fb-orientation.jpg?v=1', certMod([1]), {intro:certIntro(1)}),
+      mod(fb,'m01','img/modules/fb-m01.jpg?v=1', [...certMod([2]).filter(l=>!/neutral/i.test(l.title)), A.fbRyDraft()], {intro:certIntro(2)}),
+      mod(fb,'m02','img/modules/fb-m02.jpg?v=1', certMod([3]), {intro:certIntro(3)}),
+      mod(fb,'m03','img/modules/fb-m03.jpg?v=1', [...certMod([2]).filter(l=>/neutral/i.test(l.title)), ...certMod([4])], {intro:certIntro(4)}),
+      mod(fb,'m04','img/modules/fb-m04.jpg?v=1', certMod([5]), {intro:certIntro(5)}),
+      mod(fb,'m05','img/modules/fb-m05.jpg?v=1', certMod([6]), {intro:certIntro(6)}),
+      mod(fb,'m06','img/modules/fb-m06.jpg?v=1', certMod([7]), {intro:certIntro(7)}),
+      mod(fb,'m07','img/modules/fb-m07.jpg?v=1', certMod([8]), {intro:certIntro(8)}),
+      mod(fb,'m08','img/modules/fb-m08.jpg?v=1', certMod([9]), {intro:certIntro(9)}),
+      mod(fb,'m09','img/modules/fb-m09.jpg?v=1', certMod([10,11,12]), {intro:[certIntro(10),certIntro(11),certIntro(12)].filter(Boolean).join(' ')})
     ]};
   const yAsg = (id, title, prompt) => ({id:'L-'+id, title, type:'assignment', min:30, src:{kind:'custom'}, status:'published', body:'', assignment:{title, prompt, required:true}});
   const RY = {id:ry, name:'Reformer Yin', full:'Reformer Yin Teacher Training', kind:'training', status:'published',
@@ -190,6 +190,9 @@ A.seedPrograms = () => {
   [FF,FB,RY].forEach(p => p.modules.forEach(m => { if (!m.lessons.length) m.status='published'; }));
   return [FB, FF, RY, FS];
 };
+/* draft: a Reformer Yin lesson added to flowbarre Module 01 (reads from the Reformer Yin manual) */
+A.fbRyDraft = () => ({id:'L-fb-ry-1.1', title:'What is Reformer Yin', type:'reading', min:5, src:{kind:'topic', ref:'ry-1.1-what-is-reformer-yin'}, status:'draft', note:'Draft. Reading taken from the Reformer Yin manual (1.1). Not yet published to flowbarre students.'});
+A.FB_OLD_COVERS = {"orientation": "img/photo/studio-real-pendants.jpg", "m01": "img/photo/tezza-1149.jpg", "m02": "img/training/photo-5.jpg", "m03": "img/photo/tezza-5511.jpg", "m04": "img/photo/tezza-3712.jpg", "m05": "img/training/clip-4.jpg", "m06": "img/training/clip-5.jpg", "m07": "img/photo/class-menu-hero.jpg", "m08": "img/photo/popup-community.jpg", "m09": "img/training/photo-2.jpg"};
 A.seedEducators = () => (FH.site.faculty||[]).map((f,i) => ({id: i===0?'sam':/kayla/i.test(f.name)?'kayla':A.slug(f.name), name:f.name, role:f.role, email:''}));
 A.slug = FH.slug || ((s)=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-'));
 
@@ -198,7 +201,15 @@ A.init = () => {
   if (A.get('seed', 0) !== SEED || !A.get('programs', null)) {
     const old = A.get('programs', null);
     if (!old || A.get('seed',0) < 4) { A.set('programs', A.seedPrograms()); A.set('shared', []); }
-    else { /* keep educator edits; only add programs that are missing */ const seed = A.seedPrograms(); seed.forEach(s => { if (!old.find(p=>p.id===s.id)) old.push(s); }); A.set('programs', old); }
+    else { /* keep educator edits; only add programs that are missing */
+      if (A.get('seed',0) < 5) { /* v5: new flowbarre module covers + Reformer Yin draft lesson in Module 01 */
+        const fbp = old.find(p=>p.id==='flowbarre');
+        if (fbp) (fbp.modules||[]).forEach(m => {
+          if (A.FB_OLD_COVERS[m.key] && m.cover === A.FB_OLD_COVERS[m.key]) m.cover = 'img/modules/fb-'+m.key+'.jpg?v=1';
+          if (m.key==='m01' && !(m.lessons||[]).some(l=>l.id==='L-fb-ry-1.1')) (m.lessons = m.lessons||[]).push(A.fbRyDraft());
+        });
+      }
+      const seed = A.seedPrograms(); seed.forEach(s => { if (!old.find(p=>p.id===s.id)) old.push(s); }); A.set('programs', old); }
     if (!A.get('educators', null)) A.set('educators', A.seedEducators());
     if (!A.get('students', null)) A.set('students', [{id:'me', name:'You (this browser)', email:''}]);
     const me = A.rec('me'); if (!Object.keys(me.enroll).length) { me.enroll = {flowbarre:{cohort:'fb-founding', status:'active'}, flowformer:{cohort:'ff-next', status:'active'}, 'reformer-yin':{cohort:'ry-next', status:'active'}}; }
