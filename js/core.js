@@ -262,7 +262,7 @@ FH.render = () => {
   for (const r of FH.routes) { const m = path.match(r.rx); if (m) { const p={}; r.keys.forEach((k,i)=>p[k]=decodeURIComponent(m[i+1])); html = r.fn(p, path); break; } }
   if (html === '') return; // redirected
   if (html == null) html = FH.page404();
-  const isPortal = /^#\/(portal|course|lesson|library|ex|anatomy\/|muscle|room|admin|cert)/.test(path);
+  const isPortal = /^#\/(learn|portal|course|lesson|library|ex|anatomy\/|muscle|room|admin|cert)/.test(path);
   document.documentElement.dataset.area = isPortal ? 'learn' : 'site'; // learn = cream reading theme (css/learn.css)
   $('#app').innerHTML = FH.header(path) + html + (isPortal ? '' : FH.footer());
   document.title = (FH._title ? FH._title + ' · ' : '') + 'flowhouse education.';

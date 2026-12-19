@@ -3,7 +3,7 @@
    and a My Courses page with one card per course. Admin pages keep the admin sidebar. */
 (function(FH){
 const {esc, route} = FH;
-const LEARN = /^#\/(portal|course|lesson|library|ex|anatomy\/|muscle|room|admin|cert)/;
+const LEARN = /^#\/(learn|portal|course|lesson|library|ex|anatomy\/|muscle|room|admin|cert)/;
 const isLearn = (p) => LEARN.test(p||'');
 const G = (path) => FH.gate('portal', path);
 const over = (pat, fn) => { const r = FH.routes.find(x => x.rx.test(pat)); if (r) r.fn = fn; else route(pat, fn); };
@@ -57,26 +57,20 @@ const courseCard = ({img, alt, title, sub, d, n, href, nextHref}) => {
 
 /* ---------- My Courses ---------- */
 over('#/portal', (p, path) => { const g=G(path); if(g!==null) return g; FH._title='My Courses';
-  const cards = [];
-  if (FH.can('courses')) {
-    if (FH.cert && FH.cert.modules && FH.cs) {
-      const r = FH.cs.get(); const L = FH.cert.lessons || [];
-      const done = L.filter(l => r.done[l.id] || ((r.credits||{}).mods||{})[l.mod.n]).length;
-      const nx = L.find(l => !(r.done[l.id] || ((r.credits||{}).mods||{})[l.mod.n]));
-      cards.push(courseCard({img:'img/covers/flowbarre.jpg?v=3', alt:'A dancer at the barre in leg warmers', title:'flowbarre 100-hour certification', sub:'Certification · '+FH.cert.modules.length+' modules', d:done, n:L.length, href:'#/cert', nextHref: done ? (nx?'#/cert/l/'+nx.id:'#/cert') : '#/cert'}));
-    }
-    [['flowformer','FlowFormer Instructor Training'],['reformer-yin','Reformer Yin Teacher Training']].forEach(([id,title]) => {
-      const C = FH.courses[id]; if (!C) return; const pr = FH.prog.pct(id);
-      const CI={flowformer:['img/covers/flowformer.jpg?v=3','A silhouette kneeling on the FlowFormer'],'reformer-yin':['img/covers/reformer-yin.jpg?v=3','Legs resting up the wall in ribbon socks']}[id]||[D(id).img||'',D(id).imgAlt||''];
-      cards.push(courseCard({img:CI[0], alt:CI[1], title, sub:'Instructor training · '+C.lessons.length+' lessons', d:pr.d, n:pr.n, href:'#/course/'+id}));
-    });
+  const cards = []; let LL = null;
+  if (FH.can('courses') && FH.A) {
+    FH.A.init(); const A = FH.A; const r = A.rec(A.sid());
+    const alt = {flowbarre:'A dancer at the barre in leg warmers', flowformer:'A silhouette kneeling on the FlowFormer', 'reformer-yin':'Legs resting up the wall in ribbon socks'};
+    A.programs().filter(p => (p.status!=='draft' || FH.can('admin')) && r.enroll[p.id]).forEach(p => {
+      const pr = A.progress(p, r); const nx = A.resume(p, r); const img = /^img\/covers\//.test(p.cover) ? p.cover+'?v=3' : p.cover;
+      cards.push(courseCard({img, alt:alt[p.id]||'', title:p.full, sub:(A.KINDS[p.kind]||'')+' · '+A.modules(p).length+' modules', d:pr.d, n:pr.n, href:'#/learn/'+p.id}));
+      if (r.last[p.id] && nx && (!LL || (r.lastAt||{})[p.id] > LL.at)) LL = {p, l:nx, at:(r.lastAt||{})[p.id]||0}; });
   }
-  const last = FH.store.get('last',''); const LL = FH.lessonById && FH.lessonById[last];
   const ann = (FH.announcements||[])[0];
   return FH.shell('#/portal', `<div class="mcx">
     <div class="mcx__main">
       <h1 class="mcx__h">My Courses</h1>
-      ${LL?`<a class="mc-resume" href="#/lesson/${LL.course}/${LL.id}"><span><small>Pick up where you left off</small><b>${esc(LL.title)}</b></span><span class="mc-resume__go">Resume \u2192</span></a>`:''}
+      ${LL?`<a class="mc-resume" href="#/learn/${LL.p.id}/l/${encodeURIComponent(LL.l.id)}"><span><small>Pick up where you left off · ${esc(LL.p.name)}</small><b>${esc(LL.l.title)}</b></span><span class="mc-resume__go">Continue learning \u2192</span></a>`:''}
       ${cards.length?`<div class="mc-grid">${cards.join('')}</div>`:`<p class="body">Your account gives you the libraries and reference. Courses appear here when you enroll.</p>`}
     </div>
     <aside class="mcx__side">
