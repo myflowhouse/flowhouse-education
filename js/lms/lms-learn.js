@@ -37,7 +37,7 @@ const shell = (p, tab, inner, opts) => {
     <div class="ac-body">${inner}</div></div>`);
 };
 A.shell = shell;
-const progOr404 = (pid, path) => { ready(); const g = G(path); if (g !== null) return {g}; const p = A.prog(pid); if (!p || (p.status==='draft' && !FH.can('admin'))) return {g:null}; const r = A.rec(A.sid()); if (!enrolled(pid, r)) return {g: FH.shell(path, `<div class="ac"><h1 class="ac-h1">Not enrolled</h1><p>This training is not on your account yet. <a class="tlink" href="#/portal">Back to My Courses</a></p></div>`)}; return {p, r}; };
+const progOr404 = (pid, path) => { ready(); const g = G(path); if (g !== null) return {g}; const p = A.prog(pid); if (!p || (p.status==='draft' && !FH.can('admin'))) return {g:null}; if (A.soonHidden(pid)) { location.replace('#/portal'); return {g:''}; } const r = A.rec(A.sid()); if (!enrolled(pid, r)) return {g: FH.shell(path, `<div class="ac"><h1 class="ac-h1">Not enrolled</h1><p>This training is not on your account yet. <a class="tlink" href="#/portal">Back to My Courses</a></p></div>`)}; return {p, r}; };
 
 /* ---------- dashboard ---------- */
 FH.route('#/learn/:pid', (q, path) => { const {p, r, g} = progOr404(q.pid, path); if (!p) return g; FH._title = p.name;

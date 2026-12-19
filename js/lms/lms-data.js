@@ -220,6 +220,8 @@ A.init = () => {
 };
 A.programs = () => A.get('programs', []);
 A.saveProgs = (ps) => A.set('programs', ps);
+/* programs marked soon:true in FH.site.programs stay hidden from students until launch (admins still see them) */
+A.soonHidden = (id) => !!((FH.site.programs||{})[id]||{}).soon && !FH.can('admin');
 A.prog = (id) => A.programs().find(p => p.id === id) || null;
 A.editProg = (id, fn) => { const ps = A.programs(); const p = ps.find(x=>x.id===id); if (!p) return; fn(p); A.saveProgs(ps); return p; };
 A.shared = () => A.get('shared', []);

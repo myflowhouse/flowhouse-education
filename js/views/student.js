@@ -61,7 +61,7 @@ over('#/portal', (p, path) => { const g=G(path); if(g!==null) return g; FH._titl
   if (FH.can('courses') && FH.A) {
     FH.A.init(); const A = FH.A; const r = A.rec(A.sid());
     const alt = {flowbarre:'A dancer at the barre in leg warmers', flowformer:'A silhouette kneeling on the FlowFormer', 'reformer-yin':'Legs resting up the wall in ribbon socks'};
-    A.programs().filter(p => (p.status!=='draft' || FH.can('admin')) && r.enroll[p.id]).forEach(p => {
+    A.programs().filter(p => (p.status!=='draft' || FH.can('admin')) && r.enroll[p.id] && !A.soonHidden(p.id)).forEach(p => {
       const pr = A.progress(p, r); const nx = A.resume(p, r); const img = /^img\/covers\//.test(p.cover) ? p.cover+'?v=3' : p.cover;
       cards.push(courseCard({img, alt:alt[p.id]||'', title:p.full, sub:(A.KINDS[p.kind]||'')+' · '+A.modules(p).length+' modules', d:pr.d, n:pr.n, href:'#/learn/'+p.id}));
       if (r.last[p.id] && nx && (!LL || (r.lastAt||{})[p.id] > LL.at)) LL = {p, l:nx, at:(r.lastAt||{})[p.id]||0}; });
