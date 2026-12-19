@@ -116,11 +116,14 @@ html body .hdr--rb.hdr--float.is-solid{background:rgba(30,21,9,.88)!important;-w
   .hdr--float:not(.is-solid) .rbn__pill{background:rgba(30,21,9,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
   .hdr--float:not(.is-solid) .rbn__ic{background:rgba(30,21,9,.5)}
 }
-.hdr--float ~ .edu-banner{margin-top:-106px}
+.hdr--float ~ .edu-banner{margin-top:-72px}
 .hdr--float ~ .edu-banner .edu-banner__img{height:calc(100svh - 34px)!important;max-height:none!important}
 .hdr--float ~ .edu-banner::before{content:"";position:absolute;inset:0 0 auto;height:170px;background:linear-gradient(180deg,rgba(20,13,5,.55),transparent);z-index:1;pointer-events:none}
 @media (max-width:1100px){
-  .hdr--float ~ .edu-banner{margin-top:-96px}
+  .hdr--float ~ .edu-banner{margin-top:-62px}
   .rbm{height:30px}.rbm span{font-size:.95rem}
 }
 @media (max-width:700px){.hdr--float ~ .edu-banner .edu-banner__img{height:auto!important}}
+
+/* coming soon pill on program pages */
+.soon-pill{display:inline-flex;align-items:center;height:34px;padding:0 16px;border-radius:999px;background:rgba(30,21,9,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(242,231,212,.25);color:#f2e7d4!important;font-family:'DM Mono',ui-monospace,Menlo,monospace;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;margin:0}

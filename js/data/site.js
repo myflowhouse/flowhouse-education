@@ -23,7 +23,7 @@ FH.site = {
   divisions: [
     {id:'flowformer', n:'01', name:'FlowFormer', route:'#/flowformer', img:'img/photo/tezza-4146.jpg', imgAlt:'An instructor teaching on a FlowFormer at Flowhouse', kicker:'Instructor training', d:'The FlowFormer Method: our contemporary reformer system of springs, straps, shapes and intelligent programming. Twelve parts, from the method to assessment.'},
     {id:'flowbarre', n:'02', name:'flowbarre', route:'#/flowbarre', img:'img/photo/studio-real-wide.jpg', imgAlt:'The Flowhouse barre room', kicker:'Instructor training', d:'Barre teaching built on four pillars (Ballerina, Flow, Beat and Holistic) and six principles. Nine parts and a 77-exercise library.'},
-    {id:'reformer-yin', n:'03', name:'Reformer Yin', route:'#/reformer-yin', img:'img/photo/flowformer-real.jpg', imgAlt:'FlowFormers set up in the quiet Flowhouse studio', kicker:'Instructor training', d:'Supported movement, longer holds and room to recover. Yin practice on the FlowFormer, in nine parts, with 19 shapes and 9 myofascial releases.'},
+    {id:'reformer-yin', n:'03', name:'Reformer Yin', route:'#/reformer-yin', img:'img/photo/flowformer-real.jpg', imgAlt:'FlowFormers set up in the quiet Flowhouse studio', kicker:'Coming soon', soon:true, d:'Supported movement, longer holds and room to recover. Yin practice on the FlowFormer, in nine parts, with 19 shapes and 9 myofascial releases.'},
     {id:'anatomy', n:'04', name:'The Anatomy Library', route:'#/anatomy', img:'img/anat/map-muscles.jpg', imgAlt:'Anterior and posterior muscle plates', kicker:'Reference', d:'Fifteen chapters, interactive body maps, muscle profiles, flashcards and quizzes, written for movement teachers rather than medical students.'},
     // {id:'room', n:'04', name:'The Teacher\u2019s Room', route:'#/teachers-room', img:'img/ed/tr-notebook.jpg', imgAlt:'An open notebook with handwritten class notes', kicker:'For working instructors', d:'A private publication and studio for working instructors: The Monthly Edit, cues, sequences, the class planner, workshops and mentorship.'}
   ],
@@ -102,7 +102,7 @@ FH.site = {
       dates:[{k:'Next cohort', v:'Coming soon'},{k:'Application deadline', v:'To be announced'}],
       faq:[{q:'Do I need a dance background?',a:'No. flowbarre is ballet-informed, and Part 1 teaches the language of barre from the beginning.'},{q:'Is music licensing covered?',a:'Part 2 covers music in class. Licensing arrangements for your own studio are your responsibility, and guidance will be confirmed.'},{q:'How many exercises will I learn?',a:'The manual\u2019s library has 77 exercises, each with setup, execution, breath, cues, regressions, progressions and safety notes.'}]
     },
-    'reformer-yin': {
+    'reformer-yin': { soon:true, /* Reformer Yin: coming soon. Remove soon:true to open it. */
       name:'Reformer Yin', full:'Reformer Yin Teacher Training', manual:'Reformer Yin · Teacher Training Manual',
       hero:'img/photo/flowformer-real.jpg', heroAlt:'FlowFormers set up in the quiet Flowhouse studio',
       strap:'Supported movement. Longer holds. Room to recover.',

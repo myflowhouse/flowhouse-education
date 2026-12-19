@@ -28,7 +28,7 @@ route('#/', () => {
     <p class="bb-intro">Three instructor trainings, one standard. Each combines online lessons with in-studio practical sessions, and all three share the Movement Library and the Anatomy Library.</p>
     <div class="bb-cards">
       <div class="bb-card"><h3>Instructor trainings</h3><p>Online lessons in chapters, plus practical sessions in the studio.</p>
-        ${row('#/flowformer','FlowFormer Instructor Training')}${row('#/flowbarre','flowbarre Instructor Training')}${row('#/reformer-yin','Reformer Yin Teacher Training')}${row('#/training','Compare the trainings')}</div>
+        ${row('#/flowformer','FlowFormer Instructor Training')}${row('#/flowbarre','flowbarre Instructor Training')}${row('#/reformer-yin','Reformer Yin Teacher Training \u00b7 Coming soon')}${row('#/training','Compare the trainings')}</div>
       <div class="bb-card"><h3>Libraries &amp; reference</h3><p>Shared by every Flowhouse student and graduate.</p>
         ${row('#/library','The Movement Library')}${row('#/anatomy','The Anatomy Library')}${row('#/philosophy','Our Philosophy')}</div>
     </div>
@@ -89,7 +89,7 @@ function principles(src){
 route('#/training', () => {
   FH._title='Teacher Training';
   const prog=(id)=>{const P=S.programs[id], C=FH.courses[id]; return `<article class="division"><div class="division__img">${img(P.hero,P.heroAlt,'','ph--43')}</div><div>
-    <p class="eyebrow">${id==='flowformer'?'01':id==='flowbarre'?'02':'03'} · Instructor training</p><h2 class="h1 mt-s">${esc(P.name)}<span class="dot">.</span></h2><p class="lede mt">${esc(P.strap)}</p><p class="body mt">${esc(P.overview)}</p>
+    <p class="eyebrow">${id==='flowformer'?'01':id==='flowbarre'?'02':'03'} · ${P.soon?'Coming soon':'Instructor training'}</p><h2 class="h1 mt-s">${esc(P.name)}<span class="dot">.</span></h2><p class="lede mt">${esc(P.strap)}</p><p class="body mt">${esc(P.overview)}</p>
     <dl class="kv mt"><dt>Parts</dt><dd>${C.parts.length}${C.appendix?' + appendix':''}</dd><dt>Lessons</dt><dd>${C.lessons.length}</dd><dt>Hours</dt><dd>${tbc(P.hours[P.hours.length-1].v)}</dd><dt>Tuition</dt><dd>${tbc(P.pricing[0].v)}</dd></dl>
     <a class="btn mt" href="#/${id}">View the program</a></div></article>`;};
   return `<section class="hero"><div class="wrap"><p class="eyebrow">Teacher Training</p><h1 class="h-hero mt">Three methods<span class="dot">.</span> One standard<span class="dot">.</span></h1><p class="lede mt">Phase One offers three instructor trainings. All three share the Anatomy Library and the Movement Library.</p></div></section>
@@ -127,7 +127,7 @@ function programPage(id){
     faq:P.faq.map(q=>`<details class="mblock"><summary class="h4" style="cursor:pointer">${esc(q.q)}</summary><p class="mt-s">${esc(q.a)}</p></details>`).join('')
   };
   const more=['curriculum','prerequisites','faculty','pricing','enroll','faq'];
-  return `<section class="cover">${`<img src="${P.hero}" alt="${esc(P.heroAlt)}">`}<div class="cover__in"><div class="wrap"><p class="eyebrow" style="color:#e6ded2">Instructor training</p><h1 class="h-hero mt">${esc(P.name)}<span class="dot">.</span></h1><p class="lede mt" style="color:#efe8dd">${esc(P.strap)}</p></div></div></section>
+  return `<section class="cover">${`<img src="${P.hero}" alt="${esc(P.heroAlt)}">`}<div class="cover__in"><div class="wrap">${P.soon?'<p class="soon-pill">Coming soon</p>':'<p class="eyebrow" style="color:#e6ded2">Instructor training</p>'}<h1 class="h-hero mt">${esc(P.name)}<span class="dot">.</span></h1><p class="lede mt" style="color:#efe8dd">${esc(P.strap)}</p></div></div></section>
   <nav class="tp-nav" aria-label="On this page"><div class="wrap">${secs.map(([k,t])=>`<a href="#/${id}" data-act="jump" data-to="tp-${k}">${esc(t)}</a>`).join('')}</div></nav>
   <section class="cp-why" id="tp-why"><div class="wrap cp-2"><h2 class="cp-h">Why ${esc(P.name)}?</h2><div class="cp-copy"><p><b>${esc(lead)}</b>${esc(rest)}</p><p>${esc(P.philosophy)}</p><p class="small muted">Every lesson follows the ${esc(C.manualName)}.</p></div></div></section>
   <section class="cp-band"><div class="wrap"><p class="cp-band__h">${esc(X.band||P.strap)}</p><p class="cp-band__s">Taught in the studio at Flowhouse, Rehoboth Beach, with online lessons you can work through at your own pace.</p></div></section>
@@ -139,7 +139,7 @@ function programPage(id){
     <div class="cp-col"><h3>What\u2019s included</h3>${ul(P.materials)}</div>
   </div></section>
   <div class="wrap">${more.map((k,i)=>sec(i,k,secs.find(x=>x[0]===k)[1],body[k])).join('')}</div>
-  <section class="sec sec--paper"><div class="wrap row row--between row--wrap"><h2 class="h2">Begin with Part One<span class="dot">.</span></h2><div class="row"><a class="btn" href="#/apply?program=${id}">Apply &amp; Enroll</a><a class="btn btn--ghost" href="downloads/flowhouse-${id}-sample-manual.pdf" download>Download a sample manual</a><a class="btn btn--ghost" href="#/course/${id}">Preview the course</a></div></div></section>`;
+  <section class="sec sec--paper"><div class="wrap row row--between row--wrap"><h2 class="h2">${P.soon?'Coming soon':'Begin with Part One'}<span class="dot">.</span></h2><div class="row"><a class="btn" href="#/apply?program=${id}">${P.soon?'Join the interest list':'Apply &amp; Enroll'}</a><a class="btn btn--ghost" href="downloads/flowhouse-${id}-sample-manual.pdf" download>Download a sample manual</a><a class="btn btn--ghost" href="#/course/${id}">Preview the course</a></div></div></section>`;
 }
 FH.acts.jump = (el) => { const t=document.getElementById(el.dataset.to); if(t) t.scrollIntoView({behavior:'smooth'}); };
 route('#/flowformer', () => programPage('flowformer'));
@@ -182,7 +182,7 @@ route('#/apply', () => { FH._title='Apply & Enroll'; const q=FH.query();
   <section class="sec--tight"><div class="wrap"><div class="grid g12">
    <div style="grid-column:span 5"><ol class="objs">${S.apply.steps.map(s=>`<li><span>${esc(s)}</span></li>`).join('')}</ol><div class="note note--proto mt-l">${esc(S.apply.note)}</div></div>
    <form style="grid-column:span 7" class="stack" id="applyForm" data-act-submit="apply">
-     <div class="field"><label for="ap-prog">Program</label><select id="ap-prog" class="select" name="program"><option value="flowformer" ${q.program==='flowformer'?'selected':''}>FlowFormer Instructor Training</option><option value="flowbarre" ${q.program==='flowbarre'?'selected':''}>flowbarre Teacher Training</option><option value="reformer-yin" ${q.program==='reformer-yin'?'selected':''}>Reformer Yin Teacher Training</option><option value="both">More than one</option></select></div>
+     <div class="field"><label for="ap-prog">Program</label><select id="ap-prog" class="select" name="program"><option value="flowformer" ${q.program==='flowformer'?'selected':''}>FlowFormer Instructor Training</option><option value="flowbarre" ${q.program==='flowbarre'?'selected':''}>flowbarre Teacher Training</option><option value="reformer-yin" ${q.program==='reformer-yin'?'selected':''}>Reformer Yin Teacher Training (coming soon)</option><option value="both">More than one</option></select></div>
      <div class="grid g2"><div class="field"><label for="ap-name">Name</label><input id="ap-name" class="input" name="name" required autocomplete="name"></div><div class="field"><label for="ap-email">Email</label><input id="ap-email" class="input" name="email" type="email" required autocomplete="email"></div></div>
      <div class="field"><label for="ap-exp">Movement and teaching experience</label><textarea id="ap-exp" class="textarea" name="exp"></textarea></div>
      <div class="field"><label for="ap-why">Why flowhouse education?</label><textarea id="ap-why" class="textarea" name="why"></textarea></div>

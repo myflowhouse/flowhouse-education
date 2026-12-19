@@ -47,7 +47,7 @@ FH.SECTIONS = [
 ];
 const secOf=(path)=>FH.SECTIONS.find(s=>s.links.some(([h])=>path===h||(h!=='#/collective'&&path.startsWith(h+'/'))))||(/^#\/movement\//.test(path)?FH.SECTIONS[1]:/^#\/collective/.test(path)?FH.SECTIONS[3]:null);
 FH.NAV_TT = [
-  {h:'Instructor Trainings', l:[['#/flowformer','FlowFormer'],['#/flowbarre','flowbarre \u00b7 100-hour certification'],['#/reformer-yin','Reformer Yin'],['#/training','Compare trainings \u2192']]},
+  {h:'Instructor Trainings', l:[['#/flowformer','FlowFormer'],['#/flowbarre','flowbarre \u00b7 100-hour certification'],['#/reformer-yin','Reformer Yin \u00b7 Coming soon'],['#/training','Compare trainings \u2192']]},
   {h:'Sample Manuals', l:[['downloads/flowhouse-flowformer-sample-manual.pdf','FlowFormer sample','dl'],['downloads/flowhouse-flowbarre-sample-manual.pdf','flowbarre sample','dl'],['downloads/flowhouse-reformer-yin-sample-manual.pdf','Reformer Yin sample','dl']]},
   {h:'About the Training', l:[['#/educators','Our Educators'],['#/faq','Questions']]}
 ];
@@ -55,7 +55,7 @@ FH.header = (route) => {
   const signed = FH.state.role!=='visitor';
   const acc = signed?['#/portal','My Courses']:['#/login','Sign in'];
   const ttCur = /^#\/(training|flowformer|flowbarre|reformer-yin|masterclasses)/.test(route);
-  const big = [['#/flowformer','FlowFormer'],['#/flowbarre','flowbarre'],['#/reformer-yin','Reformer Yin'],['#/training','Compare trainings'],['#/philosophy','Our Philosophy'],['#/online-studio','Online Studio'],['#/educators','Our Educators'],['#/faq','Questions']];
+  const big = [['#/flowformer','FlowFormer'],['#/flowbarre','flowbarre'],['#/reformer-yin','Reformer Yin \u00b7 Coming soon'],['#/training','Compare trainings'],['#/philosophy','Our Philosophy'],['#/online-studio','Online Studio'],['#/educators','Our Educators'],['#/faq','Questions']];
   return `<div class="proto-bar">Working preview. Sign-in, payments and records are not connected to a backend yet. <a href="#/system">What works today</a></div>
   <header class="hdr hdr--ac hdr--rb${(route==='#/'||route==='')?' hdr--float':''}"><div class="hdr__row rbn">
     <nav class="rbn__l" aria-label="Primary"><button type="button" class="rbn__a hdr__mb ${ttCur?'is-cur':''}" data-act="mega" data-m="training" aria-expanded="false" aria-controls="mega-training">Teacher Training</button><a class="rbn__a ${route==='#/philosophy'?'is-cur':''}" href="#/philosophy">Our Philosophy</a><a class="rbn__a ${route==='#/online-studio'?'is-cur':''}" href="#/online-studio">Online Studio</a><a class="rbn__a ${route==='#/faq'?'is-cur':''}" href="#/faq">Questions</a></nav>
@@ -66,7 +66,6 @@ FH.header = (route) => {
       <a class="rbn__pill" href="#/apply">Apply <span aria-hidden="true">+</span></a>
       <button class="rbn__menu" data-act="drawer" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
     </div></div>
-    <div class="rbm" aria-label="The art and science of movement"><div class="rbm__t" aria-hidden="true">${(()=>{const set='<div class="rbm__s">'+Array(6).fill('<span>The art and science of movement</span><i>&middot;</i>').join('')+'</div>';return set+set;})()}</div></div>
     <div class="mega mega--tt" id="mega-training" data-open="false"><div class="mega__in">
       <div class="mega__cols">${FH.NAV_TT.map(c=>`<div><h4>${c.h}</h4><ul>${c.l.map(([u,t,x])=>`<li><a href="${u}"${x==='dl'?' download':''}>${t}</a></li>`).join('')}</ul></div>`).join('')}</div>
       <div class="mega__foot"><span>New to teaching? <a href="#/training" style="text-transform:none;letter-spacing:0;font-weight:400;text-decoration:underline">Start here</a></span><a href="#/apply">Apply &amp; Enroll</a></div>
