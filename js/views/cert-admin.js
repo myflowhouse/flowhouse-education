@@ -149,7 +149,7 @@ route('#/admin/bfa', (p, path) => { const g=G(path); if(g!==null) return g; FH._
    !B.dirName && 'Add the program or creative director’s name.',
    !B.dirDocs && 'Preferred, not required: proof the director is certified by a BFA Education Partner.',
    tot!==100 && 'Hour allocation does not total 100.',
-   'BFA asks for an approximately 100-hour program. The allocation here is a proposal pending confirmation from the BFA, especially whether personal practice and observation count toward the 100.',
+   'BFA asks for an approximately 100-hour program. The 100-hour allocation here has been confirmed by the BFA.',
    'The program must not be described as BFA-approved or accredited until approval is officially received.'
   ].filter(Boolean);
   return S(path, FH.ptitle('Admin · private','BFA compliance<span class="dot">.</span>')+

@@ -57,7 +57,7 @@ FH.cert.nav = (path) => {
   const r=FH.cs.get(); const items=[['#/cert','Dashboard'],['#/cert/syllabus','Syllabus & hours'],['#/cert/logs','Logs'],['#/cert/submissions','Submissions'],['#/cert/results','Results & feedback'],['#/cert/resources','Resources'],['#/cert/notes','Notes'],['#/cert/certificate','Certificate']];
   return `<nav class="cnav" aria-label="Certification">${items.map(([h,t])=>`<a href="${h}" ${path===h?'aria-current="page"':''}>${t}</a>`).join('')}</nav>`;
 };
-FH.cert.banner = () => `<div class="note note--proto cban"><b>Status.</b> ${esc(C.claim)} The 100-hour allocation is a proposal pending confirmation from the BFA.</div>`;
+FH.cert.banner = () => `<div class="note note--proto cban"><b>Status.</b> ${esc(C.claim)} The 100-hour allocation has been confirmed by the BFA.</div>`;
 FH.cert.film = () => FH.store.get('cert.film', {});
 FH.cert.vidKey = (l) => 'v-'+l.id;
 const embed = (url) => {

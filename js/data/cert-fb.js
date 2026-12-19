@@ -1,5 +1,5 @@
 /* flowbarre 100-hour Teacher Training — program structure, hours, BFA alignment, Modules 01–04.
-   Rules: nothing here claims BFA approval or accreditation. Hours are a proposal pending confirmation from the BFA.
+   Rules: nothing here claims BFA approval or accreditation. The 100-hour allocation has been confirmed by the BFA.
    Content draws on the flowbarre manual (codes and pages cited) and the references in manual 11.2.
    Lessons marked review:true need professional review before the program is submitted. */
 window.FH = window.FH || {};
@@ -11,7 +11,7 @@ const C = FH.cert = {
   target:100
 };
 
-/* ---------- hours: editable in Admin › Syllabus & hours. Default proposal, pending confirmation from the BFA ---------- */
+/* ---------- hours: editable in Admin › Syllabus & hours. Confirmed by the BFA ---------- */
 C.cats = [
   {id:'ip',   label:'In-person training intensive',              h:9,  how:'Credited by admin from the attendance record (2-day, 9-hour intensive).'},
   {id:'hist', label:'History and philosophy',                     h:3,  how:'Modules 01–02 lessons.'},
