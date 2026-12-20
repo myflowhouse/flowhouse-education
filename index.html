@@ -9,14 +9,16 @@
 <link rel="icon" href="brand/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="brand/favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/fe.css?v=6">
 <link rel="stylesheet" href="css/academy.css">
 <link rel="stylesheet" href="css/cert.css">
-<link rel="stylesheet" href="css/night.css?v=4">
+<link rel="stylesheet" id="css-night" href="css/night.css?v=4">
 <link rel="stylesheet" href="css/learn.css?v=2">
-<link rel="stylesheet" href="css/nav-rb.css?v=12">
+<link rel="stylesheet" id="css-nav" href="css/nav-rb.css?v=12">
 <link rel="stylesheet" href="css/lms.css?v=7">
+<script>/* Theme preview switch: ?theme=sage turns the sage theme on in this browser, ?theme=night turns it off. Default stays night until approved. */
+(function(){try{var q=(location.search.match(/[?&]theme=(sage|night)/)||[])[1];if(q)localStorage.setItem('fhe-theme',q);if(localStorage.getItem('fhe-theme')==='sage'){document.documentElement.classList.add('th-sage');document.getElementById('css-night').href='css/sage-night.css?v=1';document.getElementById('css-nav').href='css/sage-nav.css?v=1';document.write('<link rel="stylesheet" href="css/sage.css?v=1">')}}catch(e){}})();</script>
 </head>
 <body>
 <a href="#main" class="sr">Skip to content</a>

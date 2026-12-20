@@ -1,0 +1,26 @@
+/* Sage theme polish (art direction from a Tranquil wellness-club board): sage panels, dark olive-brown ink,
+   classic Cormorant Garamond display, small tracked sans labels, square corners, black-and-white photography. */
+html.th-sage{--label:'DM Sans',system-ui,sans-serif;--mono:'DM Sans',system-ui,sans-serif}
+html.th-sage body{background:#d7d6b4;color:#2b2417}
+html.th-sage body :is(h1,h2,h3,.h-hero,.h1,.h2,.h3){font-weight:400!important;letter-spacing:0!important}
+html.th-sage body :is(.eyebrow,.label,.kicker,.mono,.rbn__a,.rbn__pill,.soon-pill,.rbd__k){letter-spacing:.16em!important}
+/* editorial photography in black and white; exercise photos stay in colour so form reads clearly */
+html.th-sage body img:not(.lockup img):not([src*="anat"]):not([src*="logo"]):not([src*="img/ex"]):not([src*="img/fb"]):not([src*="img/ry"]):not([src*="img/ed"]){filter:grayscale(1) contrast(1.04)}
+/* header over the opening photo: cream logo, firmer sage pills */
+html.th-sage .hdr--float:not(.is-solid) :is(.lockup,.lockup *){color:#f3f0e2!important}
+@media (min-width:1101px){html.th-sage .hdr--float:not(.is-solid) :is(.rbn__l .rbn__a,.rbn__in,.rbn__pill,.rbn__ic){background:rgba(215,214,180,.82)!important}}
+/* dusty-rose and deep-olive bands: cream type */
+html.th-sage body :is(.bb-band--teal,.bb-band--forest,.bb-cta,.cp-cols,.ffb .ffb__in){color:#f3f0e2!important}
+html.th-sage body :is(.bb-band--teal,.bb-band--forest,.bb-cta,.cp-cols,.ffb .ffb__in) :is(h1,h2,h3,h4,p,span,b,em,li,a,small,div){color:#f3f0e2!important}
+html.th-sage body :is(.bb-band--teal,.bb-band--forest,.bb-cta,.cp-cols,.ffb .ffb__in) :is(p,small,span){opacity:.92}
+html.th-sage body :is(.bb-cta,.cp-cols,.ffb .ffb__in,.bb-band--teal) .btn{background:transparent!important;border:1px solid rgba(243,240,226,.6)!important;color:#f3f0e2!important}
+html.th-sage body :is(.bb-cta,.cp-cols,.ffb .ffb__in,.bb-band--teal) .btn:hover{background:rgba(243,240,226,.14)!important}
+html.th-sage body :is(.login__q,.login__q *){color:#f3f0e2!important}
+/* student and admin portal: same sage paper and ink */
+html.th-sage :is(.ac,.ad){--ac-ivory:#d7d6b4;--ac-paper:#e8e7cf;--ac-bone:#cbcaa6;--ac-ink:#2b2417;--ac-mut:rgba(43,36,23,.66);--ac-faint:rgba(43,36,23,.45);--ac-rule:rgba(43,36,23,.16);--ac-acc:#8f4f45}
+html.th-sage .ac-nav{background:rgba(215,214,180,.96)}
+html.th-sage body :is(.hdr--ac,.hdr--ac .hdr__row,.hdr--learn){background:rgba(215,214,180,.95)!important}
+/* light sage cards inside the deep-olive band keep dark ink */
+html.th-sage body .bb-band--forest .bb-card{background:#e1e0c4!important;border-color:rgba(43,36,23,.12)!important}
+html.th-sage body .bb-band--forest .bb-card :is(h3,p,a,span,div,b){color:#2b2417!important}
+html.th-sage body .bb-band--forest .bb-card p{opacity:.75}
