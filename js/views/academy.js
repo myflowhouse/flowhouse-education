@@ -49,13 +49,13 @@ const secOf=(path)=>FH.SECTIONS.find(s=>s.links.some(([h])=>path===h||(h!=='#/co
 FH.NAV_TT = [
   {h:'Instructor Trainings', l:[['#/flowformer','FlowFormer'],['#/flowbarre','flowbarre \u00b7 100-hour certification'],['#/reformer-yin','Reformer Yin \u00b7 Coming soon'],['#/training','Compare trainings \u2192']]},
   {h:'Sample Manuals', l:[['downloads/flowhouse-flowformer-sample-manual.pdf','FlowFormer sample','dl'],['downloads/flowhouse-flowbarre-sample-manual.pdf','flowbarre sample','dl'],['downloads/flowhouse-reformer-yin-sample-manual.pdf','Reformer Yin sample','dl']]},
-  {h:'About the Training', l:[['#/educators','Our Educators'],['#/faq','Questions']]}
+  {h:'About the Training', l:[['#/educators','Our Educators'],['#/partnerships','Studio Partnerships'],['#/policies','Training Policies'],['#/faq','Questions']]}
 ];
 FH.header = (route) => {
   const signed = FH.state.role!=='visitor';
   const acc = signed?['#/portal','My Courses']:['#/login','Sign in'];
-  const ttCur = /^#\/(training|flowformer|flowbarre|reformer-yin|masterclasses)/.test(route);
-  const big = [['#/flowformer','FlowFormer'],['#/flowbarre','flowbarre'],['#/reformer-yin','Reformer Yin \u00b7 Coming soon'],['#/training','Compare trainings'],['#/philosophy','Our Philosophy'],['#/online-studio','Online Studio'],['#/educators','Our Educators'],['#/faq','Questions']];
+  const ttCur = /^#\/(training|flowformer|flowbarre|reformer-yin|masterclasses|partnerships|policies)/.test(route);
+  const big = [['#/flowformer','FlowFormer'],['#/flowbarre','flowbarre'],['#/reformer-yin','Reformer Yin \u00b7 Coming soon'],['#/training','Compare trainings'],['#/philosophy','Our Philosophy'],['#/online-studio','Online Studio'],['#/educators','Our Educators'],['#/partnerships','Studio Partnerships'],['#/policies','Training Policies'],['#/faq','Questions']];
   return `<div class="proto-bar">Working preview. Sign-in, payments and records are not connected to a backend yet. <a href="#/system">What works today</a></div>
   <header class="hdr hdr--ac hdr--rb${(route==='#/'||route==='')?' hdr--float':''}"><div class="hdr__row rbn">
     <nav class="rbn__l" aria-label="Primary"><button type="button" class="rbn__a hdr__mb ${ttCur?'is-cur':''}" data-act="mega" data-m="training" aria-expanded="false" aria-controls="mega-training">Teacher Training</button><a class="rbn__a ${route==='#/philosophy'?'is-cur':''}" href="#/philosophy">Our Philosophy</a><a class="rbn__a ${route==='#/online-studio'?'is-cur':''}" href="#/online-studio">Online Studio</a><a class="rbn__a ${route==='#/faq'?'is-cur':''}" href="#/faq">Questions</a></nav>
@@ -87,7 +87,7 @@ FH.footer = () => `<footer class="ftr ftr--ac"><div class="wrap">
     <div><div class="lockup">flowhouse <em>education</em><span class="dot">.</span></div><p class="mt-s small" style="max-width:30ch">The education branch of Flowhouse. For instructors everywhere.</p></div>
     ${FH.SECTIONS.map(s=>`<div><h5>${s.t}</h5><ul>${s.links.map(([u,t])=>`<li><a href="${u}">${t}</a></li>`).join('')}</ul></div>`).join('')}
   </div>
-  <div class="ftr__base"><span>\u00a9 2026 Flowhouse. No accreditation or continuing-education credit is claimed.</span><span><a href="#/system">What works today</a> · <a href="${FH.site.studioUrl}" target="_blank" rel="noopener">flowhouserb.com</a></span></div>
+  <div class="ftr__base"><span>\u00a9 2026 Flowhouse. No accreditation or continuing-education credit is claimed.</span><span><a href="#/partnerships">Studio Partnerships</a> · <a href="#/policies">Training Policies</a> · <a href="mailto:${FH.site.contactEmail}">${FH.site.contactEmail}</a> · <a href="#/system">What works today</a> · <a href="${FH.site.studioUrl}" target="_blank" rel="noopener">flowhouserb.com</a></span></div>
 </div></footer>`;
 
 /* ---------- hub layout: section sub-navigation ---------- */

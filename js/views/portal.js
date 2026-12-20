@@ -4,7 +4,7 @@ const {esc, route, tag, img} = FH;
 const G=(path)=>FH.gate('portal', path);
 FH.announcements = [
  {at:'December 2026', t:'Welcome to the flowhouse education preview', b:'Phase One is in development. FlowFormer, flowbarre and Reformer Yin lessons are drawn from the manuals; proposed lessons are marked as drafts.'},
- {at:'To be confirmed', t:'First cohort dates', b:'Dates, hours and tuition will be announced here when they are confirmed.'}
+ {at:'For enrolled students', t:'Your training schedule', b:'Your private training dates and deadlines appear in your program calendar once you are assigned to a cohort.'}
 ];
 const lessonFromKey=(k)=>FH.lessonById[k];
 

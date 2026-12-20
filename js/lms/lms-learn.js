@@ -39,6 +39,16 @@ const shell = (p, tab, inner, opts) => {
 A.shell = shell;
 const progOr404 = (pid, path) => { ready(); const g = G(path); if (g !== null) return {g}; const p = A.prog(pid); if (!p || (p.status==='draft' && !FH.can('admin'))) return {g:null}; if (A.soonHidden(pid)) { location.replace('#/portal'); return {g:''}; } const r = A.rec(A.sid()); if (!enrolled(pid, r)) return {g: FH.shell(path, `<div class="ac"><h1 class="ac-h1">Not enrolled</h1><p>This training is not on your account yet. <a class="tlink" href="#/portal">Back to My Courses</a></p></div>`)}; return {p, r}; };
 
+/* ---------- enrollment agreement + tuition (agreement must be acknowledged before paying; payments need a backend) ---------- */
+const enrollCard = (p, r) => { const fin = A.agreementFinal(); const ack = (r.ack||{})[p.id]; const em = FH.site.contactEmail;
+  return `<section class="ac-card ac-card--enroll"><header><h2>Enrollment agreement & tuition</h2><a href="#/policies">Training policies</a></header>
+    ${!fin?`<p class="ac-muted">Your enrollment agreement is being finalized. You\u2019ll be asked to read and acknowledge it here before paying tuition.</p>`
+     : ack?`<p class="ac-kv"><span>Agreement</span><b>Acknowledged ${A.fmtDate(ack.at)}</b></p>`
+     : `<label class="ac-ack"><input type="checkbox" data-change="acAck" data-pid="${p.id}"> I have read and agree to the <a href="#/policies">enrollment agreement and training policies</a>.</label>`}
+    <p class="ac-acts"><button class="ac-btn" disabled title="${!fin?'Available once the enrollment agreement is final':!ack?'Acknowledge the enrollment agreement first':'Online payment is not connected yet'}">Pay tuition</button></p>
+    <p class="ac-note">Online payment is not connected yet. For tuition and payment plans, write to <a href="mailto:${em}">${em}</a>. Printed manuals are not included in tuition and can be ordered separately by email.</p></section>`; };
+FH.changes.acAck = (el) => { if (!el.checked || !A.agreementFinal()) return; A.editRec(A.sid(), r => { r.ack = r.ack||{}; r.ack[el.dataset.pid] = {at:A.today()}; }); FH.toast('Agreement acknowledged'); FH.rerender(); };
+
 /* ---------- dashboard ---------- */
 FH.route('#/learn/:pid', (q, path) => { const {p, r, g} = progOr404(q.pid, path); if (!p) return g; FH._title = p.name;
   const pr = A.progress(p, r); const nx = A.resume(p, r); const cs = A.reqStatus(p, r);
@@ -59,8 +69,9 @@ FH.route('#/learn/:pid', (q, path) => { const {p, r, g} = progOr404(q.pid, path)
       ${nx?`<a class="ac-btn ac-btn--light" href="#/learn/${p.id}/l/${encodeURIComponent(nx.id)}">${pr.d?'Continue learning':'Begin the training'}<small>${esc(nx._m.kicker)} · ${esc(nx.title)}</small></a>`:''}</div></div></section>`;
   const inner = hero + `<nav class="ac-nav ac-nav--dash" aria-label="${esc(p.name)} sections"><div>${TABS.map(([k,l]) => `<a href="#/learn/${p.id}${k?'/'+k:''}" ${k===''?'aria-current="page"':''}>${l}</a>`).join('')}</div></nav>
    <div class="ac-dash">
-    <section class="ac-card"><header><h2>Dates & deadlines</h2><a href="#/learn/${p.id}/calendar">Calendar</a></header>
-      ${co.start||co.end?`<p class="ac-kv"><span>${esc(co.name||'Cohort')}</span><b>${co.start?A.fmtDate(co.start):'Dates to be announced'}${co.end?' – '+A.fmtDate(co.end):''}</b></p>`:`<p class="ac-kv"><span>${esc(co.name||'Cohort')}</span><b>Dates to be announced</b></p>`}
+    <section class="ac-card"><header><h2>Your schedule</h2><a href="#/learn/${p.id}/calendar">Calendar</a></header>
+      ${A.locName(e.location||co.location)?`<p class="ac-kv"><span>Location</span><b>${esc(A.locName(e.location||co.location))}</b></p>`:''}
+      ${co.start||co.end?`<p class="ac-kv"><span>${esc(co.name||'Cohort')}</span><b>${co.start?A.fmtDate(co.start):'Your dates will appear here'}${co.end?' – '+A.fmtDate(co.end):''}</b></p>`:`<p class="ac-kv"><span>${esc(co.name||'Cohort')}</span><b>Your dates will appear here</b></p>`}
       ${up.length?`<ul class="ac-dates">${up.map(d=>`<li><time>${A.fmtDate(d[0])}</time><span>${esc(d[1])}</span></li>`).join('')}</ul>`:`<p class="ac-muted">No upcoming deadlines yet.</p>`}</section>
     <section class="ac-card"><header><h2>Outstanding assignments</h2><a href="#/learn/${p.id}/assignments">All</a></header>
       ${outA.length?`<ul class="ac-list">${outA.slice(0,4).map(l=>`<li><a href="#/learn/${p.id}/l/${encodeURIComponent(l.id)}"><span>${esc(A.asgTitle(l))}</span><small>${esc(l._m.kicker)}${A.subStatus(r,l.id)==='returned'?' · Returned for changes':''}</small></a></li>`).join('')}</ul>${outA.length>4?`<p class="ac-muted">and ${outA.length-4} more</p>`:''}`:`<p class="ac-muted">Nothing outstanding.</p>`}</section>
@@ -68,6 +79,7 @@ FH.route('#/learn/:pid', (q, path) => { const {p, r, g} = progOr404(q.pid, path)
       <div class="ac-cprog">${ring(cs.pct,58)}<span><b>${cs.items.filter(s=>s.done).length} of ${cs.items.length}</b><small>requirements complete</small></span></div>
       <ul class="ac-req ac-req--mini">${cs.items.slice(0,5).map(s=>`<li class="${s.done?'is-done':''}"><i>${s.done?icon.check:''}</i><span>${esc(s.label)}</span></li>`).join('')}</ul></section>
    </div>
+   ${enrollCard(p, r)}
    <section class="ac-sec"><header class="ac-sech"><h2>Learning modules</h2><a href="#/learn/${p.id}/modules">All modules</a></header>
     <div class="ac-strip">${mods.map(m => { const mp = A.modProgress(m, r); const lk = A.opensOn(m, r, p.id);
       return `<a class="ac-tile" href="#/learn/${p.id}/modules?open=${esc(m.id)}"><figure><img ${A.imgAttr(m.cover)} alt="" loading="lazy">${lk?`<span class="ac-lock">${icon.lock} Opens ${A.fmtDate(lk)}</span>`:''}</figure><p class="ac-eyebrow">${esc(m.kicker)}</p><h3>${esc(m.title)}</h3>${mp.n?bar(mp.pct)+`<small>${mp.d}/${mp.n} lessons${mp.min?' · '+A.fmtMin(mp.min):''}</small>`:`<small>Lessons coming soon</small>`}</a>`; }).join('')}</div></section>
@@ -305,9 +317,9 @@ FH.route('#/learn/:pid/calendar', (q, path) => { const {p, r, g} = progOr404(q.p
   ev.sort((a,b) => a.d<b.d?-1:1);
   const by = {}; ev.forEach(x => { const k = x.d.slice(0,7); (by[k] = by[k] || []).push(x); });
   const mname = (k) => new Date(k+'-15T12:00:00').toLocaleDateString('en-US',{month:'long', year:'numeric'});
-  return shell(p, 'calendar', `<p class="ac-kv"><span>Your cohort</span><b>${esc(co.name||'To be assigned')}${co.start?' · '+A.fmtDate(co.start):' · Dates to be announced'}</b></p>
+  return shell(p, 'calendar', `<p class="ac-muted">Your private training schedule. Only students in your cohort see these dates.</p><p class="ac-kv"><span>Your cohort</span><b>${esc(co.name||'To be assigned')}${co.start?' · '+A.fmtDate(co.start):''}</b></p>${A.locName(e.location||co.location)?`<p class="ac-kv"><span>Location</span><b>${esc(A.locName(e.location||co.location))}</b></p>`:''}
    ${ev.length?Object.entries(by).map(([k, xs]) => `<section class="ac-cal"><h2>${mname(k)}</h2><ul>${xs.map(x => { const d = new Date(x.d+'T12:00:00'); const past = x.d < A.today();
-     return `<li class="${past?'is-past':''}"><time><b>${d.getDate()}</b><span>${d.toLocaleDateString('en-US',{weekday:'short'})}</span></time><div><p class="ac-eyebrow">${esc(x.k)}</p><h3>${esc(x.t)}</h3>${x.time||x.where?`<p class="ac-muted">${esc([x.time,x.where].filter(Boolean).join(' · '))}</p>`:''}</div></li>`; }).join('')}</ul></section>`).join('') : `<div class="ac-empty"><h2>Dates to be announced</h2><p>Training days, deadlines and module release dates will appear here once they are scheduled.</p></div>`}`);
+     return `<li class="${past?'is-past':''}"><time><b>${d.getDate()}</b><span>${d.toLocaleDateString('en-US',{weekday:'short'})}</span></time><div><p class="ac-eyebrow">${esc(x.k)}</p><h3>${esc(x.t)}</h3>${x.time||x.where?`<p class="ac-muted">${esc([x.time,x.where].filter(Boolean).join(' · '))}</p>`:''}</div></li>`; }).join('')}</ul></section>`).join('') : `<div class="ac-empty"><h2>Your schedule will appear here</h2><p>Your training days, deadlines and module release dates appear here once they are scheduled for your cohort.</p></div>`}`);
 });
 
 /* ---------- community ---------- */

@@ -217,14 +217,32 @@ A.init = () => {
     try { const r = FH.cs && FH.cs.get(); if (r && r.done) Object.keys(r.done).forEach(id => { me.done['L-'+id] = me.done['L-'+id] || Date.now(); }); } catch(e){}
     A.putRec(me); A.set('seed', SEED);
   }
+  A.migrateLoc();
 };
 A.programs = () => A.get('programs', []);
+/* v6 (no reseed): in-studio training runs at Flowhouse, Rehoboth Beach, so cohorts without a location get it */
+A.migrateLoc = () => { if (A.get('m.loc', 0)) return; const ps = A.get('programs', null); if (!ps) return; ps.forEach(p => (p.cohorts||[]).forEach(c => { if (c.location===undefined) { c.location = 'loc-rb'; c.capacity = ''; } })); A.set('programs', ps); A.set('m.loc', 1); };
 A.saveProgs = (ps) => A.set('programs', ps);
 /* programs marked soon:true in FH.site.programs stay hidden from students until launch (admins still see them) */
 A.soonHidden = (id) => !!((FH.site.programs||{})[id]||{}).soon && !FH.can('admin');
 A.prog = (id) => A.programs().find(p => p.id === id) || null;
 A.editProg = (id, fn) => { const ps = A.programs(); const p = ps.find(x=>x.id===id); if (!p) return; fn(p); A.saveProgs(ps); return p; };
 A.shared = () => A.get('shared', []);
+/* ---------- locations, capacity, private rates (Dec 2026) ----------
+   Locations and per-cohort capacity are edited in Admin > Academy > Cohorts & calendar.
+   Private rates (Flowhouse team rate, studio partner pricing) and printed-manual ordering are edited in
+   Admin > Academy > Enrollment settings. None of these values are written into the site code, because the
+   code is public: they live only in this browser until a backend is connected. */
+A.locations = () => A.get('locations', null) || [{id:'loc-rb', name:'Flowhouse, Rehoboth Beach', kind:'flowhouse'}];
+A.saveLocations = (L) => A.set('locations', L);
+A.locName = (id) => (A.locations().find(l => l.id===id)||{}).name || '';
+A.cohortOf = (p, r) => { const e = ((r||{}).enroll||{})[p.id] || {}; return (p.cohorts||[]).find(c => c.id===e.cohort) || (p.cohorts||[])[0] || {}; };
+A.seatsTaken = (p, cid) => A.students().filter(s => { const e = (A.rec(s.id).enroll||{})[p.id]; return e && e.cohort===cid && e.status!=='withdrawn'; }).length;
+A.settings = () => Object.assign({teamRate:'', partner:[], manuals:{}}, A.get('settings', {}));
+A.saveSettings = (o) => A.set('settings', o);
+/* the enrollment agreement follows the training policies: it stays a draft until Samantha approves it */
+A.agreementFinal = () => ((FH.site.policies||{}).status === 'final');
+
 A.educators = () => A.get('educators', []);
 A.students = () => A.get('students', []);
 
@@ -236,7 +254,7 @@ A.allLessons = (p, opts) => A.modules(p, opts).flatMap(m => A.lessons(m, opts).m
 A.findLesson = (p, lid) => A.allLessons(p, {all:true}).find(l => l.id === lid);
 
 /* ---------- student records ---------- */
-const blank = (id) => ({id, enroll:{}, done:{}, last:{}, bm:[], quiz:{}, subs:{}, hours:[], assess:{}, approval:{}, cert:{}, fb:[]});
+const blank = (id) => ({id, enroll:{}, done:{}, last:{}, bm:[], quiz:{}, subs:{}, hours:[], assess:{}, approval:{}, cert:{}, fb:[], ack:{}});
 A.rec = (sid) => Object.assign(blank(sid||'me'), A.get('rec.'+(sid||'me'), {}));
 A.putRec = (r) => A.set('rec.'+r.id, r);
 A.editRec = (sid, fn) => { const r = A.rec(sid); fn(r); A.putRec(r); return r; };
