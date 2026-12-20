@@ -52,6 +52,7 @@ A.REQ = {
   practical:{label:'Practical assessment', unit:'', how:'Marked passed by an educator'},
   approval:{label:'Final educator approval', unit:'', how:'Given by the program educator once everything else is complete'}
 };
+A.REQ.anatomy = {label:'Anatomy & Movement Science Examination', unit:'', how:'50 questions, 80% to pass, reviewed and approved by an educator'};
 A.REQ.tuition = {label:'Tuition paid in full', unit:'', how:'Marked paid by an admin'};
 A.HOURCATS = ['attendance','observation','practice','teaching'];
 
@@ -95,7 +96,7 @@ A.lockInfo = (m, r, pid) => { const p = A.prog(pid); if (!p) return null; const 
     if (+g.quiz > 0) { const qs = A.lessons(prev).filter(l => l.type==='quiz' || (l.quiz && l.quiz.qs && l.quiz.qs.length)); const low = qs.filter(l => ((r.quiz||{})[l.id]||{}).best == null || r.quiz[l.id].best < +g.quiz);
       if (low.length) return {why:'Score '+g.quiz+'% or higher on the '+prev.kicker+' knowledge check'+(low.length>1?'s':''), short:g.quiz+'% on '+prev.kicker+' quiz'}; }
     if (g.asg==='on') { const as = A.lessons(prev).filter(l => l.assignment && l.assignment.required!==false); if (as.some(l => A.subStatus(r, l.id)!=='approved')) return {why:'Opens when your '+prev.kicker+' assignment is approved', short:'Assignment approval'}; } }
-  if (g.attend==='on' && !(((r.attend||{})[pid])||{})[m.id]) return {why:'Opens once your in-person attendance is verified', short:'Attendance check'};
+  if (g.attend==='on' && !(((r.attend||{})[pid])||{})[m.id]) return {why:'Opens once your attendance is verified', short:'Attendance check'};
   if (g.approve==='on' && !(((r.modOk||{})[pid])||{})[m.id]) return {why:'Opens with your educator\u2019s approval', short:'Educator approval'};
   return null; };
 
@@ -137,7 +138,7 @@ const mod = (pid, key, cover, lessons, extra) => { const f = A.FRAME.find(x=>x[0
   return Object.assign(m, extra||{}); };
 const intro = (cid, n) => { const d = (FH.courseDefs||[]).find(c=>c.id===cid); const p = d && d.parts.find(x=>x.n===n); return p ? p.intro : ''; };
 const certIntro = (n) => { const m = ((FH.cert&&FH.cert.modules)||[]).find(x=>+x.n===n); return m ? m.intro||'' : ''; };
-const hrs = (pid, k) => { const h = ((FH.site.programs||{})[pid]||{}).hours||[]; const r = h.find(x=>x.k===k); const n = r && parseFloat(r.v); return isNaN(n) ? null : n; };
+const hrs = (pid, k) => { const h = ((FH.site.programs||{})[pid]||{}).hours||[]; const r = h.find(x=>x.k===k) || (k==='In-studio contact' && h.find(x=>/^Guided practical/.test(x.k))); const n = r && parseFloat(r.v); return isNaN(n) ? null : n; };
 
 /* ---------- seed programs ---------- */
 A.seedPrograms = () => {
@@ -266,7 +267,7 @@ A.init = () => {
     try { const r = FH.cs && FH.cs.get(); if (r && r.done) Object.keys(r.done).forEach(id => { me.done['L-'+id] = me.done['L-'+id] || Date.now(); }); } catch(e){}
     A.putRec(me); A.set('seed', SEED);
   }
-  A.migrateLoc(); A.migrateCap(); A.migrateCap12(); A.migrateStd(); A.pauseRyLessons();
+  A.migrateLoc(); A.migrateCap(); A.migrateCap12(); A.migrateStd(); A.migrateExam(); A.migratePath(); A.pauseRyLessons();
   /* earlier single team rate -> per program */
   const st = A.get('settings', null); if (st && st.teamRate && !st.teamRates) { st.teamRates = {}; ['flowformer','flowbarre','reformer-yin'].forEach(k => st.teamRates[k] = st.teamRate); delete st.teamRate; A.set('settings', st); }
 };
@@ -341,7 +342,7 @@ A.allLessons = (p, opts) => A.modules(p, opts).flatMap(m => A.lessons(m, opts).m
 A.findLesson = (p, lid) => A.allLessons(p, {all:true}).find(l => l.id === lid);
 
 /* ---------- student records ---------- */
-const blank = (id) => ({id, enroll:{}, done:{}, last:{}, bm:[], quiz:{}, subs:{}, hours:[], assess:{}, approval:{}, cert:{}, fb:[], ack:{}, gate:{}, attend:{}, modOk:{}, paid:{}});
+const blank = (id) => ({id, enroll:{}, done:{}, last:{}, bm:[], quiz:{}, subs:{}, hours:[], assess:{}, approval:{}, cert:{}, fb:[], ack:{}, gate:{}, attend:{}, modOk:{}, paid:{}, exam:{}, prac:{}});
 A.rec = (sid) => Object.assign(blank(sid||'me'), A.get('rec.'+(sid||'me'), {}));
 A.putRec = (r) => A.set('rec.'+r.id, r);
 A.editRec = (sid, fn) => { const r = A.rec(sid); fn(r); A.putRec(r); return r; };
@@ -371,17 +372,58 @@ A.hoursBy = (r, pid, cat, st) => r.hours.filter(h => h.pid===pid && h.cat===cat 
 /* certification status, separate from course completion */
 A.reqStatus = (p, r) => {
   const pr = A.progress(p, r); const asg = A.assignments(p).filter(l => (l.assignment||{}).required !== false);
-  const out = (p.reqs||[]).map(q => { const R = A.REQ[q.kind] || {label:q.kind}; const s = {q, label:q.label||R.label, how:R.how, unit:R.unit, done:false, have:0, need:q.target, pending:0, set:true};
+  const pw = A.pathOf(p, r);
+  const out = (p.reqs||[]).map(q => { const R = A.REQ[q.kind] || {label:q.kind}; const s = {q, label:(pw && q.kind==='attendance') ? A.PATHS[pw].ip : (pw && q.kind==='practical' && pw==='online') ? 'Practical assessment (remote, by video)' : q.label||R.label, how:(pw && q.kind==='attendance') ? A.PATHS[pw].ipHow : R.how, unit:R.unit, done:false, have:0, need:q.target, pending:0, set:true};
     if (q.kind==='coursework') { s.have = pr.pct; s.need = q.target||100; s.done = pr.n>0 && pr.pct >= s.need; s.detail = pr.d+' of '+pr.n+' lessons'; }
     else if (A.HOURCATS.includes(q.kind)) { s.have = A.hoursBy(r, p.id, q.kind, 'approved'); s.pending = A.hoursBy(r, p.id, q.kind, 'pending'); s.set = q.target!=null && q.target!==''; s.done = s.set && s.have >= +q.target; s.detail = s.set ? s.have+' of '+q.target+' hours approved' : 'Target to be set by your educator'; }
     else if (q.kind==='assignments') { const ok = asg.filter(l => A.subStatus(r, l.id)==='approved').length; s.have = ok; s.need = asg.length; s.done = asg.length>0 && ok===asg.length; s.detail = asg.length ? ok+' of '+asg.length+' approved' : 'No required assignments yet'; s.set = asg.length>0; }
     else if (q.kind==='written' || q.kind==='practical') { const a = ((r.assess||{})[p.id]||{})[q.id]; const sd = A.std(p); s.done = !!(a && a.status==='passed'); s.detail = a ? (a.status==='passed' ? 'Passed '+A.fmtDate(a.at)+(a.score!=null&&a.score!==''?' · '+a.score+'%':'') : 'Not yet passed'+(a.score!=null&&a.score!==''?' · '+a.score+'%':'')) : 'Not yet assessed'; s.fb = a && a.fb; s.pass = sd[q.kind]; s.tries = (a && a.tries) || 0; }
+    else if (q.kind==='anatomy') { const ex = A.examCfg(p); const at = A.examAttempts(r, p.id); const ok = at.find(x => x.status==='approved' && x.score >= ex.pass); const last = at[at.length-1]; s.done = !!ok; s.pass = ex.pass; s.tries = at.length;
+      s.detail = ok ? 'Passed '+ok.score+'% · approved '+A.fmtDate(ok.rAt||ok.at) : last ? 'Latest attempt '+last.score+'% · '+({submitted:'awaiting educator review', returned:'returned by your educator', approved:'reviewed'})[last.status] : ex.status==='approved' ? 'Not yet taken' : 'Examination content in draft, pending professional review'; s.fb = last && last.fb; }
     else if (q.kind==='tuition') { const t = (r.paid||{})[p.id]; s.done = !!t; s.detail = t ? 'Paid in full '+A.fmtDate(t.at) : 'Not yet paid in full'; }
     else if (q.kind==='approval') { const a = (r.approval||{})[p.id]; s.done = !!a; s.detail = a ? 'Approved by '+a.by+' on '+A.fmtDate(a.at) : 'Given once every other requirement is complete'; }
     return s; });
   const others = out.filter(s => s.q.kind!=='approval');
   return {items: out, ready: others.length>0 && others.every(s=>s.done), complete: out.length>0 && out.every(s=>s.done), pct: out.length ? Math.round(out.filter(s=>s.done).length/out.length*100) : 0};
 };
+
+/* ---------- Anatomy & Movement Science Examination (Dec 2026) ----------
+   Separate from the written and practical assessments; all three must be passed. Question content stays in draft until an
+   admin records a professional review (p.exam.status = 'approved'). Results: r.exam[pid] = [{id, at, ans, score, bySec, status, fb, by, rAt}]. */
+A.examCfg = (p) => Object.assign({status:'draft', pass:(FH.anatExam||{}).pass||80, review:null}, (p && p.exam) || {});
+A.examEdits = () => A.get('examEdits', {});
+A.examQs = (pid) => { const E = FH.anatExam; if (!E) return []; const ed = A.examEdits(); const pk = pid==='ry' ? 'reformer-yin' : pid;
+  return E.shared.concat(E.method[pk] || []).map(q => ed[q.id] ? Object.assign({}, q, ed[q.id]) : q); };
+A.examReady = (pid) => { const qs = A.examQs(pid); return qs.length===(FH.anatExam||{}).n && qs.every(q => q.q && q.o.every(Boolean)); };
+A.examAttempts = (r, pid) => (((r||{}).exam||{})[pid]) || [];
+A.examGrade = (pid, ans) => { const qs = A.examQs(pid); const by = {}; let c = 0;
+  qs.forEach(q => { const b = by[q.sec] = by[q.sec] || {c:0, n:0}; b.n++; if (+ans[q.id]===q.a) { b.c++; c++; } });
+  return {score: qs.length ? Math.round(c/qs.length*100) : 0, correct:c, total:qs.length, bySec:by}; };
+/* stable per-question option order so the correct answer is not always in the same place */
+A.examOrder = (q) => { let h = 0; for (const ch of q.id) h = (h*31 + ch.charCodeAt(0)) >>> 0; const idx = q.o.map((_,i)=>i); for (let i = idx.length-1; i>0; i--) { h = (h*1103515245 + 12345) >>> 0; const j = h % (i+1); [idx[i], idx[j]] = [idx[j], idx[i]]; } return idx; };
+A.migrateExam = () => { if (A.get('m.exam', 0)) return; const ps = A.get('programs', null); if (!ps) return;
+  ps.forEach(p => { p.reqs = p.reqs||[]; const at = (k) => { const i = p.reqs.findIndex(q => ['written','practical','tuition','approval'].includes(q.kind)); return i<0 ? p.reqs.length : i; };
+    if (!p.reqs.some(q=>q.kind==='written')) { const i = p.reqs.findIndex(q => ['tuition','approval'].includes(q.kind)); p.reqs.splice(i<0?p.reqs.length:i, 0, {id:'q-wr', kind:'written'}, {id:'q-pr', kind:'practical'}); }
+    if (!p.reqs.some(q=>q.kind==='anatomy')) p.reqs.splice(at(), 0, {id:'q-an', kind:'anatomy'});
+    if (!p.exam) p.exam = {status:'draft', pass:80, review:null}; });
+  A.set('programs', ps); A.set('m.exam', 1); };
+
+/* ---------- training pathways (Dec 2026): flowbarre 100-hour, Fully Online or Hybrid ----------
+   Same curriculum, standards and 100 hours. Only the 9 hours of guided practical instruction change: online or in person.
+   Assigned per cohort (c.pathway) or per student (r.enroll[pid].pathway overrides the cohort). The revised syllabus is pending BFA review. */
+A.PATHS = {
+  online:{label:'Fully Online', short:'Online', ip:'Guided practical instruction (online)', ipHow:'9 hours, completed online with your educator. Logged and approved by an educator.', prac:'Remote practical assessment by video submission'},
+  hybrid:{label:'Hybrid', short:'Hybrid', ip:'Guided practical instruction (in person)', ipHow:'9 hours, completed in person at the studio. Logged and approved by an educator.', prac:'Practical assessment in person (video submission if your educator arranges a remote assessment)'}
+};
+A.pathsFor = (p) => (p && p.pathways) || null;
+A.pathOf = (p, r) => { if (!A.pathsFor(p)) return null; const en = ((r||{}).enroll||{})[p.id] || {}; const c = (p.cohorts||[]).find(x => x.id===en.cohort) || {};
+  return en.pathway || c.pathway || 'hybrid'; };
+A.pathSrc = (p, r) => { const en = ((r||{}).enroll||{})[p.id] || {}; return en.pathway ? 'student' : 'cohort'; };
+A.migratePath = () => { if (A.get('m.path', 0)) return; const ps = A.get('programs', null); if (!ps) return;
+  const fb = ps.find(p => p.id==='flowbarre'); if (fb) { fb.pathways = ['online','hybrid']; (fb.cohorts||[]).forEach(c => { if (!c.pathway) c.pathway = 'hybrid'; }); }
+  A.set('programs', ps); A.set('m.path', 1); };
+/* video submissions for remote practical assessments: r.prac[pid] = [{id, at, url, file, note, status:'submitted'|'reviewed'|'returned', fb, by, rAt}] */
+A.pracVids = (r, pid) => (((r||{}).prac||{})[pid]) || [];
 A.certAvailable = (p, r) => A.reqStatus(p, r).complete && !!(r.cert||{})[p.id];
 
 /* ---------- uploaded files: this browser's IndexedDB ---------- */

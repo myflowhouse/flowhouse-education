@@ -25,6 +25,19 @@ C.cats = [
   {id:'pt',   label:'Practice teaching and mentorship',           h:15, how:'Modules 09 and 11 lessons, supervised classes and approved teaching and mentorship logs.'},
   {id:'as',   label:'Assessments',                                h:5,  how:'Module 12: written exam, practical exam and final submissions, once passed.'}
 ];
+/* ---------- revised syllabus (Dec 20, 2026): two enrollment pathways. PENDING BFA REVIEW: the confirmed allocation above is unchanged. ---------- */
+C.syllabusRev = {status:'pending-bfa', date:'2026-12-20',
+  summary:'Two enrollment pathways, Fully Online and Hybrid. Both share the same curriculum, educational standards and 100 total training hours. Only the delivery of the 9 hours of guided practical instruction changes.',
+  rows:[
+    ['Guided practical instruction (9 hours)','Completed online with a Flowhouse educator','Completed in person at the studio'],
+    ['Online modules, quizzes and written exam','Same','Same'],
+    ['Anatomy & Movement Science Examination','Same','Same'],
+    ['Observation hours (10)','Digital observation log; in person, live online or recorded classes','Digital observation log; in person, live online or recorded classes'],
+    ['Personal practice (15)','Digital practice log','Digital practice log'],
+    ['Practice teaching and mentorship (15)','Digital practice-teaching log with video links; educator feedback on each entry','Digital practice-teaching log; educator feedback on each entry'],
+    ['Practical exam','Remote assessment by video submission, scored on the same rubric','In person (video submission if a remote assessment is arranged)'],
+    ['Educator feedback','On every log, video and exam, in the student portal','On every log, video and exam, in the student portal']],
+  assign:'The training format is assigned by cohort, or individually for a single student.'};
 C.logKinds = {obs:'Observation', pp:'Personal practice', pt:'Practice teaching', mt:'Mentorship'}; // mt counts toward pt
 
 /* ---------- BFA alignment: checked against the official 2026 BFA Education Partner guideline requirements and application (received December 14, 2026; kept off the public site). Exam details come from BFA public pages. ---------- */

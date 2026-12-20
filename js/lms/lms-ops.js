@@ -113,6 +113,8 @@ const DEC = [
   {id:'d-faculty', t:'Faculty appointments', d:'Proposed educator roles (in the private rates file), and your own title.'},
   {id:'d-refunds', t:'Refund policy and enrollment agreement', d:'Kept in draft until regulatory requirements are confirmed.'},
   {id:'d-foundations', t:'Shared foundational content', d:'Which existing lessons become shared modules for every program.'},
+  {id:'d-anat-review', t:'Anatomy exam professional review', d:'Anatomy & Movement Science Examination (50 questions, 80% to pass) is in draft for every program. Needs a qualified reviewer before students can take it. FlowSculpt method questions still to be written.'},
+  {id:'d-fb-paths', t:'flowbarre pathways: BFA review', d:'Revised syllabus adds Fully Online alongside Hybrid. Same curriculum, standards and 100 hours. Pending BFA review before it is presented as BFA-aligned.'},
   {id:'d-ry-launch', t:'Reformer Yin return', d:'Paused and hidden everywhere. Planned to come back in about three months.'},
   {id:'d-ff-curriculum', t:'FlowFormer online hours vs lesson time', d:'Check the published online study hours against the lesson time in the portal.'}
 ];

@@ -512,3 +512,19 @@ fieldset.ad-f{border-top:1px solid var(--ac-rule);padding-top:1rem}
 .ad-bar i{display:block;height:100%;background:var(--ac-ink)}
 .ad-note+.ad-sum,.ad-note+.ad-card,.ad-mut+.ad-card,.ad-mut+.ad-sum,.ad-mut+form{margin-top:1rem}
 .ad-tbl select.ad-in,.ad-tbl select{min-width:7.5rem}
+/* anatomy exam + practical video (Dec 2026) */
+.ac-exam__intro{margin-bottom:1.6rem}.ac-exam__intro h2{margin:.2rem 0 .4rem}
+.ac-exam .ac-note{font-size:.92rem;color:inherit;background:var(--ac-paper);border:1px solid var(--ac-rule);border-radius:12px;padding:1rem 1.2rem;margin:0 0 1.6rem}
+.ac-exam .ac-note--draft{border-color:var(--ac-acc)}
+.ac-exam__sec{border:0;border-top:1px solid var(--ac-rule);padding:1.2rem 0 0;margin:0 0 1.6rem}
+.ac-exam__sec legend{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding-right:.8rem}
+.ac-exam__q{margin:0 0 1.4rem}.ac-exam__q p{margin:0 0 .5rem}
+.ac-exam__o{display:flex;gap:.55rem;align-items:flex-start;padding:.35rem 0;cursor:pointer}
+.ac-exam__fig{position:relative;max-width:440px;margin:0 0 .7rem;border-radius:10px;overflow:hidden;border:1px solid var(--ac-rule)}
+.ac-exam__fig img{display:block;width:100%;height:auto}
+.ac-exam__fig i{position:absolute;transform:translate(-50%,-50%);width:1.7rem;height:1.7rem;border-radius:50%;background:#111;color:#fff;font:600 .78rem/1.7rem var(--font-sans,system-ui);text-align:center;font-style:normal;box-shadow:0 0 0 3px #fff}
+.ad-tag{display:inline-block;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:.1rem .55rem;vertical-align:middle;opacity:.8}
+.ad-tag--ok{color:#3f6b3a}
+.ad-warn{border-left:3px solid #b5652c;padding:.4rem .8rem;margin:.6rem 0}
+.ad-exq{margin:0 0 1.2rem;padding-left:1.4rem}.ad-exq li{margin:.3rem 0}.ad-exq summary{cursor:pointer}
+.ad-span2{grid-column:span 2;align-self:end}
