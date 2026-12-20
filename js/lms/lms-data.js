@@ -52,7 +52,56 @@ A.REQ = {
   practical:{label:'Practical assessment', unit:'', how:'Marked passed by an educator'},
   approval:{label:'Final educator approval', unit:'', how:'Given by the program educator once everything else is complete'}
 };
+A.REQ.tuition = {label:'Tuition paid in full', unit:'', how:'Marked paid by an admin'};
 A.HOURCATS = ['attendance','observation','practice','teaching'];
+
+/* ---------- curriculum architecture (Dec 2026): three stages ----------
+   Every module belongs to a stage. The default follows the shared framework and can be changed per module. */
+A.STAGES = [['foundations','Foundations'],['application','Application'],['certification','Certification']];
+A.STAGE_BY_KEY = {orientation:'foundations', m01:'foundations', m02:'foundations', m03:'foundations', m04:'application', m05:'application', m06:'application', m07:'application', m08:'application', m09:'certification'};
+A.stageOf = (m) => m.stage || A.STAGE_BY_KEY[m.key] || 'application';
+A.stageName = (k) => (A.STAGES.find(x=>x[0]===k)||[,''])[1];
+/* Shared foundational content planned for all four programs. Each unit lists the existing lessons that already
+   cover it in each program (references only: nothing is moved, merged or rewritten without Samantha's approval). */
+A.FOUNDATIONS = [
+  {id:'fd-orientation', t:'Orientation', keys:['orientation']},
+  {id:'fd-anatomy', t:'Functional anatomy', keys:['m02'], rx:/anatom|muscle|bone|joint|spine|pelvi|core|breath|fascia|nervous|body/i},
+  {id:'fd-biomech', t:'Biomechanics and exercise science', keys:['m02','m03'], rx:/biomech|force|lever|load|spring|resist|alignment|plane|science|stabil|posture|neutral/i},
+  {id:'fd-teaching', t:'The art of teaching', keys:['m05','m06'], rx:null},
+  {id:'fd-everybody', t:'Teaching every body', keys:['m07'], rx:null},
+  {id:'fd-ethics', t:'Professional ethics and scope of practice', keys:[], rx:/ethic|scope|refer|professional|contraindic|safety/i},
+  {id:'fd-experience', t:'The Flowhouse experience', keys:['m08'], rx:null}
+];
+A.FD_ST = {planned:'Planned', drafting:'Drafting', review:'In review', approved:'Approved by Sam'};
+A.foundationPlan = () => A.get('foundations', {});
+A.foundationSources = (f, p) => { const mods = A.modules(p, {all:true}); let L = [];
+  if (f.keys.length) { const inK = mods.filter(m => f.keys.includes(m.key)).flatMap(m => (m.lessons||[]).map(l => Object.assign({}, l, {_m:m})));
+    L = f.rx ? inK.filter(l => f.rx.test(l.title)) : inK; if (!L.length) L = inK; }
+  else if (f.rx) L = mods.flatMap(m => (m.lessons||[]).filter(l => f.rx.test(l.title)).map(l => Object.assign({}, l, {_m:m})));
+  return L; };
+
+/* ---------- module release controls ----------
+   Rules combine in this order: program default < cohort < module < module-for-cohort; a student override wins.
+   Switch values are 'on', 'off' or '' (inherit). quiz is a minimum score (%) on the previous module's knowledge checks. */
+A.GATES = {after:'Previous module completed', quiz:'Minimum quiz score', asg:'Assignments approved', attend:'In-person attendance verified', approve:'Educator approval'};
+A.gateRules = (p, m, cid) => { const out = {}; [p.gate, (p.gateC||{})[cid], m.gate, (m.gateC||{})[cid]].forEach(g => Object.entries(g||{}).forEach(([k,v]) => { if (v!=='' && v!=null) out[k] = v; })); return out; };
+A.lockInfo = (m, r, pid) => { const p = A.prog(pid); if (!p) return null; const cid = ((r.enroll||{})[pid]||{}).cohort; const ov = (((r.gate||{})[pid])||{})[m.id] || {};
+  if (ov.mode==='open') return null;
+  if (ov.mode==='hold') return {why:'Opens when your educator releases it', short:'Held by your educator'};
+  const d = ov.date || (cid && (m.release||{})[cid]); if (d && d > A.today()) return {why:'Opens '+A.fmtDate(d), short:'Opens '+A.fmtDate(d), date:d};
+  const g = A.gateRules(p, m, cid); const mods = A.modules(p); const i = mods.findIndex(x => x.id===m.id); const prev = i > 0 ? mods.slice(0, i).reverse().find(x => A.lessons(x).length) : null;
+  if (prev) { const pn = prev.kicker+' '+prev.title;
+    if (g.after==='on' && A.modProgress(prev, r).pct < 100) return {why:'Complete '+pn+' first', short:'Complete '+prev.kicker+' first'};
+    if (+g.quiz > 0) { const qs = A.lessons(prev).filter(l => l.type==='quiz' || (l.quiz && l.quiz.qs && l.quiz.qs.length)); const low = qs.filter(l => ((r.quiz||{})[l.id]||{}).best == null || r.quiz[l.id].best < +g.quiz);
+      if (low.length) return {why:'Score '+g.quiz+'% or higher on the '+prev.kicker+' knowledge check'+(low.length>1?'s':''), short:g.quiz+'% on '+prev.kicker+' quiz'}; }
+    if (g.asg==='on') { const as = A.lessons(prev).filter(l => l.assignment && l.assignment.required!==false); if (as.some(l => A.subStatus(r, l.id)!=='approved')) return {why:'Opens when your '+prev.kicker+' assignment is approved', short:'Assignment approval'}; } }
+  if (g.attend==='on' && !(((r.attend||{})[pid])||{})[m.id]) return {why:'Opens once your in-person attendance is verified', short:'Attendance check'};
+  if (g.approve==='on' && !(((r.modOk||{})[pid])||{})[m.id]) return {why:'Opens with your educator\u2019s approval', short:'Educator approval'};
+  return null; };
+
+/* ---------- assessment standards (proposed, draft until Samantha's final review) ---------- */
+A.STD_PROPOSED = {status:'draft', kc:80, written:80, practical:80, safety:[], freeRe:1, reFee:'$75'};
+A.std = (p) => Object.assign({}, A.STD_PROPOSED, (p||{}).std||{});
 
 /* ---------- reading the existing manuals ---------- */
 const words = (t) => { const b = (t && t.blocks) || []; let n = 0; b.forEach(x => (x.p||[]).forEach(p => n += String(p.t||'').split(/\s+/).length)); return n; };
@@ -217,7 +266,9 @@ A.init = () => {
     try { const r = FH.cs && FH.cs.get(); if (r && r.done) Object.keys(r.done).forEach(id => { me.done['L-'+id] = me.done['L-'+id] || Date.now(); }); } catch(e){}
     A.putRec(me); A.set('seed', SEED);
   }
-  A.migrateLoc();
+  A.migrateLoc(); A.migrateCap(); A.migrateCap12(); A.migrateStd();
+  /* earlier single team rate -> per program */
+  const st = A.get('settings', null); if (st && st.teamRate && !st.teamRates) { st.teamRates = {}; ['flowformer','flowbarre','reformer-yin'].forEach(k => st.teamRates[k] = st.teamRate); delete st.teamRate; A.set('settings', st); }
 };
 A.programs = () => A.get('programs', []);
 /* v6 (no reseed): in-studio training runs at Flowhouse, Rehoboth Beach, so cohorts without a location get it */
@@ -238,7 +289,33 @@ A.saveLocations = (L) => A.set('locations', L);
 A.locName = (id) => (A.locations().find(l => l.id===id)||{}).name || '';
 A.cohortOf = (p, r) => { const e = ((r||{}).enroll||{})[p.id] || {}; return (p.cohorts||[]).find(c => c.id===e.cohort) || (p.cohorts||[])[0] || {}; };
 A.seatsTaken = (p, cid) => A.students().filter(s => { const e = (A.rec(s.id).enroll||{})[p.id]; return e && e.cohort===cid && e.status!=='withdrawn'; }).length;
-A.settings = () => Object.assign({teamRate:'', partner:[], manuals:{}}, A.get('settings', {}));
+A.settings = () => Object.assign({teamRates:{}, partner:[], budget:[], capDefaults:{}}, A.get('settings', {}));
+/* default seats per program at Rehoboth Beach (Samantha, Dec 2026). Editable per location in Enrollment settings
+   and per cohort in each program's Cohorts & calendar tab. */
+A.CAP_DEFAULT = {'loc-rb':{flowformer:12, flowbarre:12, 'reformer-yin':12, flowsculpt:12}};
+A.capDefault = (loc, pid) => { const c = (A.settings().capDefaults||{})[loc]; if (c && c[pid]!==undefined && c[pid]!=='') return c[pid]; return ((A.CAP_DEFAULT[loc]||{})[pid]) || ''; };
+A.migrateCap = () => { if (A.get('m.cap', 0)) return; const ps = A.get('programs', null); if (!ps) return; ps.forEach(p => (p.cohorts||[]).forEach(c => { if ((c.capacity===''||c.capacity==null) && c.location) c.capacity = A.capDefault(c.location, p.id); })); A.set('programs', ps); A.set('m.cap', 1); };
+A.migrateCap12 = () => { if (A.get('m.cap12', 0)) return; const ps = A.get('programs', null); if (!ps) return; const OLD = {flowformer:10, flowbarre:15, 'reformer-yin':10, flowsculpt:15};
+  ps.forEach(p => (p.cohorts||[]).forEach(c => { if (c.location==='loc-rb' && !c.studio && (c.capacity===''||c.capacity==null||+c.capacity===OLD[p.id])) c.capacity = A.capDefault('loc-rb', p.id); })); A.set('programs', ps); A.set('m.cap12', 1); };
+/* v7: every program gets the 'Tuition paid in full' requirement (before final approval); standards start as the proposed draft */
+A.migrateStd = () => { if (A.get('m.std', 0)) return; const ps = A.get('programs', null); if (!ps) return;
+  ps.forEach(p => { p.reqs = p.reqs||[]; if (!p.reqs.some(q=>q.kind==='tuition')) { const i = p.reqs.findIndex(q=>q.kind==='approval'); p.reqs.splice(i<0?p.reqs.length:i, 0, {id:'q-tu', kind:'tuition'}); } if (!p.std) p.std = A.clone(A.STD_PROPOSED); });
+  A.set('programs', ps); A.set('m.std', 1); };
+A.money = (v) => { const n = parseFloat(String(v==null?'':v).replace(/[^0-9.\-]/g,'')); return isNaN(n) ? 0 : n; };
+A.usd = (n) => '$'+(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits: n%1?2:0, maximumFractionDigits:2});
+/* private business stores (browser only until a backend exists): manual shop, studio partners, compliance */
+A.shop = () => Object.assign({products:[], shipping:[], orders:[]}, A.get('shop', {}));
+A.saveShop = (o) => A.set('shop', o);
+A.seedShop = () => { const sh = A.shop(); if (sh.products.length) return; sh.products = A.programs().filter(p=>['flowformer','flowbarre','reformer-yin'].includes(p.id)).map(p => ({id:'pm-'+p.id, pid:p.id, title:'Printed '+p.name+' manual', price:'', status:'draft', stock:'', sku:''})); A.saveShop(sh); };
+A.partners = () => A.get('partners', []);
+A.savePartners = (L) => A.set('partners', L);
+A.compliance = () => A.get('compliance', null) || {items:[
+  {id:'de-school', t:'Delaware training-school approval', d:'Whether Delaware\u2019s private occupational training school rules apply to flowhouse education, and what approval is needed.', status:'not-started', notes:''},
+  {id:'agreement', t:'Enrollment agreement review', d:'Legal review of the student enrollment agreement before it is published or signed.', status:'not-started', notes:''},
+  {id:'refunds', t:'Refund policy review', d:'Confirm the 72-hour cancellation, withdrawal refunds and deposits meet applicable requirements. No nonrefundable deposit until this is confirmed.', status:'not-started', notes:''},
+  {id:'partner-agreements', t:'Private studio training agreement review', d:'Legal review of the studio training agreement template, including method licensing rights.', status:'not-started', notes:''}
+ ], corr:[], docs:[]};
+A.saveCompliance = (o) => A.set('compliance', o);
 A.saveSettings = (o) => A.set('settings', o);
 /* the enrollment agreement follows the training policies: it stays a draft until Samantha approves it */
 A.agreementFinal = () => ((FH.site.policies||{}).status === 'final');
@@ -247,29 +324,30 @@ A.educators = () => A.get('educators', []);
 A.students = () => A.get('students', []);
 
 /* modules resolve shared links: {sharedRef:id} pulls a module from the shared library */
-A.modules = (p, opts) => (p.modules||[]).map(m => { if (!m.sharedRef) return m; const s = A.shared().find(x=>x.id===m.sharedRef); return s ? Object.assign({}, s, {id:m.id, sharedRef:m.sharedRef, kicker:m.kicker||s.kicker, release:m.release||{}, status:m.status||s.status}) : m; })
+A.modules = (p, opts) => (p.modules||[]).map(m => { if (!m.sharedRef) return m; const s = A.shared().find(x=>x.id===m.sharedRef); return s ? Object.assign({}, s, {id:m.id, sharedRef:m.sharedRef, kicker:m.kicker||s.kicker, release:m.release||{}, gate:m.gate||{}, gateC:m.gateC||{}, stage:m.stage||s.stage, status:m.status||s.status}) : m; })
   .filter(m => (opts && opts.all) || m.status !== 'draft');
 A.lessons = (m, opts) => (m.lessons||[]).filter(l => (opts && opts.all) || l.status !== 'draft');
 A.allLessons = (p, opts) => A.modules(p, opts).flatMap(m => A.lessons(m, opts).map(l => Object.assign({}, l, {_m:m})));
 A.findLesson = (p, lid) => A.allLessons(p, {all:true}).find(l => l.id === lid);
 
 /* ---------- student records ---------- */
-const blank = (id) => ({id, enroll:{}, done:{}, last:{}, bm:[], quiz:{}, subs:{}, hours:[], assess:{}, approval:{}, cert:{}, fb:[], ack:{}});
+const blank = (id) => ({id, enroll:{}, done:{}, last:{}, bm:[], quiz:{}, subs:{}, hours:[], assess:{}, approval:{}, cert:{}, fb:[], ack:{}, gate:{}, attend:{}, modOk:{}, paid:{}});
 A.rec = (sid) => Object.assign(blank(sid||'me'), A.get('rec.'+(sid||'me'), {}));
 A.putRec = (r) => A.set('rec.'+r.id, r);
 A.editRec = (sid, fn) => { const r = A.rec(sid); fn(r); A.putRec(r); return r; };
 A.sid = () => 'me';
 
 /* release by cohort */
-A.opensOn = (m, r, pid) => { const c = ((r.enroll||{})[pid]||{}).cohort; const d = c && (m.release||{})[c]; return d && d > A.today() ? d : null; };
+A.opensOn = (m, r, pid) => { const x = A.lockInfo(m, r, pid); return x ? x.date || null : null; };
+A.locked = (m, r, pid) => A.lockInfo(m, r, pid);
 
 /* progress */
 A.progress = (p, r) => { const L = A.allLessons(p); const d = L.filter(l => r.done[l.id]).length; return {d, n:L.length, pct: L.length ? Math.round(d/L.length*100) : 0}; };
 A.modProgress = (m, r) => { const L = A.lessons(m); const d = L.filter(l => r.done[l.id]).length; return {d, n:L.length, pct: L.length ? Math.round(d/L.length*100) : 0, min: L.reduce((a,l)=>a+(+l.min||0),0)}; };
 A.resume = (p, r) => { const L = A.allLessons(p); const last = r.last[p.id]; const i = L.findIndex(l=>l.id===last);
   if (i >= 0 && !r.done[L[i].id]) return L[i];
-  const after = i >= 0 ? L.slice(i+1).find(l => !r.done[l.id] && !A.opensOn(l._m, r, p.id)) : null;
-  return after || L.find(l => !r.done[l.id] && !A.opensOn(l._m, r, p.id)) || L[0] || null; };
+  const after = i >= 0 ? L.slice(i+1).find(l => !r.done[l.id] && !A.locked(l._m, r, p.id)) : null;
+  return after || L.find(l => !r.done[l.id] && !A.locked(l._m, r, p.id)) || L[0] || null; };
 A.fmtMin = (m) => { m = +m||0; if (!m) return ''; const h = Math.floor(m/60), mm = m%60; return h ? h+' hr'+(mm?' '+mm+' min':'') : mm+' min'; };
 
 /* assignments */
@@ -287,7 +365,8 @@ A.reqStatus = (p, r) => {
     if (q.kind==='coursework') { s.have = pr.pct; s.need = q.target||100; s.done = pr.n>0 && pr.pct >= s.need; s.detail = pr.d+' of '+pr.n+' lessons'; }
     else if (A.HOURCATS.includes(q.kind)) { s.have = A.hoursBy(r, p.id, q.kind, 'approved'); s.pending = A.hoursBy(r, p.id, q.kind, 'pending'); s.set = q.target!=null && q.target!==''; s.done = s.set && s.have >= +q.target; s.detail = s.set ? s.have+' of '+q.target+' hours approved' : 'Target to be set by your educator'; }
     else if (q.kind==='assignments') { const ok = asg.filter(l => A.subStatus(r, l.id)==='approved').length; s.have = ok; s.need = asg.length; s.done = asg.length>0 && ok===asg.length; s.detail = asg.length ? ok+' of '+asg.length+' approved' : 'No required assignments yet'; s.set = asg.length>0; }
-    else if (q.kind==='written' || q.kind==='practical') { const a = ((r.assess||{})[p.id]||{})[q.id]; s.done = !!(a && a.status==='passed'); s.detail = a ? (a.status==='passed' ? 'Passed '+A.fmtDate(a.at) : 'Not yet passed') : 'Not yet assessed'; s.fb = a && a.fb; }
+    else if (q.kind==='written' || q.kind==='practical') { const a = ((r.assess||{})[p.id]||{})[q.id]; const sd = A.std(p); s.done = !!(a && a.status==='passed'); s.detail = a ? (a.status==='passed' ? 'Passed '+A.fmtDate(a.at)+(a.score!=null&&a.score!==''?' · '+a.score+'%':'') : 'Not yet passed'+(a.score!=null&&a.score!==''?' · '+a.score+'%':'')) : 'Not yet assessed'; s.fb = a && a.fb; s.pass = sd[q.kind]; s.tries = (a && a.tries) || 0; }
+    else if (q.kind==='tuition') { const t = (r.paid||{})[p.id]; s.done = !!t; s.detail = t ? 'Paid in full '+A.fmtDate(t.at) : 'Not yet paid in full'; }
     else if (q.kind==='approval') { const a = (r.approval||{})[p.id]; s.done = !!a; s.detail = a ? 'Approved by '+a.by+' on '+A.fmtDate(a.at) : 'Given once every other requirement is complete'; }
     return s; });
   const others = out.filter(s => s.q.kind!=='approval');

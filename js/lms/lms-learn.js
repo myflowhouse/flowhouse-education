@@ -46,8 +46,24 @@ const enrollCard = (p, r) => { const fin = A.agreementFinal(); const ack = (r.ac
      : ack?`<p class="ac-kv"><span>Agreement</span><b>Acknowledged ${A.fmtDate(ack.at)}</b></p>`
      : `<label class="ac-ack"><input type="checkbox" data-change="acAck" data-pid="${p.id}"> I have read and agree to the <a href="#/policies">enrollment agreement and training policies</a>.</label>`}
     <p class="ac-acts"><button class="ac-btn" disabled title="${!fin?'Available once the enrollment agreement is final':!ack?'Acknowledge the enrollment agreement first':'Online payment is not connected yet'}">Pay tuition</button></p>
-    <p class="ac-note">Online payment is not connected yet. For tuition and payment plans, write to <a href="mailto:${em}">${em}</a>. Printed manuals are not included in tuition and can be ordered separately by email.</p></section>`; };
+    <p class="ac-note">Online payment is not connected yet. For tuition and payment plans, write to <a href="mailto:${em}">${em}</a>. Printed manuals are not included in tuition and can be ordered from Manuals & Resources.</p></section>`; };
 FH.changes.acAck = (el) => { if (!el.checked || !A.agreementFinal()) return; A.editRec(A.sid(), r => { r.ack = r.ack||{}; r.ack[el.dataset.pid] = {at:A.today()}; }); FH.toast('Agreement acknowledged'); FH.rerender(); };
+
+/* ---------- printed manual: student purchasing (orders are requests; payment needs a store backend) ---------- */
+const manualShop = (p) => { const sh = A.shop(); const pr = sh.products.find(x => x.pid===p.id && x.status==='live' && A.money(x.price)); const mine = sh.orders.filter(o => o.sid===A.sid() && o.items.some(it => (sh.products.find(x=>x.id===it.prod)||{}).pid===p.id));
+  const out = (x) => x.stock!=='' && x.stock!=null && +x.stock<=0;
+  return `<section class="ac-card ac-card--enroll"><header><h2>Printed manual</h2></header><p class="ac-muted">Your digital manual is included in tuition. A printed copy is optional and purchased separately.</p>
+   ${pr ? (out(pr) ? `<p class="ac-kv"><span>${esc(pr.title)}</span><b>Out of stock</b></p>` : `<form class="ac-order"><p class="ac-kv"><span>${esc(pr.title)}</span><b>${esc(pr.price)}</b></p>
+      <div class="ac-order__g"><label>Quantity<input name="qty" type="number" min="1" value="1"></label>${sh.shipping.length?`<label>Delivery<select name="ship">${sh.shipping.map(x=>`<option value="${esc(x.name)}">${esc(x.name)}${x.price?' · '+esc(x.price):''}</option>`).join('')}</select></label>`:''}<label>Name<input name="name" required></label><label>Email<input name="email" type="email"></label><label class="ac-order__w">Shipping address<input name="addr" placeholder="Street, city, state, ZIP"></label></div>
+      <p class="ac-acts"><button class="ac-btn" type="button" data-act="acOrder" data-prod="${pr.id}">Request printed manual</button></p><p class="ac-note">We\u2019ll confirm your order and payment by email from ${esc(FH.site.contactEmail)}. Online checkout is not connected yet.</p></form>`)
+    : `<p class="ac-note">Printed manual ordering opens once pricing is confirmed. To be notified, write to <a href="mailto:${esc(FH.site.contactEmail)}">${esc(FH.site.contactEmail)}</a>.</p>`}
+   ${mine.length?`<ul class="ac-dates">${mine.map(o=>`<li><time>${A.fmtDate(o.at)}</time><span>${o.items.map(it=>it.qty+' \u00d7 '+esc((sh.products.find(x=>x.id===it.prod)||{}).title||'')).join(', ')} · ${esc(o.status[0].toUpperCase()+o.status.slice(1))}${o.tracking?' · tracking '+esc(o.tracking):''}</span></li>`).join('')}</ul>`:''}</section>`; };
+FH.acts.acOrder = (el) => { const f = el.closest('form'); const d = Object.fromEntries(new FormData(f).entries()); if (!(d.name||'').trim()) { FH.toast('Add your name'); return; }
+  const sh = A.shop(); const o = {id:A.uid('ord'), at:A.today(), sid:A.sid(), name:d.name.trim(), email:(d.email||'').trim(), items:[{prod:el.dataset.prod, qty:+d.qty||1}], ship:d.ship||'', addr:(d.addr||'').trim(), status:'requested', tracking:''};
+  o.total = A.orderTotal ? A.orderTotal(sh, o) : 0; sh.orders.unshift(o); A.saveShop(sh);
+  const pr = sh.products.find(x=>x.id===el.dataset.prod)||{};
+  location.href = 'mailto:'+FH.site.contactEmail+'?subject='+encodeURIComponent('Printed manual order: '+pr.title)+'&body='+encodeURIComponent(`${o.items[0].qty} x ${pr.title} (${pr.price})\nDelivery: ${o.ship}\nName: ${o.name}\nEmail: ${o.email}\nAddress: ${o.addr}`);
+  FH.toast('Order requested'); FH.rerender(); };
 
 /* ---------- dashboard ---------- */
 FH.route('#/learn/:pid', (q, path) => { const {p, r, g} = progOr404(q.pid, path); if (!p) return g; FH._title = p.name;
@@ -81,8 +97,8 @@ FH.route('#/learn/:pid', (q, path) => { const {p, r, g} = progOr404(q.pid, path)
    </div>
    ${enrollCard(p, r)}
    <section class="ac-sec"><header class="ac-sech"><h2>Learning modules</h2><a href="#/learn/${p.id}/modules">All modules</a></header>
-    <div class="ac-strip">${mods.map(m => { const mp = A.modProgress(m, r); const lk = A.opensOn(m, r, p.id);
-      return `<a class="ac-tile" href="#/learn/${p.id}/modules?open=${esc(m.id)}"><figure><img ${A.imgAttr(m.cover)} alt="" loading="lazy">${lk?`<span class="ac-lock">${icon.lock} Opens ${A.fmtDate(lk)}</span>`:''}</figure><p class="ac-eyebrow">${esc(m.kicker)}</p><h3>${esc(m.title)}</h3>${mp.n?bar(mp.pct)+`<small>${mp.d}/${mp.n} lessons${mp.min?' · '+A.fmtMin(mp.min):''}</small>`:`<small>Lessons coming soon</small>`}</a>`; }).join('')}</div></section>
+    <div class="ac-strip">${mods.map(m => { const mp = A.modProgress(m, r); const lk = A.locked(m, r, p.id);
+      return `<a class="ac-tile" href="#/learn/${p.id}/modules?open=${esc(m.id)}"><figure><img ${A.imgAttr(m.cover)} alt="" loading="lazy">${lk?`<span class="ac-lock">${icon.lock} ${esc(lk.short)}</span>`:''}</figure><p class="ac-eyebrow">${esc(m.kicker)}</p><h3>${esc(m.title)}</h3>${mp.n?bar(mp.pct)+`<small>${mp.d}/${mp.n} lessons${mp.min?' · '+A.fmtMin(mp.min):''}</small>`:`<small>Lessons coming soon</small>`}</a>`; }).join('')}</div></section>
    ${r.fb.filter(f=>f.pid===p.id).length?`<section class="ac-sec"><header class="ac-sech"><h2>Feedback from your educator</h2></header>${r.fb.filter(f=>f.pid===p.id).slice(0,3).map(f=>`<blockquote class="ac-fb"><p>${esc(f.t)}</p><cite>${esc(f.by)} · ${A.fmtDate(f.at)}</cite></blockquote>`).join('')}</section>`:''}`;
   return shell(p, '', inner, {big:true});
 });
@@ -106,12 +122,12 @@ FH.route('#/learn/:pid/modules', (q, path) => { const {p, r, g} = progOr404(q.pi
   const open = A.get('open.'+p.id, null); const nx = A.resume(p, r);
   const mods = A.modules(p);
   const inner = `<div class="ac-mods__top"><p class="ac-muted">${mods.length} modules · ${A.allLessons(p).length} lessons</p><div><button class="ac-link" data-act="acModsAll" data-v="1">Expand all</button><button class="ac-link" data-act="acModsAll" data-v="0">Collapse all</button></div></div>
-   <div class="ac-mods">${mods.map(m => { const mp = A.modProgress(m, r); const lk = A.opensOn(m, r, p.id); const qo = FH.query().open; const isOpen = qo ? qo===m.id : open ? open.includes(m.id) : (nx && nx._m.id===m.id);
+   <div class="ac-mods">${mods.map((m, mi) => { const stg = A.stageOf(m); const sh = mi===0 || A.stageOf(mods[mi-1])!==stg; const mp = A.modProgress(m, r); const lk = A.locked(m, r, p.id); const qo = FH.query().open; const isOpen = qo ? qo===m.id : open ? open.includes(m.id) : (nx && nx._m.id===m.id);
      const L = A.lessons(m);
-     return `<details class="ac-mod" id="${esc(m.id)}" ${isOpen?'open':''} data-mid="${esc(m.id)}">
+     return (sh?`<p class="ac-stage"><b>${esc(A.stageName(stg))}</b><span>${mods.filter(x=>A.stageOf(x)===stg).length} modules</span></p>`:'') + `<details class="ac-mod" id="${esc(m.id)}" ${isOpen?'open':''} data-mid="${esc(m.id)}">
       <summary><figure><img ${A.imgAttr(m.cover)} alt="" loading="lazy"></figure>
         <div class="ac-mod__h"><p class="ac-eyebrow">${esc(m.kicker)}${m.sharedRef?' · Shared module':''}</p><h2>${esc(m.title)}</h2>
-          <p class="ac-mod__meta">${L.length?`<span>${mp.d} of ${mp.n} lessons</span><span>${A.fmtMin(mp.min)||'Time to be set'}</span>`:'<span>Lessons coming soon</span>'}${lk?`<span class="ac-lock">${icon.lock} Opens ${A.fmtDate(lk)}</span>`:''}</p>
+          <p class="ac-mod__meta">${L.length?`<span>${mp.d} of ${mp.n} lessons</span><span>${A.fmtMin(mp.min)||'Time to be set'}</span>`:'<span>Lessons coming soon</span>'}${lk?`<span class="ac-lock">${icon.lock} ${esc(lk.short)}</span>`:''}</p>
           ${L.length?`<div class="ac-mod__bar">${bar(mp.pct)}<b>${mp.pct}%</b></div>`:''}</div><i class="ac-mod__chev">${icon.chev}</i></summary>
       <div class="ac-mod__body">
         ${m.intro||m.objectives.length||m.checklist.length?`<div class="ac-mod__intro">${m.intro?`<div><h3>Introduction</h3><p>${esc(m.intro)}</p></div>`:''}${m.objectives.length?`<div><h3>Learning objectives</h3><ul>${m.objectives.map(o=>`<li>${esc(o)}</li>`).join('')}</ul></div>`:''}${m.checklist.length?`<div><h3>Completion checklist</h3><ul class="ac-check">${m.checklist.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>`:''}</div>`:''}
@@ -170,7 +186,7 @@ A.player = (l, m) => { const v = l.video || {};
 FH.route('#/learn/:pid/l/:lid', (q, path) => { const {p, r, g} = progOr404(q.pid, path); if (!p) return g;
   const L = A.allLessons(p); const i = L.findIndex(l => l.id===q.lid); const l = i>=0 ? L[i] : A.findLesson(p, q.lid); if (!l) return null;
   const m = l._m || A.modules(p,{all:true}).find(x=>(x.lessons||[]).some(y=>y.id===l.id)); FH._title = l.title;
-  const lk = m && A.opensOn(m, r, p.id); if (lk && !FH.can('admin')) return shell(p, 'modules', `<div class="ac-empty">${icon.lock}<h2>This module opens ${A.fmtDate(lk)}</h2><p><a class="tlink" href="#/learn/${p.id}/modules">Back to modules</a></p></div>`);
+  const lk = m && A.locked(m, r, p.id); if (lk && !FH.can('admin')) return shell(p, 'modules', `<div class="ac-empty">${icon.lock}<h2>This module is locked</h2><p>${esc(lk.why)}.</p><p><a class="tlink" href="#/learn/${p.id}/modules">Back to modules</a></p></div>`);
   A.editRec(A.sid(), x => { x.last[p.id] = l.id; x.lastAt = x.lastAt||{}; x.lastAt[p.id] = Date.now(); });
   const prev = L[i-1], next = L[i+1]; const done = !!r.done[l.id]; const bm = r.bm.includes(l.id);
   const B = A.renderBody(p, l); const sideOpen = A.get('side', true);
@@ -195,7 +211,7 @@ FH.route('#/learn/:pid/l/:lid', (q, path) => { const {p, r, g} = progOr404(q.pid
     ${B.obj.length?`<aside class="ac-obj"><h3>In this lesson you will</h3><ul>${B.obj.map(o=>`<li>${esc(o)}</li>`).join('')}</ul></aside>`:''}
     <div class="ac-read">${B.h || '<p class="ac-muted">The written lesson will appear here.</p>'}</div>
     ${res.length?`<section class="ac-res"><h3>Downloads</h3><ul>${res.map(x=>`<li><a ${x.fileId?`data-fid="${esc(x.fileId)}" data-name="${esc(x.name)}" href="#"`:`href="${esc(x.url||'#')}" target="_blank" rel="noopener"`}>${icon.dl}<span>${esc(x.name)}</span>${x.size?`<small>${Math.round(x.size/1024)} KB</small>`:''}</a></li>`).join('')}</ul></section>`:''}
-    ${B.quiz?qz(B.quiz, l.id, (l.quiz&&l.quiz.pass)||80):''}
+    ${B.quiz?qz(B.quiz, l.id, (l.quiz&&l.quiz.pass)||A.std(p).kc||80):''}
     ${B.checks.length?`<section class="ac-reflect"><h3>Check your understanding</h3><ol>${B.checks.map(c=>`<li>${esc(c)}</li>`).join('')}</ol></section>`:''}
     ${asgHtml}
     <section class="ac-notes"><label class="ac-lbl" for="acNote">My notes</label><textarea id="acNote" rows="3" data-input="acNote" data-lid="${esc(l.id)}" placeholder="Notes save automatically">${esc(notes)}</textarea><small class="ac-muted" id="acNoteS">${notes?'Saved':''}</small></section>
@@ -274,7 +290,7 @@ FH.route('#/learn/:pid/resources', (q, path) => { const {p, r, g} = progOr404(q.
   const row = (x) => `<li><a ${x.fileId?`data-fid="${esc(x.fileId)}" data-name="${esc(x.name)}" href="#"`:`href="${esc(x.href||x.url||'#')}" ${/^https?:/.test(x.href||x.url||'')?'target="_blank" rel="noopener"':''}`}>${icon.dl}<span>${esc(x.name)}${x.note?`<small>${esc(x.note)}</small>`:''}${x.l?`<small>${esc(x.l._m.kicker)} · ${esc(x.l.title)}</small>`:''}</span></a></li>`;
   FH.after(() => A.hydrate());
   return shell(p, 'resources', `<div class="ac-cols"><section><h2 class="ac-h3">Manuals & program documents</h2>${(p.resources||[]).length?`<ul class="ac-dl">${p.resources.map(row).join('')}</ul>`:'<p class="ac-muted">None yet.</p>'}</section>
-    <section><h2 class="ac-h3">Lesson downloads</h2>${lessonRes.length?`<ul class="ac-dl">${lessonRes.map(row).join('')}</ul>`:'<p class="ac-muted">Worksheets and handouts attached to lessons will collect here.</p>'}</section></div>`);
+    <section><h2 class="ac-h3">Lesson downloads</h2>${lessonRes.length?`<ul class="ac-dl">${lessonRes.map(row).join('')}</ul>`:'<p class="ac-muted">Worksheets and handouts attached to lessons will collect here.</p>'}</section></div>${manualShop(p)}`);
 });
 
 /* ---------- assignments ---------- */
@@ -337,7 +353,7 @@ FH.acts.acReply = (el) => { const f = el.closest('form'); const t = f.t.value.tr
 FH.route('#/learn/:pid/certification', (q, path) => { const {p, r, g} = progOr404(q.pid, path); if (!p) return g; FH._title = p.name+' certification';
   const cs = A.reqStatus(p, r); const issued = (r.cert||{})[p.id];
   return shell(p, 'certification', `<div class="ac-cert">
-   <div class="ac-cert__sum">${ring(cs.pct,96)}<div><h2>${cs.items.filter(s=>s.done).length} of ${cs.items.length} requirements complete</h2><p class="ac-muted">Certification is tracked separately from your online lessons. Your certificate becomes available only when every requirement is complete and approved by your educator.</p></div></div>
+   <div class="ac-cert__sum">${ring(cs.pct,96)}<div><h2>${cs.items.filter(s=>s.done).length} of ${cs.items.length} requirements complete</h2><p class="ac-muted">Certification is tracked separately from your online lessons. Your certificate becomes available only when every requirement is complete and approved by your educator.</p>${(()=>{ const sd = A.std(p); return sd.status==='final' ? `<p class="ac-muted">Passing standards: knowledge checks ${sd.kc}%, written exam ${sd.written}%, practical exam ${sd.practical}% with every safety criterion met.</p>` : `<p class="ac-muted">Passing standards for this program are being finalized and will be confirmed by your educator.</p>`; })()}</div></div>
    <ol class="ac-req">${cs.items.map(s => { const pct = s.need && typeof s.have==='number' && s.unit ? Math.min(100, Math.round(s.have/(+s.need||1)*100)) : (s.done?100:0);
      return `<li class="${s.done?'is-done':''}"><i>${s.done?icon.check:''}</i><div><h3>${esc(s.label)}</h3>${s.q.note?`<p>${esc(s.q.note)}</p>`:''}<p class="ac-muted">${esc(s.detail||s.how||'')}${s.pending?` · ${s.pending} hours awaiting approval`:''}</p>${s.unit && s.set!==false && s.need?bar(pct):''}${s.fb?`<blockquote class="ac-fb"><p>${esc(s.fb)}</p></blockquote>`:''}</div>
        <span class="ac-req__a">${s.q.kind==='coursework'?`<a class="ac-link" href="#/learn/${p.id}/modules">Lessons</a>`:A.HOURCATS.includes(s.q.kind)?`<a class="ac-link" href="#/learn/${p.id}/hours">Log hours</a>`:s.q.kind==='assignments'?`<a class="ac-link" href="#/learn/${p.id}/assignments">Assignments</a>`:''}</span></li>`; }).join('')}</ol>

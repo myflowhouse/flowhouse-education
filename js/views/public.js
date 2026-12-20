@@ -32,7 +32,7 @@ route('#/', () => {
       <div class="bb-card"><h3>Libraries &amp; reference</h3><p>Shared by every Flowhouse student and graduate.</p>
         ${row('#/library','The Movement Library')}${row('#/anatomy','The Anatomy Library')}${row('#/philosophy','Our Philosophy')}</div>
     </div>
-    <p class="bb-outro">Tuition and hours are listed on each program page. Training dates are shared privately with enrolled students. <a href="#/apply">Apply</a>, or bring your team through a <a href="#/partnerships">studio partnership</a>.</p>
+    <p class="bb-outro">Tuition and hours are listed on each program page. Training dates are shared privately with enrolled students. <a href="#/apply">Apply</a>, or bring the training to your studio with <a href="#/private-studio-training">Private Studio Training</a>.</p>
   </div></section>
   ${FH.sampleManuals()}
   <section class="bb-band bb-band--teal edu-strip"><div class="wrap">
@@ -86,11 +86,18 @@ function principles(src){
   return `<p class="lead mt-s">${esc(t.lede)}</p><dl class="kv mt">${hs.map(b=>`<dt>${esc(b.h)}</dt><dd>${esc(b.p[0].t)}</dd>`).join('')}</dl><p class="mt-s">${FH.srcTag(src,t.code,t.page)}</p>`;
 }
 
+/* curriculum counts come from the same academy data as the admin curriculum and the student portal */
+const A_les = (m) => { const n = FH.A.lessons(m).length; return n ? n+' lesson'+(n>1?'s':'') : 'lessons coming soon'; };
+const PC = {}; const pcount = (id) => { if (PC[id]) return PC[id]; const A = FH.A; let p = null;
+  try { p = (A.get('programs', null)||A.seedPrograms()).find(x=>x.id===id); } catch(e){}
+  if (!p) return (PC[id] = null);
+  const mods = A.modules(p); const by = A.STAGES.map(([k,t]) => ({k, t, mods:mods.filter(m=>A.stageOf(m)===k)}));
+  return (PC[id] = {mods, n:mods.length, lessons:mods.reduce((a,m)=>a+A.lessons(m).length,0), by}); };
 route('#/training', () => {
   FH._title='Teacher Training';
   const prog=(id)=>{const P=S.programs[id], C=FH.courses[id]; return `<article class="division"><div class="division__img">${img(P.hero,P.heroAlt,'','ph--43')}</div><div>
     <p class="eyebrow">${id==='flowformer'?'01':id==='flowbarre'?'02':'03'} · ${P.soon?'Coming soon':'Instructor training'}</p><h2 class="h1 mt-s">${esc(P.name)}<span class="dot">.</span></h2><p class="lede mt">${esc(P.strap)}</p><p class="body mt">${esc(P.overview)}</p>
-    <dl class="kv mt"><dt>Parts</dt><dd>${C.parts.length}${C.appendix?' + appendix':''}</dd><dt>Lessons</dt><dd>${C.lessons.length}</dd><dt>Hours</dt><dd>${tbc(P.hours[P.hours.length-1].v)}</dd><dt>Tuition</dt><dd>${tbc(P.pricing[0].v)}</dd></dl>
+    <dl class="kv mt">${(c=>c?`<dt>Modules</dt><dd>${c.n}, in three stages</dd><dt>Lessons</dt><dd>${c.lessons}</dd>`:'')(pcount(id))}<dt>Hours</dt><dd>${tbc(P.hours[P.hours.length-1].v)}</dd><dt>Tuition</dt><dd>${tbc(P.pricing[0].v)}</dd></dl>
     <a class="btn mt" href="#/${id}">View the program</a></div></article>`;};
   return `<section class="hero"><div class="wrap"><p class="eyebrow">Teacher Training</p><h1 class="h-hero mt">Three methods<span class="dot">.</span> One standard<span class="dot">.</span></h1><p class="lede mt">Phase One offers three instructor trainings. All three share the Anatomy Library and the Movement Library.</p></div></section>
   <section class="sec--tight"><div class="wrap">${prog('flowformer')}${prog('flowbarre')}${prog('reformer-yin')}</div></section>
@@ -119,10 +126,10 @@ function programPage(id){
   const lead=cut>0?ov.slice(0,cut+1):ov, rest=cut>0?ov.slice(cut+1):'';
   const hrs=P.hours.map(h=>h.v&&h.v.tbc?{tbc:1,label:h.k+' hours'}:(h.k==='Total'?'Total: '+h.v:h.v+' '+h.k.toLowerCase()));
   const body = {
-    curriculum:C.allParts.map(p=>`<a class="chap" href="#/course/${id}/part/${p.n}"><span class="chap__n">${typeof p.n==='number'?String(p.n).padStart(2,'0'):p.n}</span><div><div class="chap__t">${esc(p.title)}</div><p class="chap__d">${esc(p.intro)}</p></div><span class="xs muted">${p.lessons.length} lessons</span></a>`).join(''),
+    curriculum:((c)=>c?`<div class="stg mt-s">${c.by.filter(b=>b.mods.length).map(b=>`<div class="stg__c"><p class="eyebrow">${esc(b.t)}</p><ul class="list">${b.mods.map(m=>`<li>${esc(m.title)}<span class="xs muted"> · ${A_les(m)}</span></li>`).join('')}</ul></div>`).join('')}</div><p class="eyebrow mt">The manual, chapter by chapter</p>`:'')(pcount(id))+C.allParts.map(p=>`<a class="chap" href="#/course/${id}/part/${p.n}"><span class="chap__n">${typeof p.n==='number'?String(p.n).padStart(2,'0'):p.n}</span><div><div class="chap__t">${esc(p.title)}</div><p class="chap__d">${esc(p.intro)}</p></div><span class="xs muted">${p.lessons.length} lessons</span></a>`).join(''),
     prerequisites:list(P.prereq),
     faculty:`<div class="grid g3">${S.faculty.map(f=>`<div class="card--flat card"><p class="eyebrow">${esc(f.role)}</p><p class="h4">${tbc(f.name)}</p><p class="small">${tbc(f.bio)}</p></div>`).join('')}</div>`,
-    pricing:kv(P.pricing)+`<p class="small muted mt-s">Deposits are applied toward total tuition. Payment plans are available. Training dates are shared privately with enrolled students. Printed manuals are not included in tuition and can be purchased separately. Studios enrolling a group can ask about <a href="#/partnerships">preferred group tuition</a>. See our <a href="#/policies">training policies</a>.</p><a class="btn mt" href="#/apply?program=${id}">${P.soon?'Join the interest list':'Apply &amp; Enroll'}</a>`,
+    pricing:kv(P.pricing)+`<p class="small muted mt-s">Deposits are applied toward total tuition. Payment plans are available. Training dates are shared privately with enrolled students. Printed manuals are not included in tuition and can be purchased separately. Boutique studios can bring the training on site with <a href="#/private-studio-training">Private Studio Training</a>. See our <a href="#/policies">training policies</a>.</p><a class="btn mt" href="#/apply?program=${id}">${P.soon?'Join the interest list':'Apply &amp; Enroll'}</a>`,
     enroll:`<p class="body">${P.soon?'This training is coming soon. Join the interest list and we\u2019ll write to you when it opens.':'Apply, and we\u2019ll be in touch for a short conversation. Before you pay tuition you\u2019ll read and acknowledge the enrollment agreement. Once you\u2019re enrolled, your private training schedule and deadlines appear in your student portal.'} Questions? Write to <a href="mailto:${S.contactEmail}">${S.contactEmail}</a>.</p><a class="btn mt" href="#/apply?program=${id}">${P.soon?'Join the interest list':'Apply &amp; Enroll'}</a> <a class="btn btn--ghost mt" href="downloads/flowhouse-${id}-sample-manual.pdf" download>Download a sample manual</a>`,
     faq:P.faq.map(q=>`<details class="mblock"><summary class="h4" style="cursor:pointer">${esc(q.q)}</summary><p class="mt-s">${esc(q.a)}</p></details>`).join('')
   };
@@ -134,7 +141,7 @@ function programPage(id){
   <section class="cp-split" id="tp-skills"><div class="wrap cp-2 cp-2--img"><figure class="cp-img"><img src="${X.img1||P.hero}" alt="${esc(X.alt1||P.heroAlt)}" loading="lazy"></figure><div class="cp-copy"><h2 class="cp-h cp-h--s">Graduate ready to teach</h2><p><b>You\u2019ll leave with more than a certificate. By the end of the training you\u2019ll be able to:</b></p>${ul(P.outcomes)}<p>Most of all, we\u2019ll help you find your own voice in the room. That\u2019s what brings clients back.</p></div></div></section>
   <section class="cp-split cp-split--rule" id="tp-for-you"><div class="wrap cp-2 cp-2--img cp-2--rev"><div class="cp-copy"><h2 class="cp-h cp-h--s">Is this training for you?</h2><p><b>This training is a good fit if you\u2019re:</b></p>${ul(P.who)}</div><figure class="cp-img"><img src="${X.img2||P.hero}" alt="${esc(X.alt2||P.heroAlt)}" loading="lazy"></figure></div></section>
   <section class="cp-cols" id="tp-structure"><div class="wrap cp-3">
-    <div class="cp-col"><h3>What you\u2019ll learn</h3><p><b>${C.allParts.length} parts, in the order of the manual:</b></p>${ul(C.allParts.map(p=>p.title))}</div>
+    <div class="cp-col"><h3>What you\u2019ll learn</h3>${(c=>c?`<p><b>${c.n} modules and ${c.lessons} lessons, in three stages: Foundations, Application and Certification.</b></p>`:'')(pcount(id))}<p><b>${C.allParts.length} parts, in the order of the manual:</b></p>${ul(C.allParts.map(p=>p.title))}</div>
     <div class="cp-col"><h3>Course structure</h3><p><b>How the training runs:</b></p>${ul(P.format)}<p class="mt-s"><b>Hours:</b></p>${ul(hrs)}<p class="mt-s"><b>Assessment:</b></p>${ul(P.assessment.concat(P.completion))}</div>
     <div class="cp-col"><h3>What\u2019s included</h3>${ul(P.materials)}</div>
   </div></section>
@@ -182,11 +189,11 @@ route('#/apply', () => { FH._title='Apply & Enroll'; const q=FH.query();
   <section class="sec--tight"><div class="wrap"><div class="grid g12">
    <div style="grid-column:span 5"><ol class="objs">${S.apply.steps.map(s=>`<li><span>${esc(s)}</span></li>`).join('')}</ol><div class="note note--proto mt-l">${esc(S.apply.note)}</div></div>
    <form style="grid-column:span 7" class="stack" id="applyForm" data-act-submit="apply">
-     <div class="field"><label for="ap-prog">Program</label><select id="ap-prog" class="select" name="program"><option value="flowformer" ${q.program==='flowformer'?'selected':''}>FlowFormer Instructor Training</option><option value="flowbarre" ${q.program==='flowbarre'?'selected':''}>flowbarre Teacher Training</option><option value="reformer-yin" ${q.program==='reformer-yin'?'selected':''}>Reformer Yin Teacher Training (coming soon)</option><option value="both">More than one</option><option value="studio">Studio partnership (enroll a team or host a training)</option></select></div>
+     <div class="field"><label for="ap-prog">Program</label><select id="ap-prog" class="select" name="program"><option value="flowformer" ${q.program==='flowformer'?'selected':''}>FlowFormer Instructor Training</option><option value="flowbarre" ${q.program==='flowbarre'?'selected':''}>flowbarre Teacher Training</option><option value="reformer-yin" ${q.program==='reformer-yin'?'selected':''}>Reformer Yin Teacher Training (coming soon)</option><option value="both">More than one</option><option value="studio">Private Studio Training (on-site training for my studio)</option></select></div>
      <div class="grid g2"><div class="field"><label for="ap-name">Name</label><input id="ap-name" class="input" name="name" required autocomplete="name"></div><div class="field"><label for="ap-email">Email</label><input id="ap-email" class="input" name="email" type="email" required autocomplete="email"></div></div>
      <div class="field"><label for="ap-exp">Movement and teaching experience</label><textarea id="ap-exp" class="textarea" name="exp"></textarea></div>
      <div class="field"><label for="ap-why">Why flowhouse education?</label><textarea id="ap-why" class="textarea" name="why"></textarea></div>
-     <button class="btn" type="submit">Open as email</button><p class="xs muted">Opens your email app with your answers, addressed to ${esc(S.contactEmail)}. Nothing is stored or sent from this site. Studios can also use the <a href="#/partnerships">studio partnership inquiry</a>.</p>
+     <button class="btn" type="submit">Open as email</button><p class="xs muted">Opens your email app with your answers, addressed to ${esc(S.contactEmail)}. Nothing is stored or sent from this site. Studios can also use the <a href="#/private-studio-training">Private Studio Training inquiry</a>.</p>
    </form></div></div></section><div class="sec--tight"></div>`;
 });
 document.addEventListener('submit', (e) => {
@@ -195,31 +202,32 @@ document.addEventListener('submit', (e) => {
     location.href='mailto:'+FH.site.contactEmail+'?subject='+encodeURIComponent('flowhouse education: application interest')+'&body='+encodeURIComponent(body); FH.toast('Opening your email app'); }
 });
 
-/* ---------- Studio Partnerships (Dec 2026). Partner pricing is private: it is set in Admin, never shown here. ---------- */
-route('#/partnerships', () => { FH._title='Studio Partnerships'; const q=FH.query();
-  const offer=[['Preferred group tuition','Studios enrolling more than one instructor receive preferred group tuition. We share pricing privately once we know your team and the training you have in mind.'],
-    ['Private studio cohorts','A cohort made up only of your instructors, so your team trains together and shares the same language in the room.'],
-    ['Training at your studio','We can bring the in-person training to your location, so your team learns in the room they teach in.'],
-    ['Online educational materials','Every instructor you enroll gets the online lessons and the digital instructor manual for their training.'],
-    ['Assessments and certification','Your instructors complete the same assessments and certification requirements as every Flowhouse trainee. Nothing is shortened for partner cohorts.']];
-  const progs=[['flowformer','FlowFormer Instructor Training'],['flowbarre','flowbarre Teacher Training'],['reformer-yin','Reformer Yin Teacher Training (coming soon)'],['more','More than one']];
-  return `<section class="hero"><div class="wrap"><p class="eyebrow">Studio Partnerships</p><h1 class="h-hero mt">Train your team<span class="dot">.</span></h1><p class="lede mt">For independent studios that want to enroll their instructors, or host a private training of their own.</p></div></section>
+/* ---------- Private Studio Training (Dec 2026). Individually quoted and contracted: no prices, tiers or group sizes are shown. ---------- */
+route('#/private-studio-training', () => { FH._title='Private Studio Training'; const q=FH.query();
+  const offer=[['Trained in your studio','We bring the in-person training to you, so your instructors learn in the room they teach in, on the equipment they use every day.'],
+    ['A cohort of your own','Train one or two instructors, or your whole team, as a private cohort with a schedule built around your studio.'],
+    ['Online lessons and digital manuals','Every instructor gets the online lessons and the digital instructor manual for their training.'],
+    ['The same standard','Your instructors complete the same assessments and certification requirements as every Flowhouse trainee.'],
+    ['Individually quoted','Every private studio training is quoted and contracted for your studio, your team and your goals.']];
+  const progs=[['flowformer','FlowFormer Instructor Training'],['flowbarre','flowbarre Teacher Training'],['reformer-yin','Reformer Yin Teacher Training (coming soon)'],['more','More than one'],['unsure','Not sure yet']];
+  return `<section class="hero"><div class="wrap"><p class="eyebrow">Private Studio Training</p><h1 class="h-hero mt">Training<span class="dot">,</span> <span class="it">in your studio</span><span class="dot">.</span></h1><p class="lede mt">On-site instructor education for boutique studios.</p></div></section>
   <section class="sec--tight"><div class="wrap">${img('img/photo/team-hero-2026.jpg','The Flowhouse instructor team in the studio','','ph--21')}</div></section>
-  <section class="sec"><div class="wrap"><p class="eyebrow eyebrow--ink">What a partnership includes</p><div class="mt">${offer.map((x,i)=>`<div class="chap"><span class="chap__n">${String(i+1).padStart(2,'0')}</span><div><div class="chap__t">${x[0]}</div><p class="chap__d">${x[1]}</p></div></div>`).join('')}</div></div></section>
+  <section class="sec"><div class="wrap"><p class="eyebrow eyebrow--ink">How it works</p><div class="mt">${offer.map((x,i)=>`<div class="chap"><span class="chap__n">${String(i+1).padStart(2,'0')}</span><div><div class="chap__t">${x[0]}</div><p class="chap__d">${x[1]}</p></div></div>`).join('')}</div></div></section>
   <section class="sec sec--paper" id="inquire"><div class="wrap"><div class="grid g12">
-   <div style="grid-column:span 5"><p class="eyebrow">Inquire</p><h2 class="h2 mt-s">Tell us about your studio<span class="dot">.</span></h2><p class="body mt">We\u2019ll write back with options and preferred tuition for your team. You can also email <a href="mailto:${S.contactEmail}">${esc(S.contactEmail)}</a>.</p></div>
+   <div style="grid-column:span 5"><p class="eyebrow">Inquire</p><h2 class="h2 mt-s">Tell us about your studio<span class="dot">.</span></h2><p class="body mt">We\u2019ll be in touch to talk through your team and put together a proposal. You can also email <a href="mailto:${S.contactEmail}">${esc(S.contactEmail)}</a>.</p></div>
    <form style="grid-column:span 7" class="stack" id="partnerForm">
     <div class="grid g2"><div class="field"><label for="sp-studio">Studio name</label><input id="sp-studio" class="input" name="studio" required autocomplete="organization"></div><div class="field"><label for="sp-loc">Location</label><input id="sp-loc" class="input" name="location" required placeholder="City, state"></div></div>
     <div class="grid g2"><div class="field"><label for="sp-n">Number of instructors</label><input id="sp-n" class="input" name="count" type="number" min="1" required></div><div class="field"><label for="sp-prog">Desired training program</label><select id="sp-prog" class="select" name="program">${progs.map(([v,t])=>`<option value="${v}" ${q.program===v?'selected':''}>${t}</option>`).join('')}</select></div></div>
     <div class="grid g2"><div class="field"><label for="sp-name">Your name</label><input id="sp-name" class="input" name="name" required autocomplete="name"></div><div class="field"><label for="sp-email">Email</label><input id="sp-email" class="input" name="email" type="email" required autocomplete="email"></div></div>
-    <div class="field"><label for="sp-notes">Anything else (optional)</label><textarea id="sp-notes" class="textarea" name="notes" placeholder="Enroll instructors in an upcoming cohort, or host a private training at your studio"></textarea></div>
+    <div class="field"><label for="sp-notes">Anything else (optional)</label><textarea id="sp-notes" class="textarea" name="notes" placeholder="Your studio, your equipment, and the timing you have in mind"></textarea></div>
     <button class="btn" type="submit">Open as email</button><p class="xs muted">Opens your email app with your answers, addressed to ${esc(S.contactEmail)}. Nothing is stored or sent from this site.</p>
    </form></div></div></section><div class="sec--tight"></div>`;
 });
+route('#/partnerships', () => { location.replace('#/private-studio-training'); return ''; });
 document.addEventListener('submit', (e) => {
   if (e.target.id!=='partnerForm') return; e.preventDefault(); const f=new FormData(e.target); const pn=e.target.program.selectedOptions[0].text;
   const body=`Studio name: ${f.get('studio')}\nLocation: ${f.get('location')}\nNumber of instructors: ${f.get('count')}\nDesired training program: ${pn}\n\nContact: ${f.get('name')} (${f.get('email')})\n\n${f.get('notes')||''}`;
-  location.href='mailto:'+S.contactEmail+'?subject='+encodeURIComponent('Studio partnership inquiry: '+f.get('studio'))+'&body='+encodeURIComponent(body); FH.toast('Opening your email app');
+  location.href='mailto:'+S.contactEmail+'?subject='+encodeURIComponent('Private Studio Training inquiry: '+f.get('studio'))+'&body='+encodeURIComponent(body); FH.toast('Opening your email app');
 });
 
 /* ---------- Training Policies. Wording stays private (admins only, marked Draft) until FH.site.policies.status is 'final'. ---------- */
@@ -227,7 +235,7 @@ route('#/policies', () => { FH._title='Training Policies'; const P=S.policies, f
   const toc=`<ol class="objs">${P.topics.map(t=>`<li><span>${esc(t.h)}</span></li>`).join('')}</ol>`;
   const full=P.topics.map((t,i)=>`<section class="tp-sec" id="pol-${t.id}"><header><p class="num">${String(i+1).padStart(2,'0')}</p><h2 class="h3 mt-s">${esc(t.h)}</h2></header><div>${t.p.map(x=>`<p class="body">${esc(x)}</p>`).join('')}${!fin&&t.open?`<p class="small mt-s"><b>Still to confirm:</b> ${esc(t.open)}</p>`:''}</div></section>`).join('');
   const pub=fin?full:`<div class="note mt"><b>Being finalized.</b> Our training policies and enrollment agreement are being finalized and will be published here. You will be asked to read and acknowledge the enrollment agreement before paying tuition. Questions in the meantime: <a href="mailto:${S.contactEmail}">${esc(S.contactEmail)}</a>.</div><p class="eyebrow eyebrow--ink mt-l">What the policies will cover</p><div class="mt-s">${toc}</div>`;
-  const draft=!fin&&adm?`<div class="note note--proto mt-l"><b>Draft, visible to admins only.</b> This wording is not public. Students and visitors see the list of topics above. It goes live, and the enrollment agreement opens for signing, only after you approve it.<br><b>Before approving:</b> ${esc(P.review)}</div>${full}`:'';
+  const draft=!fin&&adm?`<div class="note note--proto mt-l"><b>Draft, visible to admins only.</b> This wording is not public. Students and visitors see the list of topics above. It goes live, and the enrollment agreement opens for signing, only after you approve it.<br><b>Before approving:</b> ${esc(P.review)}</div>${full}<section class="tp-sec" id="pol-agreement"><header><p class="num">EA</p><h2 class="h3 mt-s">Student enrollment agreement (draft outline)</h2></header><div>${(P.agreement||[]).map(a=>`<p class="body"><b>${esc(a.h)}.</b> ${esc(a.t)}</p>`).join('')}<p class="small mt-s"><b>Pending legal review.</b> Not published and not offered for signing.</p></div></section>`:'';
   return `<section class="hero"><div class="wrap wrap--narrow"><p class="eyebrow">Training Policies</p><h1 class="h1 mt">Training policies<span class="dot">.</span></h1><p class="lede mt">How enrollment, payments, changes, assessments and access work across every flowhouse education training.</p></div></section>
   <section class="sec--tight"><div class="wrap wrap--narrow">${pub}</div></section>${draft?`<div class="wrap">${draft}</div>`:''}<div class="sec--tight"></div>`;
 });

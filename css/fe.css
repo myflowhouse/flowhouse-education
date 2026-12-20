@@ -678,3 +678,5 @@ html body .edu-tr--blue .tlink{color:#1e1509;border-color:#1e1509}
 .edu-strip__g b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(2rem,1.5rem + 1.5vw,3rem);line-height:1}
 .edu-strip__g span{display:block;margin-top:.5rem;font-size:.92rem}
 @media (max-width:900px){.edu-strip .wrap{grid-template-columns:1fr}.edu-strip__g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--rule)}
+.stg__c .list{margin-top:.5rem}

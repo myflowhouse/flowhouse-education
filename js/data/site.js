@@ -60,11 +60,11 @@ FH.site = {
     {q:'How is the training delivered?', a:'Each program combines online lessons in this platform with in-studio practical sessions, observation and practice teaching. Training dates are shared privately with enrolled students.'},
     {q:'What do I receive on completion?', a:'Graduates receive a Flowhouse certificate of completion for the program and continued access to the libraries. Completion requirements are set out on each program page.'},
     {q:'Can I take more than one training?', a:'Yes. FlowFormer, flowbarre and Reformer Yin are separate programs with their own assessments, but they share the Anatomy Library and the Movement Library.'},
-    {q:'How much does it cost?', a:'Tuition, the enrollment deposit and the payment plan are listed on each program page. Deposits are applied toward total tuition.'},
+    {q:'How much does it cost?', a:'Tuition is listed on each program page. You can pay in full, or pay a deposit followed by three monthly installments with no added fees. Deposits are applied toward total tuition.'},
     {q:'When are the training dates?', a:'Training dates are shared privately with enrolled students. Once you enroll, your schedule and deadlines appear in your student portal.'},
     {q:'Is a manual included?', a:'Every training includes a digital instructor manual. Printed manuals are not included in tuition and can be purchased separately.'},
     {q:'How long do I keep access to the course?', a:'You keep lifetime access to the educational content for the training you purchased, subject to the academy\u2019s terms and continued operation.'},
-    {q:'Can my studio enroll a group of instructors?', a:'Yes. Independent studios can enroll their instructors or host a private training. See Studio Partnerships, or write to info@flowhouseeducation.com.'},
+    {q:'Can you train the instructors at my studio?', a:'Yes. Boutique studios can bring instructor education on site through Private Studio Training. Each training is individually quoted and contracted. See Private Studio Training, or write to info@flowhouseeducation.com.'},
     {q:'Where are the training policies?', a:'Our training policies and enrollment agreement are being finalized. You will be asked to read and acknowledge the enrollment agreement before paying tuition.'},
     {q:'Is the student portal live?', a:'The portal on this site is a working preview. Sign-in, payments and permanent student records need a secure backend, which has not been connected yet. Nothing you enter in the preview is sent anywhere.'},
     {q:'Are the anatomy illustrations accurate?', a:'Anatomy plates are rendered from BodyParts3D and Z-Anatomy (open-licensed 3D anatomy models) with their attribution kept. We do not use AI-generated anatomy as educational reference. Every educational illustration is reviewed before publication.'}
@@ -85,7 +85,7 @@ FH.site = {
       materials:['FlowFormer Method Instructor Training Manual (digital)','The Anatomy Library and Movement Library','Class planner and observation-log templates', 'Printed manual: not included in tuition, available to purchase separately','Lifetime access to the educational content for this training, subject to the academy\u2019s terms and continued operation'],
       assessment:['Knowledge checks at the end of each part','Written assessment covering the method, anatomy and safety','Observation log and practice-teaching log, reviewed by a trainer','Practical assessment: teaching a FlowFormer class to the standard in Part 12'],
       completion:['All parts and knowledge checks complete','Required observation and practice-teaching hours logged and signed off', 'Written and practical assessments passed', 'Certificate of completion issued by Flowhouse'],
-      pricing:[{k:'Full tuition', v:'$2,295'},{k:'Enrollment deposit', v:'$300, applied toward total tuition'},{k:'Payment plan', v:'$300 deposit, then 3 payments of $665'},{k:'Flowhouse instructors', v:'Team rate, shared privately'},{k:'Studio partners', v:'Preferred group tuition, by inquiry'}],
+      pricing:[{k:'Full tuition', v:'$900'},{k:'Enrollment deposit', v:'$300, applied toward total tuition'},{k:'Payment plan', v:'$300 deposit, then 3 monthly payments of $200, with no added fees'},{k:'Flowhouse instructors', v:'Team rate, shared privately'},{k:'Private studio training', v:'On-site training for boutique studios, individually quoted'}],
       faq:[{q:'Do I need my own FlowFormer?',a:'No. Practical sessions take place in the studio. A machine is not required for the online lessons.'},{q:'How long do I have to complete the training?',a:'The completion window will be confirmed when enrollment opens.'},{q:'Is FlowFormer the same as classical reformer Pilates?',a:'It grows out of the Pilates tradition (Part 1 covers the lineage), but it is its own method with its own class architecture, springs and repertoire.'}]
     },
     flowbarre: {
@@ -102,7 +102,7 @@ FH.site = {
       materials:['flowbarre Teacher Training Manual (digital)','The Anatomy Library and Movement Library','Class-plan templates and music guidance', 'Printed manual: not included in tuition, available to purchase separately','Lifetime access to the educational content for this training, subject to the academy\u2019s terms and continued operation'],
       assessment:['Knowledge checks at the end of each part','Anatomy review and knowledge assessment (manual 10.5–10.6)','Practical assessment and observation (manual 10.7)','Self-reflection (manual 10.9)'],
       completion:['Graduation requirements as set out in manual 10.4', 'Required observation and practice-teaching hours logged', 'Assessments passed and signed off', 'Certificate of completion issued by Flowhouse'],
-      pricing:[{k:'Full tuition', v:'$995'},{k:'Enrollment deposit', v:'$250, applied toward total tuition'},{k:'Payment plan', v:'$250 deposit, then 3 payments of $248.33'},{k:'Flowhouse instructors', v:'Team rate, shared privately'},{k:'Studio partners', v:'Preferred group tuition, by inquiry'}],
+      pricing:[{k:'Full tuition', v:'$995'},{k:'Enrollment deposit', v:'$250, applied toward total tuition'},{k:'Payment plan', v:'$250 deposit, then 3 monthly payments of $248.33, with no added fees'},{k:'Flowhouse instructors', v:'Team rate, shared privately'},{k:'Private studio training', v:'On-site training for boutique studios, individually quoted'}],
       faq:[{q:'Do I need a dance background?',a:'No. flowbarre is ballet-informed, and Part 1 teaches the language of barre from the beginning.'},{q:'Is music licensing covered?',a:'Part 2 covers music in class. Licensing arrangements for your own studio are your responsibility, and guidance will be confirmed.'},{q:'How many exercises will I learn?',a:'The manual\u2019s library has 77 exercises, each with setup, execution, breath, cues, regressions, progressions and safety notes.'}]
     },
     'reformer-yin': { soon:true, /* Reformer Yin: coming soon. Remove soon:true to open it. */
@@ -119,7 +119,7 @@ FH.site = {
       materials:['Reformer Yin Teacher Training Manual (digital)','The Anatomy Library and Movement Library','Five class-plan templates (manual 9.11)', 'Printed manual: not included in tuition, available to purchase separately','Lifetime access to the educational content for this training, subject to the academy\u2019s terms and continued operation'],
       assessment:['Check-your-understanding questions at the end of most sections','Part Four knowledge check (manual 4.20)','Your own class plans (manual 9.11)', 'A 20-minute practical: teach Sam a Reformer Yin sequence of at least four shapes and one myofascial release, with setup, spring choice, props, breath cues and safe exits', 'A short written knowledge check on anatomy for Yin, the nervous system, and when to modify or refer', 'One full Reformer Yin class plan, written from the manual\u2019s template'],
       completion:['All nine parts and their knowledge checks completed', '8 observation hours and 6 practice-teaching hours logged and signed off', '8 hours of personal practice logged', 'Practical and written assessments passed and signed off by Sam', 'Certificate of completion issued by Flowhouse'],
-      pricing:[{k:'Full tuition', v:'$895'},{k:'Enrollment deposit', v:'$250, applied toward total tuition'},{k:'Payment plan', v:'$250 deposit, then 3 payments of $215'},{k:'Flowhouse instructors', v:'Team rate, shared privately'},{k:'Studio partners', v:'Preferred group tuition, by inquiry'}],
+      pricing:[{k:'Full tuition', v:'$895'},{k:'Enrollment deposit', v:'$250, applied toward total tuition'},{k:'Payment plan', v:'$250 deposit, then 3 monthly payments of $215, with no added fees'},{k:'Flowhouse instructors', v:'Team rate, shared privately'},{k:'Private studio training', v:'On-site training for boutique studios, individually quoted'}],
       faq:[{q:'Do I need a yoga background?',a:'No. Part One covers yin and yang, what yin yoga is and its history before you teach a single shape.'},{q:'Is it taught on the FlowFormer?',a:'Yes. Every shape and release in the manual is set up on the FlowFormer, with its spring setting and the props to have ready.'},{q:'Is Reformer Yin a medical treatment?',a:'No. It is a movement practice. The manual covers contraindications, scope of practice and when to refer a client to a qualified healthcare provider.'}]
     }
   },
@@ -127,18 +127,29 @@ FH.site = {
      and keeps the enrollment agreement unavailable to sign. Change to 'final' only after Samantha approves. */
   policies: {
     status:'draft',
-    review:'Before publishing, confirm with the Delaware Department of Education or a local attorney whether Delaware\u2019s private occupational training school rules apply. Do not publish a nonrefundable-deposit policy until that is resolved.',
+    review:'Before publishing, confirm with the Delaware Department of Education or a local attorney whether Delaware\u2019s private occupational training school rules apply. Do not publish a nonrefundable-deposit policy or a final enrollment agreement until legal and regulatory requirements are confirmed.',
+    /* Student enrollment agreement: draft outline only, pending legal review. Not shown publicly or offered for signing while status is draft. */
+    agreement:[
+      {h:'The training', t:'The program you are enrolling in, your assigned cohort and training location, and the hours and requirements set out on the program page.'},
+      {h:'Tuition and payment', t:'Your tuition, enrollment deposit and payment plan. Your deposit is applied toward your total tuition.'},
+      {h:'Cancellation, withdrawal and refunds', t:'The 72-hour cancellation period and how withdrawal refunds are calculated, as set out in the Training Policies.'},
+      {h:'Deferral, makeups and reassessment', t:'One complimentary deferral, mandatory makeup sessions for missed practical training, and one complimentary reassessment.'},
+      {h:'Certification', t:'Certification is issued only on successful completion of all requirements.'},
+      {h:'Course materials', t:'Lifetime access to your training\u2019s educational content, subject to the academy\u2019s terms and continued operation. No sharing or unauthorized reproduction of educational materials.'},
+      {h:'Acknowledgement', t:'You confirm you have read the Training Policies and this agreement before paying tuition.'}
+    ],
     topics:[
-      {id:'enrollment', h:'Enrollment and deposits', p:['Your enrollment deposit is applied toward your total tuition.','Before you pay tuition, you will read and acknowledge the enrollment agreement.'], open:'Whether any part of the deposit is nonrefundable (waiting on the Delaware review).'},
-      {id:'cancellations', h:'Cancellations and withdrawals', p:['If you withdraw before the training begins, you will be refunded according to applicable requirements.','If you withdraw after the training begins, any refund is calculated based on your progress and applicable requirements.','Medical or personal emergencies are reviewed individually.']},
-      {id:'refunds', h:'Refunds', p:['You can receive a full refund within 72 hours of enrolling.','After that, refunds follow the cancellation and withdrawal terms above.']},
-      {id:'payment-plans', h:'Payment plans', p:['Payment plans follow the schedule agreed at enrollment, adjusted for any refund that is required.']},
-      {id:'transfers', h:'Transfers and deferrals', p:['You can transfer to a future cohort once at no charge.']},
-      {id:'missed', h:'Missed in-person sessions', p:['Missed in-person sessions must be made up.','An additional fee applies only if it has been disclosed to you in advance.']},
-      {id:'assessments', h:'Assessments and reassessments', p:['If you do not pass an assessment, your first reassessment is complimentary. Later attempts may incur a fee.','Your certificate is issued only after every graduation requirement is met.']},
-      {id:'access', h:'Lifetime access', p:['Students who complete their tuition obligations keep lifetime access to the educational content for the training they purchased, subject to the academy\u2019s terms and continued operation.']},
+      {id:'enrollment', h:'Enrollment and deposits', p:['Your enrollment deposit is applied toward your total tuition.','Before you pay tuition, you will read and acknowledge the enrollment agreement.'], open:'Whether any part of the deposit can be nonrefundable. Until legal and regulatory requirements are confirmed, no deposit is treated as nonrefundable.'},
+      {id:'cancellations', h:'Cancellations and withdrawals', p:['You can cancel within 72 hours of enrolling for a full refund.','If you withdraw after that, any refund is calculated according to applicable legal requirements.','Emergency circumstances are considered individually.']},
+      {id:'refunds', h:'Refunds', p:['Full refund if you cancel within 72 hours of enrolling.','Refunds after that follow the withdrawal terms above, calculated according to applicable legal requirements.'], open:'Refund schedule once the Delaware review is complete.'},
+      {id:'payment-plans', h:'Payment plans', p:['Pay in full, or pay a deposit followed by three monthly installments. There are no fees for the payment plan.','Payment plans follow the schedule agreed at enrollment, adjusted for any refund that is required.']},
+      {id:'transfers', h:'Transfers and deferrals', p:['You can defer once, at no charge, to a future available cohort.']},
+      {id:'missed', h:'Missed in-person sessions', p:['Missed practical training must be made up. Makeup sessions are mandatory.']},
+      {id:'assessments', h:'Assessments and reassessments', p:['If you do not pass an assessment, you receive one complimentary reassessment.'], open:'Proposed: $75 for each reassessment after the complimentary one. Pending final review.'},
+      {id:'certification', h:'Certification', p:['Your certificate is issued only when you have successfully completed every requirement of your training.']},
+      {id:'access', h:'Lifetime access', p:['You keep lifetime access to the educational content for the training you purchased, subject to the academy\u2019s terms and continued operation.']},
       {id:'manuals', h:'Printed manuals', p:['Every training includes a digital instructor manual.','Printed manuals are optional, are not included in tuition, and are purchased separately.']},
-      {id:'ip', h:'Intellectual property and sharing of course materials', p:[], open:'Wording still needed: who owns the manuals, videos and lessons, and what students may and may not share, record or reuse.'}
+      {id:'ip', h:'Intellectual property and sharing of course materials', p:['Educational materials may not be shared, copied, recorded or reproduced without authorization.'], open:'Who may grant authorization, and how method licensing works for graduates and partner studios.'}
     ]
   },
   apply: {

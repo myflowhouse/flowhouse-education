@@ -5,7 +5,7 @@ const G = (path) => FH.gate('admin', path);
 const today = () => new Date().toISOString().slice(0,10);
 const hrs = (m) => (Math.round(m/60*10)/10).toString().replace(/\.0$/,'');
 const sel = (name, opts, v, attrs='') => `<select class="select" name="${name}" ${attrs}>${opts.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
-const anav = (path) => `<nav class="cnav" aria-label="Certification admin">${[['#/admin/cert','Trainees & approvals'],['#/admin/filming','Filming dashboard'],['#/admin/bfa','BFA compliance'],['#/admin/syllabus','Syllabus & hours']].map(([h,t])=>`<a href="${h}" ${path===h||path.startsWith(h+'/')?'aria-current="page"':''}>${t}</a>`).join('')}</nav>`;
+const anav = (path) => `<nav class="cnav" aria-label="Certification admin">${[['#/admin/cert','Trainees & approvals'],['#/admin/filming','Filming dashboard'],['#/admin/academy/production','Academy production'],['#/admin/bfa','BFA compliance'],['#/admin/syllabus','Syllabus & hours']].map(([h,t])=>`<a href="${h}" ${path===h||path.startsWith(h+'/')?'aria-current="page"':''}>${t}</a>`).join('')}</nav>`;
 const S = (path, inner) => FH.shell(path, anav(path)+inner);
 const EX = (id) => C.EX[id] || (C.draftEx||{})[id];
 
