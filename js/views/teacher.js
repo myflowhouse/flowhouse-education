@@ -11,7 +11,7 @@ const fmtMin=(m)=>{ m=Math.round(m*10)/10; return (m%1?m.toFixed(1):m)+' min'; }
 const firstName=()=>{ const n=FH.state.name||''; return FH.roles[FH.state.role]&&n===FH.roles[FH.state.role].label?'':n.split(' ')[0]; };
 const greet=()=>{ const h=new Date().getHours(); return h<12?'Good morning':h<18?'Good afternoon':'Good evening'; };
 const COURSES_ALL=['flowformer','flowbarre','reformer-yin'];
-const courses=()=>COURSES_ALL.filter(id=>!(((FH.site.programs||{})[id]||{}).soon && !FH.can('admin')));
+const courses=()=>COURSES_ALL.filter(id=>!FH.isPaused(id) && !(((FH.site.programs||{})[id]||{}).soon && !FH.can('admin')));
 const hoursBy=(k)=>FH.store.get('logs',[]).filter(x=>x.kind===k).reduce((a,x)=>a+(Number(x.hours)||0),0);
 const KINDS=['Observation','Practice teaching','Assisting'];
 

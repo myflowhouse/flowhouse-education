@@ -266,14 +266,22 @@ A.init = () => {
     try { const r = FH.cs && FH.cs.get(); if (r && r.done) Object.keys(r.done).forEach(id => { me.done['L-'+id] = me.done['L-'+id] || Date.now(); }); } catch(e){}
     A.putRec(me); A.set('seed', SEED);
   }
-  A.migrateLoc(); A.migrateCap(); A.migrateCap12(); A.migrateStd();
+  A.migrateLoc(); A.migrateCap(); A.migrateCap12(); A.migrateStd(); A.pauseRyLessons();
   /* earlier single team rate -> per program */
   const st = A.get('settings', null); if (st && st.teamRate && !st.teamRates) { st.teamRates = {}; ['flowformer','flowbarre','reformer-yin'].forEach(k => st.teamRates[k] = st.teamRate); delete st.teamRate; A.set('settings', st); }
 };
-A.programs = () => A.get('programs', []);
+/* paused programs (FH.paused in site.js) stay in storage but are hidden from every list, page and count */
+A.paused = (id) => !!(FH.isPaused && FH.isPaused(id));
+A.programs = () => A.get('programs', []).filter(p => !A.paused(p.id));
 /* v6 (no reseed): in-studio training runs at Flowhouse, Rehoboth Beach, so cohorts without a location get it */
 A.migrateLoc = () => { if (A.get('m.loc', 0)) return; const ps = A.get('programs', null); if (!ps) return; ps.forEach(p => (p.cohorts||[]).forEach(c => { if (c.location===undefined) { c.location = 'loc-rb'; c.capacity = ''; } })); A.set('programs', ps); A.set('m.loc', 1); };
-A.saveProgs = (ps) => A.set('programs', ps);
+/* While Reformer Yin is paused, lessons drawn from its manual inside other programs are moved to a holding list
+   (store key paused.lessons) so they can be put back later. */
+A.pauseRyLessons = () => { if (!A.paused('ry')) return; const ps = A.get('programs', null); if (!ps) return; const held = A.get('paused.lessons', []); let n = 0;
+  ps.filter(p => !A.paused(p.id)).forEach(p => (p.modules||[]).forEach(m => { const out = (m.lessons||[]).filter(A.isRyLesson); if (!out.length) return;
+    out.forEach(l => { held.push({pid:p.id, mid:m.id, lesson:l}); n++; }); m.lessons = m.lessons.filter(l => !A.isRyLesson(l)); }));
+  if (n) { A.set('programs', ps); A.set('paused.lessons', held); } };
+A.saveProgs = (ps) => { const keep = A.get('programs', []).filter(p => A.paused(p.id) && !ps.some(x => x.id === p.id)); A.set('programs', ps.concat(keep)); };
 /* programs marked soon:true in FH.site.programs stay hidden from students until launch (admins still see them) */
 A.soonHidden = (id) => !!((FH.site.programs||{})[id]||{}).soon && !FH.can('admin');
 A.prog = (id) => A.programs().find(p => p.id === id) || null;
@@ -326,6 +334,8 @@ A.students = () => A.get('students', []);
 /* modules resolve shared links: {sharedRef:id} pulls a module from the shared library */
 A.modules = (p, opts) => (p.modules||[]).map(m => { if (!m.sharedRef) return m; const s = A.shared().find(x=>x.id===m.sharedRef); return s ? Object.assign({}, s, {id:m.id, sharedRef:m.sharedRef, kicker:m.kicker||s.kicker, release:m.release||{}, gate:m.gate||{}, gateC:m.gateC||{}, stage:m.stage||s.stage, status:m.status||s.status}) : m; })
   .filter(m => (opts && opts.all) || m.status !== 'draft');
+/* lessons drawn from the Reformer Yin manual (e.g. the draft in flowbarre Module 01) are hidden while it is paused */
+A.isRyLesson = (l) => !!(l && l.src && /^ry-/.test(l.src.ref||''));
 A.lessons = (m, opts) => (m.lessons||[]).filter(l => (opts && opts.all) || l.status !== 'draft');
 A.allLessons = (p, opts) => A.modules(p, opts).flatMap(m => A.lessons(m, opts).map(l => Object.assign({}, l, {_m:m})));
 A.findLesson = (p, lid) => A.allLessons(p, {all:true}).find(l => l.id === lid);

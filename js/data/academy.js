@@ -77,7 +77,7 @@ FH.masterclasses = [
 ];
 FH.educators = [
   {id:'founder', name:'Samantha Ghabra', role:'Founder & Lead Educator', img:'img/bw/founder-sam-bw.jpg', bio:'My relationship with movement began long before Flowhouse. I became a certified yoga instructor, and what started as a love for movement quickly evolved into a deeper curiosity about the human body, holistic wellness and the connection between how we move and how we feel. Over the years, I immersed myself in the world of Pilates, barre, anatomy and nutrition, falling in love not only with the practice of movement but with the art of teaching it.'},
-  {id:'ed-2', name:'Kayla Burkentine', role:'Guest Educator, flowbarre', img:null, bio:'Kayla teaches barre, Fusion and Reformer Yin at Flowhouse. She was guest educator for our founding flowbarre cohort, teaching a masterclass and the music and sequencing workshop.'}
+  {id:'ed-2', name:'Kayla Burkentine', role:'Guest Educator, flowbarre', img:null, bio:'Kayla teaches barre, Fusion and Yin at Flowhouse. She was guest educator for our founding flowbarre cohort, teaching a masterclass and the music and sequencing workshop.'}
 ];
 
 /* ---------- The Collective ---------- */
@@ -94,7 +94,6 @@ FH.collective = {
 FH.challenges = [
   'Build a 45-minute flowbarre class where the Thigh Series uses only exercises from the library section 7.5.',
   'Plan a 50-minute FlowFormer class that follows the seven-block structure from 6.3. Keep every block within its minutes.',
-  'Design a Reformer Yin class around one region of the body. Arrive, settle, deepen, close.',
   'Rebuild the flowbarre foundations sample for a room of returning clients. Change no more than four exercises.',
   'Write one new cue for every exercise in your Core block, then save the best one to your Notebook.',
   'Plan a class with twelve exercises or fewer. Spend the time you gain on tempo and cueing.'
@@ -124,3 +123,10 @@ FH.reviews = [
 
 /* FlowFormer purchase link (external store). Replace url when ready. */
 FH.flowformerShop = { url: 'https://flowformers.com' };
+/* Reformer Yin is paused (see FH.paused in site.js): hide its class structure, playlist and sample review. */
+if (FH.isPaused && FH.isPaused('ry')) {
+  delete FH.classStructures.ry;
+  Object.values(FH.classStructures).forEach(c => { if (c.progs) c.progs = c.progs.filter(x => x !== 'ry'); });
+  FH.playlists = FH.playlists.filter(p => p.method !== 'FlowFormer Yin');
+  FH.reviews = FH.reviews.filter(r => !/Reformer Yin/.test(r.t));
+}

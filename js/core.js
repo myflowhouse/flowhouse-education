@@ -113,7 +113,7 @@ FH.moves = [];
   FH.moves.push({id:e.id, prog:'fb', progName:'flowbarre', name:e.name, difficulty:'All levels', position:pos, equipment:/barre/i.test(e.props)?'Barre':'Mat / open floor', pattern:(e.tags||'').split('·')[0].trim().replace(/\b\w/g,c=>c.toUpperCase()).replace(/\B\w+/g,w=>w.toLowerCase()),
     joints:JOINT(e.name+' '+(e.focus||'')), section:FB_SECTION[sec]||e.section, category:e.section, props, mods:(e.regressions||'').length>0, muscles:[...new Set(all.map(FH.muscleFor).filter(Boolean))], primary:e.primary||[], photo:(e.photos&&e.photos[0]&&e.photos[0].src)||'', raw:e, code:e.code});
 });
-(FH.ryShapes||[]).forEach(e => {
+(FH.isPaused&&FH.isPaused('ry')?[]:(FH.ryShapes||[])).forEach(e => {
   const t=(e.name+' '+(e.focus||'')+' '+(e.setup||[]).join(' ')).toLowerCase();
   const props=(e.props&&!/^none$/i.test(e.props))?e.props.split(/,| and |·/).map(x=>x.trim()).filter(Boolean).map(x=>x[0].toUpperCase()+x.slice(1)):['None'];
   const pos='—';
@@ -126,7 +126,7 @@ FH.findMoves = (kw) => FH.moves.filter(m => (m.id+' '+m.name.toLowerCase()).incl
 
 // Courses → parts → lessons
 FH.courses = {};
-(FH.courseDefs||[]).forEach(c => {
+(FH.courseDefs||[]).filter(c => !(FH.isPaused&&FH.isPaused(c.id))).forEach(c => {
   const src=c.src, list=src==='ff'?FH.ffManual:src==='ry'?(FH.ryManual||[]):FH.fbManual;
   const parts = [...c.parts]; if (c.appendix) parts.push(Object.assign({n:'A', appendix:true}, c.appendix));
   parts.forEach(p => {
@@ -180,14 +180,14 @@ FH.paras = (blocks) => blocks.map(b => `<div class="mblock"><h4>${esc(b.h)}</h4>
 
 /* ---------- layout ---------- */
 const NAV = [
-  ['#/','Home'],['#/philosophy','Our Philosophy'],['#/training','Teacher Training'],['#/flowformer','FlowFormer'],['#/flowbarre','flowbarre'],['#/reformer-yin','Reformer Yin'],
+  ['#/','Home'],['#/philosophy','Our Philosophy'],['#/training','Teacher Training'],['#/flowformer','FlowFormer'],['#/flowbarre','flowbarre'],
   ['#/anatomy','The Anatomy Library'],['#/about','About'],['#/faq','Frequently Asked Questions'],['#/apply','Apply & Enroll']
 ];
 FH.NAV = NAV;
 const HDR_L = [['#/philosophy','Philosophy'],['#/training','Teacher Training'],['#/anatomy','Anatomy']];
 const MEGA = [
   {id:'tt', t:'Teacher Training', cols:[
-    ['Instructor Trainings',[['#/flowformer','FlowFormer'],['#/flowbarre','flowbarre'],['#/reformer-yin','Reformer Yin'],['#/training','Compare the trainings']]],
+    ['Instructor Trainings',[['#/flowformer','FlowFormer'],['#/flowbarre','flowbarre'],['#/training','Compare the trainings']]],
     ['Libraries',[['#/library','The Movement Library'],['#/anatomy','The Anatomy Library'],['#/bibliography','Bibliography']]],
     ['Enrollment',[['#/apply','Apply & Enroll'],['#/faq','Frequently Asked Questions'],['#/login','Student Login']]]],
     foot:['Not sure where to start?',['#/training','Compare the trainings'],['#/apply','Register your interest']]},
@@ -219,7 +219,7 @@ FH.header = (route) => {
 FH.footer = () => `<footer class="ftr"><div class="wrap">
   <div class="ftr__grid">
     <div><div class="lockup">flowhouse <em>education</em><span class="dot">.</span></div><p class="mt-s small" style="max-width:34ch;color:#b9b0a3">${esc(FH.site.title)} The professional education division of Flowhouse, Rehoboth Beach.</p></div>
-    <div><h5>Programs</h5><ul><li><a href="#/flowformer">FlowFormer</a></li><li><a href="#/flowbarre">flowbarre</a></li><li><a href="#/reformer-yin">Reformer Yin</a></li><li><a href="#/anatomy">The Anatomy Library</a></li></ul></div>
+    <div><h5>Programs</h5><ul><li><a href="#/flowformer">FlowFormer</a></li><li><a href="#/flowbarre">flowbarre</a></li><li><a href="#/anatomy">The Anatomy Library</a></li></ul></div>
     <div><h5>Institute</h5><ul><li><a href="#/philosophy">Our Philosophy</a></li><li><a href="#/about">About</a></li><li><a href="#/faq">FAQ</a></li><li><a href="#/bibliography">Bibliography</a></li></ul></div>
     <div><h5>Students</h5><ul><li><a href="#/apply">Apply &amp; Enroll</a></li><li><a href="#/login">Student Login</a></li><li><a href="${FH.site.studioUrl}" target="_blank" rel="noopener">flowhouserb.com</a></li></ul></div>
   </div>
@@ -232,7 +232,7 @@ FH.sideNav = (route) => {
   const L=(h,t,x='')=>`<a href="${h}" ${cur(h)}>${t}${x?`<span class="xs">${x}</span>`:''}</a>`;
   let s = `<aside class="side" aria-label="Portal">`;
   s += `<h6>Portal</h6>${L('#/portal','Welcome')}${L('#/portal/announcements','Announcements')}`;
-  if (FH.can('courses')) s += `<h6>Learning</h6>${L('#/course/flowformer','FlowFormer',FH.prog.pct('flowformer').p+'%')}${L('#/course/flowbarre','flowbarre',FH.prog.pct('flowbarre').p+'%')}${(((FH.site.programs||{})['reformer-yin']||{}).soon && !FH.can('admin'))?'':L('#/course/reformer-yin','Reformer Yin',FH.prog.pct('reformer-yin').p+'%')}${L('#/portal/progress','Progress')}${L('#/portal/workshops','Workshops')}${L('#/portal/downloads','Manuals & downloads')}`;
+  if (FH.can('courses')) s += `<h6>Learning</h6>${L('#/course/flowformer','FlowFormer',FH.prog.pct('flowformer').p+'%')}${L('#/course/flowbarre','flowbarre',FH.prog.pct('flowbarre').p+'%')}${(FH.isPaused('reformer-yin')||(((FH.site.programs||{})['reformer-yin']||{}).soon && !FH.can('admin')))?'':L('#/course/reformer-yin','Reformer Yin',FH.prog.pct('reformer-yin').p+'%')}${L('#/portal/progress','Progress')}${L('#/portal/workshops','Workshops')}${L('#/portal/downloads','Manuals & downloads')}`;
   if (FH.can('library')) s += `<h6>Libraries</h6>${L('#/library','Movement Library')}${L('#/anatomy/home','Anatomy Library')}${L('#/anatomy/glossary','Glossary')}${L('#/anatomy/flashcards','Flashcards')}${L('#/anatomy/quiz','Quizzes & exams')}`;
   if (FH.can('courses') && FH.cert && FH.cert.modules) s += `<h6>Certification</h6>${L('#/cert','flowbarre 100-hour')}${L('#/cert/syllabus','Syllabus & hours')}${L('#/cert/logs','Logs')}${L('#/cert/resources','Resources')}`;
   s += `<h6>My work</h6>${L('#/portal/notes','Notes')}${L('#/portal/bookmarks','Bookmarks & saved')}${L('#/portal/assessments','Assessments')}${L('#/portal/logs','Observation & teaching logs')}${L('#/portal/feedback','Instructor feedback')}${L('#/portal/certificates','Certificates')}${L('#/portal/profile','Profile')}`;

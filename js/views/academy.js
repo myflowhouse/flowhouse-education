@@ -40,22 +40,22 @@ FH.render = () => { const re=FH._keepScroll; _render(); const a=FH.$('#app'); if
 
 /* ---------- navigation ---------- */
 FH.SECTIONS = [
-  {id:'academy', t:'The Academy', line:'The study of movement. The art of teaching.', img:'img/bw/tezza-3712.jpg', links:[['#/training','Teacher Trainings','FlowFormer, flowbarre and Reformer Yin'],['#/philosophy','Our Method','How Flowhouse teaches'],['#/educators','Our Educators','The people behind the method']]},
+  {id:'academy', t:'The Academy', line:'The study of movement. The art of teaching.', img:'img/bw/tezza-3712.jpg', links:[['#/training','Teacher Trainings','FlowFormer and flowbarre'],['#/philosophy','Our Method','How Flowhouse teaches'],['#/educators','Our Educators','The people behind the method']]},
   {id:'library', t:'The Library', line:'For the endlessly curious instructor.', img:'img/bw/tezza-7619.jpg', links:[['#/index','Movement Index','Every exercise, searchable'],['#/anatomy-lab','Anatomy Lab','Explore the body, muscle by muscle'],['#/sound-room','The Sound Room','Music, tempo and musicality'],['#/reading-room','The Reading Room','Books, research and letters']]},
   {id:'teacher', t:'The Teacher Room', line:'Beyond the choreography.', img:'img/bw/tezza-4228.jpg', links:[['#/teacher-room','My Education','Your dashboard'],['#/build','Build Your Flow','The class sequencing studio'],['#/sequences','The Sequence Library','Saved and sample classes'],['#/notebook','The Notebook','Your private journal'],['#/study','The Study Room','Flashcards, quizzes and exams'],['#/passport','Instructor Passport','Your educational record']]},
   {id:'collective', t:'The Collective', line:'Never stop being a student.', img:'img/bw/team-hero-2026.jpg', links:[['#/collective','Community','Discussions and challenges'],['#/collective/mentorship','Mentorship','Learn alongside a mentor'],['#/collective/events','Events','Workshops and retreats'],['#/collective/directory','Instructor Directory','Flowhouse-trained instructors']]}
 ];
 const secOf=(path)=>FH.SECTIONS.find(s=>s.links.some(([h])=>path===h||(h!=='#/collective'&&path.startsWith(h+'/'))))||(/^#\/movement\//.test(path)?FH.SECTIONS[1]:/^#\/collective/.test(path)?FH.SECTIONS[3]:null);
 FH.NAV_TT = [
-  {h:'Instructor Trainings', l:[['#/flowformer','FlowFormer'],['#/flowbarre','flowbarre \u00b7 100-hour certification'],['#/reformer-yin','Reformer Yin \u00b7 Coming soon'],['#/training','Compare trainings \u2192']]},
-  {h:'Sample Manuals', l:[['downloads/flowhouse-flowformer-sample-manual.pdf','FlowFormer sample','dl'],['downloads/flowhouse-flowbarre-sample-manual.pdf','flowbarre sample','dl'],['downloads/flowhouse-reformer-yin-sample-manual.pdf','Reformer Yin sample','dl']]},
+  {h:'Instructor Trainings', l:[['#/flowformer','FlowFormer'],['#/flowbarre','flowbarre \u00b7 100-hour certification'],['#/training','Compare trainings \u2192']]},
+  {h:'Sample Manuals', l:[['downloads/flowhouse-flowformer-sample-manual.pdf','FlowFormer sample','dl'],['downloads/flowhouse-flowbarre-sample-manual.pdf','flowbarre sample','dl']]},
   {h:'About the Training', l:[['#/educators','Our Educators'],['#/private-studio-training','Private Studio Training'],['#/policies','Training Policies'],['#/faq','Questions']]}
 ];
 FH.header = (route) => {
   const signed = FH.state.role!=='visitor';
   const acc = signed?['#/portal','My Courses']:['#/login','Sign in'];
-  const ttCur = /^#\/(training|flowformer|flowbarre|reformer-yin|masterclasses|partnerships|private-studio-training|policies)/.test(route);
-  const big = [['#/flowformer','FlowFormer'],['#/flowbarre','flowbarre'],['#/reformer-yin','Reformer Yin \u00b7 Coming soon'],['#/training','Compare trainings'],['#/philosophy','Our Philosophy'],['#/online-studio','Online Studio'],['#/educators','Our Educators'],['#/private-studio-training','Private Studio Training'],['#/policies','Training Policies'],['#/faq','Questions']];
+  const ttCur = /^#\/(training|flowformer|flowbarre|masterclasses|partnerships|private-studio-training|policies)/.test(route);
+  const big = [['#/flowformer','FlowFormer'],['#/flowbarre','flowbarre'],['#/training','Compare trainings'],['#/philosophy','Our Philosophy'],['#/online-studio','Online Studio'],['#/educators','Our Educators'],['#/private-studio-training','Private Studio Training'],['#/policies','Training Policies'],['#/faq','Questions']];
   return `<div class="proto-bar">Working preview. Sign-in, payments and records are not connected to a backend yet. <a href="#/system">What works today</a></div>
   <header class="hdr hdr--ac hdr--rb${(route==='#/'||route==='')?' hdr--float':''}"><div class="hdr__row rbn">
     <nav class="rbn__l" aria-label="Primary"><button type="button" class="rbn__a hdr__mb ${ttCur?'is-cur':''}" data-act="mega" data-m="training" aria-expanded="false" aria-controls="mega-training">Teacher Training</button><a class="rbn__a ${route==='#/philosophy'?'is-cur':''}" href="#/philosophy">Our Philosophy</a><a class="rbn__a ${route==='#/online-studio'?'is-cur':''}" href="#/online-studio">Online Studio</a><a class="rbn__a ${route==='#/faq'?'is-cur':''}" href="#/faq">Questions</a></nav>
@@ -186,11 +186,11 @@ const miGrid=()=>{ const L=miFiltered(); const act=Object.entries(FH.mi.f).filte
 route('#/index', (p, path) => { const g=FH.requireSignIn(path); if(g!==null) return g; FH._title='The Movement Index';
   const q=FH.query(); if(q.prog){ FH.mi.f={prog:FH.methodName(q.prog)}; }
   const n={ff:0,fb:0,ry:0}; FH.moves.forEach(m=>n[m.prog]++);
-  return FH.hub(path,'library', FH.mast('The Library · 01','The Movement <span class="it">Index</span><span class="dot">.</span>', `${FH.moves.length} movements across three methods, drawn from the manuals. Every movement has its own page, ready for film.`, `<div class="mast__stats"><div><b>${n.ff}</b><span>FlowFormer</span></div><div><b>${n.fb}</b><span>flowbarre</span></div><div><b>${n.ry}</b><span>FlowFormer Yin</span></div></div>`)+
+  return FH.hub(path,'library', FH.mast('The Library · 01','The Movement <span class="it">Index</span><span class="dot">.</span>', `${FH.moves.length} movements across ${FH.isPaused('ry')?'two':'three'} methods, drawn from the manuals. Every movement has its own page, ready for film.`, `<div class="mast__stats"><div><b>${n.ff}</b><span>FlowFormer</span></div><div><b>${n.fb}</b><span>flowbarre</span></div>${FH.isPaused('ry')?'':`<div><b>${n.ry}</b><span>FlowFormer Yin</span></div>`}</div>`)+
    `<div class="wrap mi"><div class="mi__search">${FH.ic.search}<input type="search" placeholder="Search by name, muscle or focus" value="${esc(FH.mi.q)}" data-input="miq" aria-label="Search movements"></div>
     <div class="mi__filters">${MF.map(([k,l,get])=>`<label class="sel"><span>${l}</span><select data-change="mif" data-k="${k}"><option value="">All</option>${optsOf(get).map(o=>`<option ${FH.mi.f[k]===o?'selected':''}>${esc(o)}</option>`).join('')}</select></label>`).join('')}
      <label class="sel"><span>Order</span><select data-change="mis"><option value="method" ${FH.mi.sort==='method'?'selected':''}>By method</option><option value="az" ${FH.mi.sort==='az'?'selected':''}>A to Z</option></select></label></div>
-    <p class="xs muted mt-s">Body position, muscle group and equipment for flowbarre and FlowFormer Yin are classified from the manual text and need review.</p>
+    <p class="xs muted mt-s">Body position, muscle group and equipment for flowbarre are classified from the manual text and need review.</p>
     <div id="miGrid" class="mt">${miGrid()}</div></div>`);
 });
 FH.changes.miq=(el)=>{ FH.mi.q=el.value; FH.$('#miGrid').innerHTML=miGrid(); };
@@ -416,7 +416,7 @@ FH.trainingRoom = (opts={}) => { const M=FH.trainingMedia; if(!M) return '';
 FH.route('#/online-studio', () => { FH._title='The Online Studio';
   return `<section class="os2"><div class="os2__txt"><p class="eyebrow">flowhouse education \u00b7 The Online Studio</p>
     <h1 class="os2__t">The studio,<br><span>wherever you are.</span></h1>
-    <p class="os2__l">FlowFormer, flowbarre and Reformer Yin from Flowhouse, on demand. We\u2019re filming now.</p>
+    <p class="os2__l">FlowFormer and flowbarre from Flowhouse, on demand. We\u2019re filming now.</p>
     <p class="os2__soon">Coming soon</p>
     <div class="os2__cta"><a class="btn" href="https://www.instagram.com/myflowhouse/" target="_blank" rel="noopener">Follow along @myflowhouse</a><a class="tlink" href="#/">Back to flowhouse education</a></div></div>
    <figure class="os2__img"><img src="img/training/online-studio.jpg" alt="A Flowhouse instructor on the FlowFormer"></figure></section>`; });
@@ -426,7 +426,7 @@ FH.sampleManualList = [
   {id:'flowformer', t:'FlowFormer Method', d:'Welcome, the six principles, the muscular system, meet the FlowFormer and a full exercise: High Plank.', n:15},
   {id:'flowbarre', t:'flowbarre', d:'Welcome, the six principles, the four pillars, the language of barre and a full exercise: Grounding.', n:12},
   {id:'reformer-yin', t:'Reformer Yin', d:'What Reformer Yin is, yin and yang, benefits, anatomy, a full shape and an example class.', n:13}
-];
+].filter(m => !FH.isPaused(m.id));
 FH.sampleManuals = (opts={}) => `<section class="smp ${opts.cls||''}"><div class="wrap"><div class="smp__h"><div><p class="eyebrow">Before you apply</p><h2 class="bb-h2 mt-s">Read a sample manual.</h2></div><p class="small muted" style="max-width:40ch">A few real pages from each training manual, free to download. See how we teach before you decide.</p></div>
   <div class="smp__g">${FH.sampleManualList.map(m=>`<a class="smp__c" href="downloads/flowhouse-${m.id}-sample-manual.pdf" download><figure><img src="img/training/sample-${m.id}.jpg" alt="Cover of the ${FH.esc(m.t)} manual" loading="lazy"></figure><div><p class="eyebrow">Sample edition \u00b7 ${m.n} pages \u00b7 PDF</p><h3 class="smp__t">${FH.esc(m.t)}</h3><p class="small muted">${FH.esc(m.d)}</p><span class="tlink smp__dl">Download the sample \u2193</span></div></a>`).join('')}</div></div></section>`;
 

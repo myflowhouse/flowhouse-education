@@ -5,6 +5,10 @@ window.FH = window.FH || {};
 (function(FH){
 const TBC = (label) => ({tbc:true, label});
 FH.TBC = TBC;
+/* Paused programs are hidden everywhere: public pages, menus, portal, libraries and admin.
+   Their content stays in the code. To bring Reformer Yin back, empty this list. */
+FH.paused = ['reformer-yin'];
+FH.isPaused = (id) => FH.paused.includes(id) || (id==='ry' && FH.paused.includes('reformer-yin'));
 
 FH.site = {
   name: 'flowhouse education',
@@ -51,15 +55,15 @@ FH.site = {
     founder: {name:'Samantha Ghabra', role:'Founder, Flowhouse', img:'img/photo/hero-sam-portrait.jpg', bio: 'My relationship with movement began long before Flowhouse. I became a certified yoga instructor, and what started as a love for movement quickly evolved into a deeper curiosity about the human body, holistic wellness and the connection between how we move and how we feel. Over the years, I immersed myself in the world of Pilates, barre, anatomy and nutrition, falling in love not only with the practice of movement but with the art of teaching it.'}
   },
   faculty: [
-    {name:'Samantha Ghabra', role:'Founder & Lead Educator', bio:'Sam wrote the FlowFormer, flowbarre and Reformer Yin manuals, leads our trainings and oversees every trainee\u2019s assessments.'},
-    {name:'Kayla Burkentine', role:'Guest Educator, flowbarre', bio:'Kayla teaches barre, Fusion and Reformer Yin at Flowhouse. She was guest educator for our founding flowbarre cohort, teaching a masterclass and the music and sequencing workshop.'}
+    {name:'Samantha Ghabra', role:'Founder & Lead Educator', bio:'Sam wrote the FlowFormer and flowbarre manuals, leads our trainings and oversees every trainee\u2019s assessments.'},
+    {name:'Kayla Burkentine', role:'Guest Educator, flowbarre', bio:'Kayla teaches barre, Fusion and Yin at Flowhouse. She was guest educator for our founding flowbarre cohort, teaching a masterclass and the music and sequencing workshop.'}
   ],
   faq: [
     {q:'Do I need to be a Flowhouse instructor to train?', a:'No. Both trainings are open to movement professionals and committed students. Each program page lists its own prerequisites, and some will be confirmed before enrollment opens.'},
     {q:'Is this training accredited or eligible for continuing-education credits?', a:'Not at this stage. We make no accreditation or CE claims. If that changes, it will be stated here and on the program pages with the awarding body named.'},
     {q:'How is the training delivered?', a:'Each program combines online lessons in this platform with in-studio practical sessions, observation and practice teaching. Training dates are shared privately with enrolled students.'},
     {q:'What do I receive on completion?', a:'Graduates receive a Flowhouse certificate of completion for the program and continued access to the libraries. Completion requirements are set out on each program page.'},
-    {q:'Can I take more than one training?', a:'Yes. FlowFormer, flowbarre and Reformer Yin are separate programs with their own assessments, but they share the Anatomy Library and the Movement Library.'},
+    {q:'Can I take more than one training?', a:'Yes. FlowFormer and flowbarre are separate programs with their own assessments, but they share the Anatomy Library and the Movement Library.'},
     {q:'How much does it cost?', a:'Tuition is listed on each program page. You can pay in full, or pay a deposit followed by three monthly installments with no added fees. Deposits are applied toward total tuition.'},
     {q:'When are the training dates?', a:'Training dates are shared privately with enrolled students. Once you enroll, your schedule and deadlines appear in your student portal.'},
     {q:'Is a manual included?', a:'Every training includes a digital instructor manual. Printed manuals are not included in tuition and can be purchased separately.'},
@@ -157,4 +161,5 @@ FH.site = {
     note:'Online payment is not open yet. The form below opens an email to info@flowhouseeducation.com from your device. Nothing is stored or charged on this site.'
   }
 };
+FH.site.divisions = FH.site.divisions.filter(d => !FH.isPaused(d.id));
 })(window.FH);

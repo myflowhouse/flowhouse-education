@@ -20,8 +20,8 @@ let inited = false; const ready = () => { if (!inited) { A.init(); inited = true
 /* ---------- production data ---------- */
 const STAT = ['Not filmed','Filmed','Edited','Uploaded'];
 const APPR = {'':'Not reviewed', changes:'Changes requested', approved:'Approved'};
-const PRI = [['shared','1 · Shared anatomy and teaching'],['flowbarre','2 · flowbarre'],['flowformer','3 · FlowFormer'],['reformer-yin','4 · Reformer Yin'],['flowsculpt','5 · FlowSculpt']];
-const ALLP = ['flowbarre','flowformer','reformer-yin','flowsculpt'];
+const PRI = [['shared','1 · Shared anatomy and teaching'],['flowbarre','2 · flowbarre'],['flowformer','3 · FlowFormer'],['reformer-yin','4 · Reformer Yin'],['flowsculpt','5 · FlowSculpt']].filter(x => !A.paused(x[0])).map((x,i) => [x[0], (i+1)+' · '+x[1].replace(/^\d+ · /,'')]);
+const ALLP = ['flowbarre','flowformer','reformer-yin','flowsculpt'].filter(p => !A.paused(p));
 const prod = () => Object.assign({items:[], meta:{}, batches:[], releases:[], costs:[], seeded:0}, A.get('prod', {}));
 const saveProd = (o) => A.set('prod', o);
 const pname = (id) => (A.prog(id)||{name:id}).name;
@@ -33,9 +33,9 @@ const seed = () => { const P = prod(); if (P.seeded) return P;
 const rows = () => { const P = seed(); const out = [];
   const F = (FH.cert && FH.cert.film) ? FH.cert.film() : {};
   ((FH.cert && FH.cert.filmRows) ? FH.cert.filmRows() : []).forEach(r => { const m = P.meta[r.k]||{};
-    out.push({k:r.k, cert:true, title:r.title, sub:'flowbarre 100 · Module '+r.mod, programs:m.programs||['flowbarre'], status:(F[r.k]||{}).status||r.status, url:(F[r.k]||{}).url||r.url, len:(F[r.k]||{}).len||r.len,
+    out.push({k:r.k, cert:true, title:r.title, sub:'flowbarre 100 · Module '+r.mod, programs:(m.programs||['flowbarre']).filter(p => !A.paused(p)), status:(F[r.k]||{}).status||r.status, url:(F[r.k]||{}).url||r.url, len:(F[r.k]||{}).len||r.len,
       script:m.script!=null?m.script:r.outline.join('\n'), shots:m.shots!=null?m.shots:(r.pts||[]).join('\n'), eqDefault:r.eq, setupDefault:r.setup, m}); });
-  P.items.forEach(it => { const m = P.meta[it.id]||{}; out.push({k:it.id, cert:false, item:it, title:it.title, sub:it.fd?'Shared foundations':'Academy', programs:it.programs||[], status:it.status||'Not filmed', url:it.url||'', len:it.len||'', script:m.script||'', shots:m.shots||'', m}); });
+  P.items.forEach(it => { const m = P.meta[it.id]||{}; out.push({k:it.id, cert:false, item:it, title:it.title, sub:it.fd?'Shared foundations':'Academy', programs:(it.programs||[]).filter(p => !A.paused(p)), status:it.status||'Not filmed', url:it.url||'', len:it.len||'', script:m.script||'', shots:m.shots||'', m}); });
   out.forEach(r => { r.pri = r.programs.length>1 || r.item&&r.item.fd ? 'shared' : (r.programs[0]||'flowsculpt'); r.appr = r.m.appr||''; r.shoot = r.m.shoot||''; r.cost = A.money(r.m.cost); });
   return out; };
 const setRow = (k, fn, certFields) => { const P = prod(); const m = (P.meta[k] = P.meta[k]||{}); const it = P.items.find(x=>x.id===k);
@@ -74,7 +74,7 @@ FH.route('#/admin/academy/production', (q, path) => { const g = G(path); if (g!=
   FH.after(() => A.hydrate());
   const up = cnt('Uploaded');
   return page(path, head([['#/admin/academy','Academy'],[null,'Production']], 'Production dashboard', `<a class="ad-link" href="#/admin/filming">flowbarre 100 filming dashboard \u2192</a>`) +
-    `<p class="ad-note"><b>Private.</b> Filming order: shared anatomy and teaching content first, then flowbarre, FlowFormer, Reformer Yin and FlowSculpt.</p>
+    `<p class="ad-note"><b>Private.</b> Filming order: shared anatomy and teaching content first, then flowbarre, FlowFormer${A.paused('reformer-yin')?'':', Reformer Yin'} and FlowSculpt.</p>
     <div class="ad-sum">${STAT.map(s=>`<div><b>${cnt(s)}</b><small>${s}</small></div>`).join('')}<div><b>${R.filter(r=>r.appr==='approved').length}</b><small>Approved</small></div><div><b>${P.batches.filter(b=>b.date&&b.date>=A.today()).length}</b><small>Upcoming shoots</small></div></div>
     <div class="ad-bar"><i style="width:${R.length?Math.round(up/R.length*100):0}%"></i></div>
     <nav class="ad-tabs">${TABS.map(([k,l])=>`<a href="#/admin/academy/production?t=${k}" ${t===k?'aria-current="page"':''}>${l}</a>`).join('')}</nav>${body}`);
@@ -112,8 +112,8 @@ const DEC = [
   {id:'d-standards', t:'Assessment standards and reassessment fee', d:'Proposed 80% pass marks, safety criteria, one complimentary reassessment, $75 after that.'},
   {id:'d-faculty', t:'Faculty appointments', d:'Proposed educator roles (in the private rates file), and your own title.'},
   {id:'d-refunds', t:'Refund policy and enrollment agreement', d:'Kept in draft until regulatory requirements are confirmed.'},
-  {id:'d-foundations', t:'Shared foundational content', d:'Which existing lessons become shared modules for all four programs.'},
-  {id:'d-ry-launch', t:'Reformer Yin launch', d:'Program is marked coming soon.'},
+  {id:'d-foundations', t:'Shared foundational content', d:'Which existing lessons become shared modules for every program.'},
+  {id:'d-ry-launch', t:'Reformer Yin return', d:'Paused and hidden everywhere. Planned to come back in about three months.'},
   {id:'d-ff-curriculum', t:'FlowFormer online hours vs lesson time', d:'Check the published online study hours against the lesson time in the portal.'}
 ];
 const DST = {open:'Open', progress:'In progress', decided:'Decided'};
@@ -125,7 +125,7 @@ FH.route('#/admin/academy/launch', (q, path) => { const g = G(path); if (g!==nul
     return {p, n:pub.length, all:mods.length, les:les.length, dr, empty, min, on, mism, std:A.std(p)}; });
   const vids = (pid) => { const rs = Pd.filter(r=>r.programs.includes(pid)); return {n:rs.length, up:rs.filter(r=>r.status==='Uploaded').length}; };
   const E = A.educators(); const S = A.students(); const shop = A.shop(); const C = A.compliance(); const B = FH.store.get('cert.bfa',{});
-  const enr = S.map(s=>A.rec(s.id)); const paid = enr.reduce((a,r)=>a+Object.keys(r.paid||{}).length,0); const nEn = enr.reduce((a,r)=>a+Object.keys(r.enroll||{}).length,0);
+  const enr = S.map(s=>A.rec(s.id)); const paid = enr.reduce((a,r)=>a+Object.keys(r.paid||{}).length,0); const nEn = enr.reduce((a,r)=>a+Object.keys(r.enroll||{}).filter(id => !A.paused(id)).length,0);
   const tag = (ok, txt) => `<span class="ad-st ad-st--${ok?'published':'draft'}">${esc(txt)}</span>`;
   const row = (t, d, st, href) => `<li><span><b>${t}</b><small>${d}</small></span><span class="ad-acts">${st}${href?`<a class="ad-link" href="${href}">Open</a>`:''}</span></li>`;
   return page(path, head([['#/admin/academy','Academy'],[null,'Launch readiness']], 'Launch readiness') +
