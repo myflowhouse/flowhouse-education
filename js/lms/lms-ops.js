@@ -45,7 +45,7 @@ const crewName = (id) => (A.educators().find(e=>e.id===id)||{}).name || id;
 const releaseOk = (P, name) => P.releases.some(r => r.name.toLowerCase()===String(name).toLowerCase() && r.signed);
 
 /* ---------- production dashboard ---------- */
-const TABS = [['list','Shot list'],['batches','Shoot batches'],['releases','Media releases'],['costs','Costs']];
+const TABS = [['list','Shot list'],['3d','3D Anatomy'],['batches','Shoot batches'],['releases','Media releases'],['costs','Costs']];
 FH.route('#/admin/academy/production', (q, path) => { const g = G(path); if (g!==null) return g; ready(); FH._title = 'Production'; const P = seed();
   const qq = FH.query(); const t = qq.t||'list'; const R = rows(); const cnt = (s) => R.filter(r=>r.status===s).length;
   const tot = R.reduce((a,r)=>a+r.cost,0) + P.batches.reduce((a,b)=>a+A.money(b.cost),0) + P.costs.reduce((a,c)=>a+A.money(c.amount),0);
@@ -64,6 +64,7 @@ FH.route('#/admin/academy/production', (q, path) => { const g = G(path); if (g!=
        ${fld('Demonstration models (one per line)', ta('models', (b.models||[]).join('\n'), 2), true)}${fld('Notes', ta('notes', b.notes||'', 2), true)}
        <p class="ad-acts"><button class="ad-btn" type="button" data-act="prBatchSave" data-i="${i}">Save batch</button><span class="ad-mut">${rs.length} lessons assigned${(b.models||[]).filter(n=>!releaseOk(P,n)).length?' · <b>Missing media release: '+(b.models||[]).filter(n=>!releaseOk(P,n)).map(esc).join(', ')+'</b>':''}</span><button class="ad-link ad-danger" type="button" data-act="prBatchDel" data-i="${i}">Remove</button></p></form></section>`; }).join('')||'<p class="ad-mut">No shoot batches yet.</p>'}
     <p class="ad-acts"><button class="ad-btn" data-act="prBatchAdd">Add a shoot batch</button></p>`;
+  if (t==='3d') body = FH.A3 ? FH.A3.tab(qq) : '';
   if (t==='releases') body = `<p class="ad-mut">Keep a signed media release for every educator, model and student who appears on camera. Upload the signed copy so it stays with the record.</p>
     <table class="ad-tbl"><thead><tr><th>Name</th><th>Role</th><th>Signed</th><th>Scope</th><th>File</th><th></th></tr></thead><tbody>${P.releases.map((r,i)=>`<tr><td>${esc(r.name)}</td><td>${esc(r.role||'')}</td><td>${r.signed?A.fmtDate(r.signed):'<b>Not signed</b>'}</td><td><small>${esc(r.scope||'')}</small></td><td>${r.fileId?`<a class="ad-link" href="#" data-fid="${esc(r.fileId)}" data-name="${esc(r.fname||'release')}">${esc(r.fname||'File')}</a>`:'<span class="ad-mut">None</span>'}</td><td><button class="ad-link ad-danger" data-act="prRelDel" data-i="${i}">Remove</button></td></tr>`).join('')||'<tr><td colspan="6" class="ad-mut">No releases recorded yet.</td></tr>'}</tbody></table>
     <form class="ad-form ad-form--row">${fld('Name', inp('name',''))}${fld('Role', `<select name="role">${['Educator','Demonstration model','Student','Crew'].map(x=>opt(x,x,'')).join('')}</select>`)}${fld('Date signed', '<input type="date" name="signed">')}${fld('Scope', inp('scope','', 'placeholder="e.g. Course videos and marketing"'))}${fld('Signed copy', '<input type="file" name="file">')}<button class="ad-btn ad-btn--g" type="button" data-act="prRelAdd">Add</button></form>`;

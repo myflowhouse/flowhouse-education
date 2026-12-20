@@ -135,7 +135,7 @@ route('#/ex/:prog/:id', (p, path) => {
      ${(e.variations||[]).length?blk('Variations &amp; modifications',ul(e.variations)):''}
      ${blk('Cautions &amp; contraindications',`<div class="note note--draft">${ul(e.cautions)}</div>`)}${(e.notes||[]).length?blk('Good to know',ul(e.notes)):''}`;
   } else if (m.prog==='fb') {
-    body = `<div class="ex-photos">${(e.photos||[]).map(ph=>`<figure>${img(ph.src, m.name+': '+ph.cap,'','ph--34')}<p class="cap">${esc(ph.cap)}</p></figure>`).join('')}</div><p class="xs muted mt-s">Manual photography. Accuracy review pending before publication.</p>
+    body = `${FH.A3?FH.A3.open(m):''}<div class="ex-photos">${(e.photos||[]).map(ph=>`<figure>${img(ph.src, m.name+': '+ph.cap,'','ph--34')}<p class="cap">${esc(ph.cap)}</p></figure>`).join('')}</div><p class="xs muted mt-s">Manual photography. Accuracy review pending before publication.</p>${FH.A3?FH.A3.close(m):''}
      <dl class="kv mt-l"><dt>Props &amp; position</dt><dd>${esc(e.props)}</dd><dt>Focus</dt><dd>${esc(e.focus)}</dd><dt>Counts &amp; reps</dt><dd>${esc(e.reps)}</dd><dt>Equipment</dt><dd>${esc(e.equipment)}</dd><dt>Primary</dt><dd>${muscleLinks(e.primary||[])}</dd><dt>Secondary</dt><dd>${muscleLinks(e.secondary||[])}</dd></dl>
      ${e.purpose?blk('Purpose',`<p class="lead">${esc(e.purpose)}</p>`):''}
      ${blk('Setup',ul(e.setup,'list--num'))}${blk('Execution',ul(e.execution,'list--num'))}${blk('Breath',`<p class="body">${esc(e.breath)}</p>`)}${blk('Cues',ul(e.cues,'list--cue'))}
@@ -144,7 +144,7 @@ route('#/ex/:prog/:id', (p, path) => {
      <div class="grid g2">${blk('Regressions',ul(e.regressions))}${blk('Progressions',ul(e.progressions))}</div>
      ${blk('Safety',`<div class="note note--draft">${esc(e.safety)}</div>`)}${blk('Benefits',`<p class="body">${esc(e.benefits)}</p>`)}${blk('Teaching tips',`<p class="body">${esc(e.tips)}</p>`)}`;
   } else {
-    body = `<div class="ex-photos ex-photos--1">${img(m.photo, m.name+' on the FlowFormer','','ph--169')}</div><p class="xs muted mt-s">Original editorial image made for Flowhouse. Accuracy review pending.</p>
+    body = `${FH.A3?FH.A3.open(m):''}<div class="ex-photos ex-photos--1">${img(m.photo, m.name+' on the FlowFormer','','ph--169')}</div><p class="xs muted mt-s">Original editorial image made for Flowhouse. Accuracy review pending.</p>${FH.A3?FH.A3.close(m):''}
      <dl class="kv mt-l"><dt>Category</dt><dd>${esc(e.category)}</dd><dt>Difficulty</dt><dd>${esc(e.difficulty)}</dd><dt>Position</dt><dd>${esc(e.position)}</dd><dt>Spring</dt><dd>${esc(e.spring)}${/confirm/i.test(e.springNote)?' '+tag('draft','Spring to confirm'):''}<br><span class="xs muted">${esc(e.springNote)}</span></dd><dt>Equipment</dt><dd>${esc(e.equipment)}</dd><dt>Primary</dt><dd>${muscleLinks(e.primary||[])}</dd><dt>Secondary</dt><dd>${muscleLinks(e.secondary||[])}</dd></dl>
      ${blk('Overview',`<p class="lead">${esc(e.lede)}</p>`)}${blk('Setup',ul(e.setup,'list--num'))}${blk('Execution',ul(e.execution,'list--num'))}${blk('Breath',ul(e.breath))}${blk('Cues',ul(e.cues,'list--cue'))}
      ${blk('Visual cues',ul(e.visual))}${blk('Hands-on',ul(e.handson))}<div class="grid g2">${blk('Common mistakes',ul(e.mistakes))}${blk('Compensations',ul(e.compensations))}</div>

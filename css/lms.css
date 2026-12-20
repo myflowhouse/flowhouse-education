@@ -528,3 +528,34 @@ fieldset.ad-f{border-top:1px solid var(--ac-rule);padding-top:1rem}
 .ad-warn{border-left:3px solid #b5652c;padding:.4rem .8rem;margin:.6rem 0}
 .ad-exq{margin:0 0 1.2rem;padding-left:1.4rem}.ad-exq li{margin:.3rem 0}.ad-exq summary{cursor:pointer}
 .ad-span2{grid-column:span 2;align-self:end}
+/* 3D Anatomy & Biomechanics: toggle + Anatomical View (Dec 2026). Neutral styles so it sits in every exercise layout. */
+.a3{margin:0 0 1.2rem}
+.a3__tg{display:inline-flex;gap:0;border:1px solid color-mix(in srgb,currentColor 25%,transparent);border-radius:999px;padding:3px;margin:0 0 1rem}
+.a3__tg button{font:inherit;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;background:none;border:0;color:inherit;padding:.5rem 1.05rem;border-radius:999px;cursor:pointer;opacity:.7}
+.a3__tg button[aria-selected=true]{background:color-mix(in srgb,currentColor 16%,transparent);opacity:1;font-weight:600}
+.a3__in{border:1px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:14px;padding:1.3rem 1.4rem;background:color-mix(in srgb,currentColor 3%,transparent)}
+.a3__eye{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;margin:0 0 .9rem;opacity:.8}
+.a3__tag{display:inline-block;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:.08rem .5rem;opacity:.75;margin-left:.3rem}
+.a3__media{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin:0 0 1.2rem}
+.a3__box{margin:0;position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:color-mix(in srgb,currentColor 7%,transparent);display:flex;align-items:center;justify-content:center}
+.a3__box video,.a3__mv{width:100%;height:100%;display:block;object-fit:contain;background:#111}
+.a3__box figcaption{position:absolute;left:.6rem;top:.6rem;background:rgba(0,0,0,.6);color:#fff;margin:0}
+.a3__ph{text-align:center;padding:1rem;border:1px dashed color-mix(in srgb,currentColor 30%,transparent);border-radius:8px;margin:.8rem;width:calc(100% - 1.6rem);height:calc(100% - 1.6rem);display:flex;flex-direction:column;justify-content:center}
+.a3__ph-t{margin:0 0 .3rem;font-weight:600;font-size:.92rem}.a3__ph-s{margin:0;font-size:.8rem;opacity:.7}
+.a3__sec{margin:0 0 1.2rem}.a3__h{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 .55rem;font-weight:600}
+.a3__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 1.4rem}
+.a3__map{position:relative;margin:0 0 .9rem;max-width:520px}.a3__map img{display:block;width:100%;height:auto;border-radius:8px}
+.a3__map figcaption{font-size:.7rem;opacity:.65;margin-top:.35rem}
+.a3__pin{position:absolute;width:14px;height:14px;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #fff,0 1px 4px rgba(0,0,0,.4)}
+.a3__pin--p,.a3__dot--p{background:#f2c14e}.a3__pin--s,.a3__dot--s{background:#5aa6c8}.a3__pin--t,.a3__dot--t{background:#fff;border:3px solid #2f6f5e}
+.a3__roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.4rem 1.2rem}
+.a3__lg{font-size:.78rem;font-weight:600;margin:.2rem 0 .3rem;display:flex;align-items:center;gap:.45rem}
+.a3__dot{display:inline-block;width:11px;height:11px;border-radius:50%;box-sizing:border-box}
+.a3__ul{margin:0 0 .6rem;padding-left:1.1rem;font-size:.9rem}.a3__ul li{margin:.15rem 0}
+.a3__pend{font-size:.85rem;opacity:.65;margin:0;font-style:normal}
+.a3__txt{font-size:.92rem;line-height:1.55}
+.a3__src{font-size:.72rem;opacity:.6;margin:.2rem 0 0}
+.a3-brief dl,.a3-shot dl{display:grid;grid-template-columns:200px 1fr;gap:.35rem 1rem;margin:0}.a3-brief dt,.a3-shot dt{font-weight:600;font-size:.82rem}.a3-brief dd,.a3-shot dd{margin:0;font-size:.85rem}
+.a3-shot{border-top:1px solid rgba(0,0,0,.12);padding:1rem 0;break-inside:avoid}.a3-shot h3{margin:0 0 .5rem;font-size:1rem}.a3-shot h3 small{font-weight:400;opacity:.65;margin-left:.4rem}
+@media print{.a3-shot{page-break-inside:avoid}}
+.a3__map img{height:auto!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important}
