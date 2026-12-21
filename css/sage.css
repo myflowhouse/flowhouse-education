@@ -176,3 +176,5 @@ html.th-sage body .hdr--rb.hdr--rb.hdr--rb .rbn__pill{background:#faf8f3!importa
 html.th-sage body .hdr--rb.hdr--rb.hdr--rb .rbn__pill:hover{background:#2b2417!important;color:#faf8f3!important}
 html.th-sage body .hdr--rb.hdr--rb.hdr--rb :is(.rbn__l .rbn__a,.rbn__in,.rbn__ic){background:transparent!important}
 html.th-sage body .hdr--rb.hdr--rb.hdr--rb :is(.rbn__l .rbn__a:hover,.rbn__l .rbn__a.is-cur,.rbn__l .rbn__a[aria-expanded=true],.rbn__in:hover){background:rgba(43,36,23,.07)!important}
+/* white announcement strip above the header (sage theme) */
+html.th-sage body .proto-bar{background:#faf8f3!important;border-bottom:1px solid rgba(43,36,23,.1)!important}
