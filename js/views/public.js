@@ -12,7 +12,7 @@ route('#/', () => {
   const people = [['img/photo/team-hero-2026.jpg','The Flowhouse instructor team'],['img/photo/tezza-3712.jpg','A flowbarre class at the barre'],['img/photo/tezza-4228.jpg','A FlowFormer class at Flowhouse']];
   return `
   <section class="edu-banner" aria-label="flowhouse education">
-    <img src="img/photo/edu-banner-barre.jpg" alt="A flowbarre class doing bridges with weighted balls at the barre" class="edu-banner__img"><p class="edu-banner__logo lockup">flowhouse <em>education</em><span class="dot">.</span></p>
+    <img src="img/photo/edu-banner-barre.jpg" alt="A flowbarre class doing bridges with weighted balls at the barre" class="edu-banner__img"><img src="img/sage/r-scale.jpg?v=2" alt="A giant plank arching over a small side plank on a mat" class="edu-banner__img sg-only sg-hero"><p class="edu-banner__logo lockup">flowhouse <em>education</em><span class="dot">.</span></p>
   </section>
   <div class="sg-only sg-strip" aria-hidden="true"><img src="img/sage/petal-rose.jpg" alt="" loading="lazy"></div>
   <section class="sec sec--soft"><div class="wrap">
@@ -59,7 +59,6 @@ route('#/', () => {
     <p class="bb-label">How every training works</p>
     <ol class="edu-strip__g">${['Online lessons, in chapters','In-studio practical sessions','Observation and practice teaching','Written and practical assessment'].map((x,i)=>`<li><b>0${i+1}</b><span>${x}</span></li>`).join('')}</ol>
   </div></section>
-  <figure class="sg-only sg-scale" aria-hidden="true"><img src="img/sage/r-scale.jpg" alt="" loading="lazy"></figure>
   ${FH.trainingRoom()}
   <section class="sg-only sg-pair sg-pair--3" aria-hidden="true"><figure><img src="img/sage/r-pair.jpg" alt="" loading="lazy"></figure><figure class="sg-pair__logo"><img src="img/sage/ff-blur.jpg" alt="" loading="lazy"><span class="lockup">flowhouse<span class="dot">.</span></span></figure><figure><img src="img/sage/r-mat.jpg" alt="" loading="lazy"></figure></section>
   <section class="sg-only sg-stand"><figure><img src="img/sage/r-stand.jpg?v=4" alt="A woman standing behind a row of FlowFormers in a sunlit studio" loading="lazy"></figure><div class="sg-stand__t"><p class="eyebrow">The FlowFormer</p><p class="sg-stand__h">Our custom reformer, developed specifically for the way we teach.</p></div></section>
