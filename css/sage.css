@@ -147,3 +147,9 @@ html.th-sage .sg-brand img{width:100%;height:100%;object-fit:cover;display:block
 html.th-sage .sg-scale{margin:0;overflow:hidden;background:#ebe6dc}
 html.th-sage .sg-scale img{width:100%;height:auto;max-height:900px;object-fit:cover;display:block}
 @media (max-width:700px){html.th-sage .sg-scale img{height:300px;object-position:40% 50%}}
+html.th-sage .sg-stand{display:grid!important;grid-template-columns:1fr 1fr;background:#ebe6dc}
+html.th-sage .sg-stand figure{margin:0;overflow:hidden}
+html.th-sage .sg-stand img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:2/3}
+html.th-sage .sg-stand__t{display:flex;flex-direction:column;justify-content:center;padding:clamp(2rem,6vw,6rem)}
+html.th-sage .sg-stand__h{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.6vw,3.4rem);line-height:1.12;color:#2b2417;margin:.8rem 0 0;max-width:16ch}
+@media (max-width:700px){html.th-sage .sg-stand{grid-template-columns:1fr}html.th-sage .sg-stand__t{padding:2.2rem 1.4rem 2.6rem}}
