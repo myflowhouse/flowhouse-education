@@ -19,11 +19,17 @@ route('#/', () => {
     <div class="oh-head"><div><p class="eyebrow">Our educational philosophy</p><h1 class="bb-h2 mt-s">${esc(S.philosophy.lede)}</h1></div><a class="btn btn--ghost" href="#/philosophy">Our Philosophy</a></div>
     <div class="values mt-l">${S.values.map(v=>`<div><h3>${v.k}</h3><p>${esc(v.d)}</p></div>`).join('')}</div>
   </div></section>
+  <section class="sg-only sg-move" aria-hidden="true">
+    <figure class="sg-move__f"><span class="lockup">f</span></figure>
+    <figure><img src="img/sage/kneel-blur.jpg" alt="" loading="lazy"><figcaption>Intention.</figcaption></figure>
+    <figure><img src="img/sage/weights-rust.jpg" alt="" loading="lazy"><figcaption>Precision.</figcaption></figure>
+  </section>
   <section class="sec"><div class="wrap">
     <h2 class="bb-h2 center">What people say.</h2>
     <div class="bb-people">${FH.reviews.map(r=>`<figure><div class="bb-circle"><img src="${esc(r.img)}" alt="A Flowhouse training group"></div>
       <blockquote>\u201c${esc(r.q)}\u201d</blockquote><figcaption>${esc(r.name)}<span class="bb-rev__t">${esc(r.t)}</span></figcaption></figure>`).join('')}<figure class="sg-only sg-people" aria-hidden="true"><img src="img/sage/light-wall.jpg" alt="" loading="lazy"></figure></div>
   </div></section>
+  <div class="sg-only sg-wide" aria-hidden="true"><img src="img/sage/motion-trio.jpg" alt="" loading="lazy"><span>Connection.</span></div>
   <section class="sg-only sg-grid" aria-label="flowhouse education">
     <div class="sg-grid__p sg-grid__logo"><p class="lockup sg-grid__mark">flowhouse <em>education</em><span class="dot">.</span></p><p class="sg-grid__k">Instructor training &amp; movement library</p></div>
     <figure class="sg-grid__img"><img src="img/sage/stem-bw.jpg" alt="" loading="lazy"></figure>
@@ -49,6 +55,7 @@ route('#/', () => {
     <ol class="edu-strip__g">${['Online lessons, in chapters','In-studio practical sessions','Observation and practice teaching','Written and practical assessment'].map((x,i)=>`<li><b>0${i+1}</b><span>${x}</span></li>`).join('')}</ol>
   </div></section>
   ${FH.trainingRoom()}
+  <section class="sg-only sg-pair" aria-hidden="true"><figure><img src="img/sage/barre-sun.jpg" alt="" loading="lazy"></figure><figure><img src="img/sage/mat-portrait.jpg" alt="" loading="lazy"></figure></section>
   <section class="sec ffm" id="meet-flowformer"><div class="wrap">
     <div class="ffm__head"><p class="eyebrow">The equipment</p><h2 class="bb-h2">Meet the FlowFormer.</h2></div>
     <figure class="ffm__img"><img src="img/photo/flowformer-product.jpg" alt="The FlowFormer reformer in side profile, with the flowhouse wordmark on the side rail"></figure>
