@@ -96,3 +96,10 @@ html.th-sage body .sg-move__f span.lockup{font-size:46vw!important;line-height:.
  html.th-sage .sg-move .sg-move__f{grid-column:1 / -1!important;width:100%!important;max-width:none!important;aspect-ratio:auto!important;height:340px!important}
  html.th-sage body .sg-move__f span.lockup{font-size:330px!important}
 }
+html.th-sage .sg-pair--3{grid-template-columns:repeat(3,1fr)!important}
+html.th-sage .sg-pair--3 figure{aspect-ratio:3/4!important;height:auto!important;position:relative}
+html.th-sage .sg-pair__logo .lockup{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#f3efe2!important;font-size:clamp(1.8rem,3.4vw,3.2rem);font-weight:700;letter-spacing:-.02em;text-shadow:0 1px 20px rgba(43,36,23,.35)}
+html.th-sage .sg-pair__logo .lockup .dot{color:#f3efe2!important}
+@media (max-width:700px){html.th-sage .sg-pair--3{grid-template-columns:1fr 1fr!important}html.th-sage .sg-pair--3 .sg-pair__logo{grid-column:1/-1;aspect-ratio:4/3!important}html.th-sage .sg-pair--3 .sg-pair__logo{order:-1}}
+html.th-sage .sg-wide{height:clamp(240px,30vw,460px)}
+html.th-sage .sg-wide img{object-position:50% 0}
