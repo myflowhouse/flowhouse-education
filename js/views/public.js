@@ -29,6 +29,10 @@ route('#/', () => {
     <div class="bb-people">${FH.reviews.map(r=>`<figure><div class="bb-circle"><img src="${esc(r.img)}" alt="A Flowhouse training group"></div>
       <blockquote>\u201c${esc(r.q)}\u201d</blockquote><figcaption>${esc(r.name)}<span class="bb-rev__t">${esc(r.t)}</span></figcaption></figure>`).join('')}<figure class="sg-only sg-people" aria-hidden="true"><img src="img/sage/light-wall.jpg" alt="" loading="lazy"></figure></div>
   </div></section>
+  <section class="sg-only sg-type" aria-label="Our philosophy">
+    <div class="sg-type__bg" aria-hidden="true"><p>flowhouse education is the teaching arm of Flowhouse. It exists so the standard of teaching in our rooms can be <em>learned</em>, <em>practised</em> and <em>handed on</em> with care. Our programs bring together three things: the <em>art of teaching</em>, the <em>science of the body</em> and the <em>practice itself</em>, hour after hour on the FlowFormer and at the barre.</p><p>We keep the distinctions clear. Where something is established anatomy, we <em>say so</em> and cite it. Where it is evidence-informed, we say how strong the evidence is. Where it is the Flowhouse method, we name it as <em>ours</em>.</p><p>We believe movement is something you learn to <em>read</em>, not just perform. Every exercise has a reason. Nothing in a class is filler. One method, many bodies. We teach you to <em>see the person</em> in front of you and adapt the work to them.</p></div>
+    <div class="sg-type__c"><p class="lockup">flowhouse <em>education</em><span class="dot">.</span></p><p class="sg-type__s">Instructor training &amp; movement library</p><p class="sg-type__m">Rehoboth Beach<br>info@flowhouseeducation.com</p></div>
+  </section>
   <div class="sg-only sg-wide" aria-hidden="true"><img src="img/sage/r-trio.jpg" alt="" loading="lazy"><span>Connection.</span></div>
   <section class="sg-only sg-grid" aria-label="flowhouse education">
     <div class="sg-grid__p sg-grid__logo"><p class="lockup sg-grid__mark">flowhouse <em>education</em><span class="dot">.</span></p><p class="sg-grid__k">Instructor training &amp; movement library</p></div>
@@ -49,6 +53,7 @@ route('#/', () => {
     </div>
     <p class="bb-outro">Tuition and hours are listed on each program page. Training dates are shared privately with enrolled students. <a href="#/apply">Apply</a>, or bring the training to your studio with <a href="#/private-studio-training">Private Studio Training</a>.</p>
   </div></section>
+  <section class="sg-only sg-poster" aria-hidden="true"><img src="img/sage/r-cadence.jpg" alt="" loading="lazy"><p class="lockup">flowhouse <em>education</em><span class="dot">.</span></p><p class="sg-poster__t">Intention &middot; Connection &middot; Precision</p></section>
   ${FH.sampleManuals()}
   <section class="bb-band bb-band--teal edu-strip"><div class="wrap">
     <p class="bb-label">How every training works</p>
@@ -69,6 +74,7 @@ route('#/', () => {
       </ul>
     </div>
   </div></section>
+  <section class="sg-only sg-brand" aria-hidden="true"><div class="sg-brand__l"><div class="sg-brand__card"><p class="lockup">flowhouse <em>education</em><span class="dot">.</span></p></div><div class="sg-brand__card sg-brand__card--b"><p class="sg-type__m">Instructor training<br>Movement library</p><p class="sg-type__m">Rehoboth Beach<br>info@flowhouseeducation.com</p></div></div><figure><img src="img/sage/r-cream.jpg" alt="" loading="lazy"></figure></section>
   <div class="sg-only sg-strip sg-strip--leaf" aria-hidden="true"><img src="img/sage/leaf-rose.jpg" alt="" loading="lazy"></div>
   <section class="bb-cta">
     <div class="bb-cta__t"><div>

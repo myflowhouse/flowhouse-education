@@ -103,3 +103,44 @@ html.th-sage .sg-pair__logo .lockup .dot{color:#f3efe2!important}
 @media (max-width:700px){html.th-sage .sg-pair--3{grid-template-columns:1fr 1fr!important}html.th-sage .sg-pair--3 .sg-pair__logo{grid-column:1/-1;aspect-ratio:4/3!important}html.th-sage .sg-pair--3 .sg-pair__logo{order:-1}}
 html.th-sage .sg-wide{height:clamp(240px,30vw,460px)}
 html.th-sage .sg-wide img{object-position:50% 0}
+/* typographic panel */
+html.th-sage .sg-type{position:relative;overflow:hidden;background:#e4e8dc;min-height:clamp(520px,62vw,820px);display:flex!important;align-items:center;justify-content:center;
+ background-image:linear-gradient(90deg,transparent calc(25% - .5px),rgba(43,36,23,.16) 25%,transparent calc(25% + .5px),transparent calc(75% - .5px),rgba(43,36,23,.16) 75%,transparent calc(75% + .5px))}
+html.th-sage .sg-type::before,html.th-sage .sg-type::after{content:"";position:absolute;left:0;right:0;border-top:1px dashed rgba(43,36,23,.2)}
+html.th-sage .sg-type::before{top:49%}html.th-sage .sg-type::after{top:61%}
+html.th-sage .sg-type__bg{position:absolute;inset:0;padding:clamp(1rem,3vw,2.4rem) 0;margin:0 -4%;font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,3.6vw,3.3rem);line-height:1.18;color:rgba(43,36,23,.1);text-align:justify;pointer-events:none}
+html.th-sage .sg-type__bg p{margin:0 0 .9em}
+html.th-sage .sg-type__bg em{font-style:italic}
+html.th-sage .sg-type__c{position:relative;text-align:center;padding:0 1rem}
+html.th-sage .sg-type__c .lockup{font-size:clamp(2.6rem,7.4vw,6.6rem);letter-spacing:-.035em;margin:0;color:#1d1a12}
+html.th-sage .sg-type__s{margin:.6rem 0 0;font-weight:700;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(.95rem,1.6vw,1.35rem);color:#1d1a12}
+html.th-sage .sg-type__m{margin:1.2rem 0 0;font-family:ui-monospace,'SFMono-Regular',Menlo,monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;line-height:1.7;color:#2b2417}
+/* motion poster */
+html.th-sage .sg-poster{position:relative;display:block!important;height:clamp(520px,64vw,900px);overflow:hidden;margin:0}
+html.th-sage .sg-poster img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+html.th-sage .sg-poster .lockup{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;margin:0;color:#fbf8f0!important;font-size:clamp(2.6rem,8vw,7.2rem);letter-spacing:-.035em;text-shadow:0 2px 30px rgba(43,36,23,.25)}
+html.th-sage .sg-poster .lockup em,html.th-sage .sg-poster .lockup .dot{color:#fbf8f0!important}
+html.th-sage .sg-poster__t{position:absolute;left:0;right:0;bottom:clamp(1.4rem,3vw,2.6rem);text-align:center;margin:0;font-family:ui-monospace,'SFMono-Regular',Menlo,monospace;font-size:.75rem;letter-spacing:.24em;text-transform:uppercase;color:#fbf8f0}
+/* plum brand band */
+html.th-sage .sg-brand{display:grid!important;grid-template-columns:1fr 1fr;background:#3a1a22}
+html.th-sage .sg-brand__l{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:clamp(2.5rem,6vw,5rem) 1.5rem}
+html.th-sage .sg-brand__card{background:#efeadc;width:min(100%,400px);aspect-ratio:1.75;display:flex;align-items:center;justify-content:center;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+html.th-sage .sg-brand__card .lockup{font-size:clamp(1.7rem,2.9vw,2.5rem);letter-spacing:-.03em;margin:0;color:#6f6e55!important}
+html.th-sage .sg-brand__card .lockup em,html.th-sage .sg-brand__card .lockup .dot{color:#a8675d!important}
+html.th-sage .sg-brand__card--b{justify-content:space-between;align-items:flex-end;padding:1.3rem 1.4rem;margin-top:.7rem}
+html.th-sage .sg-brand__card--b .sg-type__m{margin:0;font-size:.62rem}
+html.th-sage .sg-brand__card--b .sg-type__m:last-child{text-align:right}
+html.th-sage .sg-brand figure{margin:0;overflow:hidden;min-height:clamp(420px,46vw,720px)}
+html.th-sage .sg-brand img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:700px){
+ html.th-sage .sg-type{min-height:560px}
+ html.th-sage .sg-type__bg{font-size:1.45rem}
+ html.th-sage .sg-poster{height:560px}
+ html.th-sage .sg-brand{grid-template-columns:1fr}
+ html.th-sage .sg-brand figure{min-height:420px}
+}
+@media (max-width:700px){
+ html.th-sage .sg-brand__card--b{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:.6rem}
+ html.th-sage .sg-brand__card--b .sg-type__m:last-child{text-align:left}
+ html.th-sage .sg-type__c .lockup{font-size:2.35rem}
+}
