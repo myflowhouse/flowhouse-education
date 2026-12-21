@@ -24,3 +24,41 @@ html.th-sage body :is(.hdr--ac,.hdr--ac .hdr__row,.hdr--learn){background:rgba(2
 html.th-sage body .bb-band--forest .bb-card{background:#e1e0c4!important;border-color:rgba(43,36,23,.12)!important}
 html.th-sage body .bb-band--forest .bb-card :is(h3,p,a,span,div,b){color:#2b2417!important}
 html.th-sage body .bb-band--forest .bb-card p{opacity:.75}
+/* ---------- sage imagery (original images made for flowhouse education; art direction from the Tranquil board) ---------- */
+.sg-only{display:none}
+html.th-sage .sg-only{display:block}
+html.th-sage body img[src*="img/sage/"]{filter:none!important}
+html.th-sage .sg-strip{height:clamp(110px,14vw,210px);overflow:hidden;margin:0}
+html.th-sage .sg-strip img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+html.th-sage .sg-grid{display:grid!important;grid-template-columns:1fr 1fr;background:#d7d6b4}
+html.th-sage .sg-grid>*{aspect-ratio:1/1;margin:0;min-width:0}
+html.th-sage .sg-grid__img{overflow:hidden;background:#e4e3df}
+html.th-sage .sg-grid__img--dark{background:#0b0a08}
+html.th-sage .sg-grid__img img{width:100%;height:100%;object-fit:cover;display:block}
+html.th-sage .sg-grid__p{display:flex;flex-direction:column;align-items:center;padding:clamp(1.5rem,5vw,4.5rem);text-align:center;color:#2b2417}
+html.th-sage .sg-grid__logo{justify-content:space-between}
+html.th-sage body .sg-grid__mark{font-size:clamp(1.9rem,3.6vw,3.2rem)!important;line-height:1;margin:clamp(1.5rem,5vw,4rem) 0 0;color:#2b2417!important}
+html.th-sage .sg-grid__mark em{font-style:normal;color:rgba(43,36,23,.7)}
+html.th-sage .sg-grid__k{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;margin:0 0 clamp(1rem,3vw,2.5rem);max-width:22ch;line-height:1.7}
+html.th-sage .sg-grid__txt{justify-content:flex-start}
+html.th-sage .sg-grid__nav{display:flex;justify-content:space-between;gap:1rem;width:100%;flex-wrap:wrap}
+html.th-sage .sg-grid__nav a{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#2b2417!important;text-decoration:none;font-weight:500}
+html.th-sage .sg-grid__h{font-family:'Cormorant Garamond',Georgia,serif!important;font-size:clamp(1.6rem,2.8vw,2.5rem)!important;line-height:1.2!important;margin:auto 0 0!important;color:#2b2417!important}
+html.th-sage .sg-grid__rule{display:block;width:1px;height:clamp(2rem,5vw,3.5rem);background:#2b2417;margin:clamp(1rem,3vw,2rem) auto}
+html.th-sage .sg-grid__lede{font-size:.88rem;line-height:1.65;max-width:34ch;margin:0 0 auto;color:rgba(43,36,23,.85)}
+@media (max-width:700px){
+  html.th-sage .sg-grid{grid-template-columns:1fr}
+  html.th-sage .sg-grid>*{aspect-ratio:auto}
+  html.th-sage .sg-grid__img{aspect-ratio:1/1}
+  html.th-sage .sg-grid__logo{min-height:300px}
+  html.th-sage .sg-grid__txt{min-height:380px}
+  html.th-sage .sg-grid>:nth-child(3){order:4}
+}
+html.th-sage body .sg-grid__mark{display:block;text-align:center;width:100%}
+html.th-sage body .sg-grid__mark{display:inline-block!important;align-self:center;width:auto}
+html.th-sage .sg-people{margin:0;overflow:hidden;aspect-ratio:3/4;max-height:520px}
+html.th-sage .sg-people img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:900px){html.th-sage .sg-people{display:none}}
+html.th-sage .sg-smp{margin:0;overflow:hidden;aspect-ratio:3/4;align-self:start}
+html.th-sage .sg-smp img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:800px){html.th-sage .sg-smp{display:none!important}}

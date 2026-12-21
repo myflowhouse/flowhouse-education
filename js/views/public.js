@@ -14,6 +14,7 @@ route('#/', () => {
   <section class="edu-banner" aria-label="flowhouse education">
     <img src="img/photo/edu-banner-barre.jpg" alt="A flowbarre class doing bridges with weighted balls at the barre" class="edu-banner__img"><p class="edu-banner__logo lockup">flowhouse <em>education</em><span class="dot">.</span></p>
   </section>
+  <div class="sg-only sg-strip" aria-hidden="true"><img src="img/sage/petal-rose.jpg" alt="" loading="lazy"></div>
   <section class="sec sec--soft"><div class="wrap">
     <div class="oh-head"><div><p class="eyebrow">Our educational philosophy</p><h1 class="bb-h2 mt-s">${esc(S.philosophy.lede)}</h1></div><a class="btn btn--ghost" href="#/philosophy">Our Philosophy</a></div>
     <div class="values mt-l">${S.values.map(v=>`<div><h3>${v.k}</h3><p>${esc(v.d)}</p></div>`).join('')}</div>
@@ -21,8 +22,16 @@ route('#/', () => {
   <section class="sec"><div class="wrap">
     <h2 class="bb-h2 center">What people say.</h2>
     <div class="bb-people">${FH.reviews.map(r=>`<figure><div class="bb-circle"><img src="${esc(r.img)}" alt="A Flowhouse training group"></div>
-      <blockquote>\u201c${esc(r.q)}\u201d</blockquote><figcaption>${esc(r.name)}<span class="bb-rev__t">${esc(r.t)}</span></figcaption></figure>`).join('')}</div>
+      <blockquote>\u201c${esc(r.q)}\u201d</blockquote><figcaption>${esc(r.name)}<span class="bb-rev__t">${esc(r.t)}</span></figcaption></figure>`).join('')}<figure class="sg-only sg-people" aria-hidden="true"><img src="img/sage/light-wall.jpg" alt="" loading="lazy"></figure></div>
   </div></section>
+  <section class="sg-only sg-grid" aria-label="flowhouse education">
+    <div class="sg-grid__p sg-grid__logo"><p class="lockup sg-grid__mark">flowhouse <em>education</em><span class="dot">.</span></p><p class="sg-grid__k">Instructor training &amp; movement library</p></div>
+    <figure class="sg-grid__img"><img src="img/sage/stem-bw.jpg" alt="" loading="lazy"></figure>
+    <figure class="sg-grid__img sg-grid__img--dark"><img src="img/sage/motion-bw.jpg" alt="" loading="lazy"></figure>
+    <div class="sg-grid__p sg-grid__txt"><nav class="sg-grid__nav"><a href="#/flowformer">FlowFormer</a><a href="#/flowbarre">flowbarre</a><a href="#/library">Movement Library</a><a href="#/anatomy">Anatomy</a></nav>
+      <h2 class="sg-grid__h">The study of movement.<br>The art of teaching.</h2><span class="sg-grid__rule" aria-hidden="true"></span>
+      <p class="sg-grid__lede">${esc(S.philosophy.lede)}</p></div>
+  </section>
   <section class="bb-band bb-band--forest" id="trainings"><div class="wrap">
     <h2 class="bb-h2">Find your training.</h2>
     <p class="bb-intro">Two instructor trainings, one standard. Each combines online lessons with in-studio practical sessions, and both share the Movement Library and the Anatomy Library.</p>
@@ -53,6 +62,7 @@ route('#/', () => {
       </ul>
     </div>
   </div></section>
+  <div class="sg-only sg-strip sg-strip--leaf" aria-hidden="true"><img src="img/sage/leaf-rose.jpg" alt="" loading="lazy"></div>
   <section class="bb-cta">
     <div class="bb-cta__t"><div>
       <h2 class="bb-h2">Your teaching career starts here.</h2>
