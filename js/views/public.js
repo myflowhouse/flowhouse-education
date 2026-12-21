@@ -59,6 +59,7 @@ route('#/', () => {
     <p class="bb-label">How every training works</p>
     <ol class="edu-strip__g">${['Online lessons, in chapters','In-studio practical sessions','Observation and practice teaching','Written and practical assessment'].map((x,i)=>`<li><b>0${i+1}</b><span>${x}</span></li>`).join('')}</ol>
   </div></section>
+  <figure class="sg-only sg-scale" aria-hidden="true"><img src="img/sage/r-scale.jpg" alt="" loading="lazy"></figure>
   ${FH.trainingRoom()}
   <section class="sg-only sg-pair sg-pair--3" aria-hidden="true"><figure><img src="img/sage/r-pair.jpg" alt="" loading="lazy"></figure><figure class="sg-pair__logo"><img src="img/sage/ff-blur.jpg" alt="" loading="lazy"><span class="lockup">flowhouse<span class="dot">.</span></span></figure><figure><img src="img/sage/r-mat.jpg" alt="" loading="lazy"></figure></section>
   <section class="sec ffm" id="meet-flowformer"><div class="wrap">
