@@ -62,7 +62,7 @@ route('#/', () => {
   <figure class="sg-only sg-scale" aria-hidden="true"><img src="img/sage/r-scale.jpg" alt="" loading="lazy"></figure>
   ${FH.trainingRoom()}
   <section class="sg-only sg-pair sg-pair--3" aria-hidden="true"><figure><img src="img/sage/r-pair.jpg" alt="" loading="lazy"></figure><figure class="sg-pair__logo"><img src="img/sage/ff-blur.jpg" alt="" loading="lazy"><span class="lockup">flowhouse<span class="dot">.</span></span></figure><figure><img src="img/sage/r-mat.jpg" alt="" loading="lazy"></figure></section>
-  <section class="sg-only sg-stand"><figure><img src="img/sage/r-stand.jpg?v=3" alt="A woman standing behind a row of FlowFormers in a sunlit studio" loading="lazy"></figure><div class="sg-stand__t"><p class="eyebrow">The FlowFormer</p><p class="sg-stand__h">Our custom reformer, developed specifically for the way we teach.</p></div></section>
+  <section class="sg-only sg-stand"><figure><img src="img/sage/r-stand.jpg?v=4" alt="A woman standing behind a row of FlowFormers in a sunlit studio" loading="lazy"></figure><div class="sg-stand__t"><p class="eyebrow">The FlowFormer</p><p class="sg-stand__h">Our custom reformer, developed specifically for the way we teach.</p></div></section>
   <section class="sec ffm" id="meet-flowformer"><div class="wrap">
     <div class="ffm__head"><p class="eyebrow">The equipment</p><h2 class="bb-h2">Meet the FlowFormer.</h2></div>
     <figure class="ffm__img"><img src="img/photo/flowformer-product.jpg" alt="The FlowFormer reformer in side profile, with the flowhouse wordmark on the side rail"></figure>
